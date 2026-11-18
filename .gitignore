@@ -6,3 +6,5 @@
 abPOA-v1.5.7_x64-linux/
 /build*
 *.patch
+*.sh
+*.py
