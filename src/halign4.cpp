@@ -81,6 +81,9 @@ int main(int argc, char** argv) {
         CLI::App app{"halign4"};
         setupCli(app, opt);
         CLI11_PARSE(app, argc, argv);
+        if (opt.ultralong_rescue_work_cells!=0 && !opt.ultralong_stream_rescue)
+            throw std::invalid_argument("--ultralong-rescue-work-cells requires --ultralong-stream-rescue");
+
 
         // PR3D.4C-V2: explicit native dispatch BEFORE legacy workdir creation,
         // preprocessing, external MSA commands or other diagnostic modes.
@@ -91,6 +94,9 @@ int main(int argc, char** argv) {
         // PR3D.4D.3: 64-bit out-of-core MSA dispatcher. Dispatch before legacy
         // preprocessing and before the <=1Mb memory-resident --ultralong path.
         if (opt.ultralong_stream) {
+            if (opt.ultralong_rescue_work_cells!=0 && !opt.ultralong_stream_rescue)
+                throw std::invalid_argument("--ultralong-rescue-work-cells requires --ultralong-stream-rescue");
+
             if (opt.ultralong || opt.mode != "legacy" || opt.keep_length || !opt.center_path.empty() ||
                 !opt.msa_cmd.empty() || opt.homology_plan || opt.strict_homology_plan ||
                 opt.recover_homology_plan || opt.homology_extract || opt.homology_block_align ||
@@ -105,6 +111,8 @@ int main(int argc, char** argv) {
             cfg.local_max_bases = opt.ultralong_max_local_bases;
             cfg.min_reference_identity = opt.ultralong_min_identity;
             cfg.rescue_unresolved = opt.ultralong_stream_rescue;
+            cfg.max_rescue_work_cells = opt.ultralong_rescue_work_cells;
+
             // The bounded --ultralong mode keeps its original 8M default.
             // The streamed mode defaults to a 800M aggregate limit.
             cfg.max_total_bases = app.get_option("--ultralong-max-total-bases")->count()
