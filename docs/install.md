@@ -1,174 +1,110 @@
 # Install HAlign-4
 
-This document explains how to install **HAlign-4 / halign4**.
+This guide distinguishes the **published HAlign-4 distribution** from the **native ultralong research implementation** in `feat/ultralong-consolidated`. For the latter, **build this branch from source**.
 
-- If you want a quick install, prefer **Conda** (see the project `README.md`).
-- If you want to build from source (development / customizing), follow the steps below.
+## 1. Prerequisites (Linux / WSL2)
 
-> Environment note
->
-> `halign4` may call external MSA tools (`minipoa`, `mafft`, `clustalo`) during argument validation (template self-check).
-> Please make sure `halign4` and those external tools are installed in the **same environment** (e.g. all in WSL, or all native Linux).
+The top-level `CMakeLists.txt` requires **CMake 3.18 or later**, **C++20**, and **OpenMP**. The RC1 regression environment used CMake **3.28.3**, GCC **13.3.0**, and Linux/WSL2; that is a tested toolchain, not a universal minimum-version promise.
 
----
-
-## 1. Build from source (Linux / WSL)
-
-### 1.1 Prerequisites
-
-Required build tools:
-
-- CMake >= 3.28
-- A C++20 compiler (GCC/Clang)
-- Make or Ninja
-- OpenMP support (usually via `libgomp` / `libomp`)
-
-Optional but recommended:
-
-- `zlib` (for reading `.gz` FASTA)
-- `libcurl` (for URL inputs)
-
-Example (Ubuntu / Debian):
+On Ubuntu/Debian, a typical setup is:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y \
-  build-essential \
-  cmake \
-  ninja-build \
-  zlib1g-dev \
-  libcurl4-openssl-dev
+  git build-essential cmake ninja-build \
+  zlib1g-dev
 ```
 
-> If your distro ships an older CMake, consider using `conda` or installing a newer CMake.
+- **Zlib:** discovered optionally by CMake; install it for compressed-input support where enabled.
+- **libcurl:** optional (`HALIGN4_WITH_CURL=OFF` by default). When not linked, network downloads may rely on external `curl`/`wget`; **local FASTA input** is preferred for reproducible ultralong runs.
+- **OpenMP:** required by CMake. GCC installations commonly supply it; for Clang, you may need the corresponding OpenMP development package.
+- **Bundled native dependencies:** WFA2 and the Git-pinned abPOA submodule; the latter must be initialized.
 
-### 1.2 Clone and build
+## 2. Clone the consolidated branch and submodule
 
 ```bash
-git clone https://github.com/pinglu-zhang/HAlign-4.git
+git clone --branch feat/ultralong-consolidated --recurse-submodules \
+  https://github.com/ClaMidori/HAlign-4.git
 cd HAlign-4
 
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
+git submodule status
 ```
 
-The binary will be:
+The committed `.gitmodules` points to `https://github.com/ClaMidori/abPOA.git`. The validated native dependency is the custom abPOA commit:
 
-- `build/halign4`
+```text
+68d136426752d2988247362fa4c8edb77853b36b
+```
 
-### 1.3 Quick sanity check
+If a checkout was made without submodules, or after changing branches:
 
 ```bash
+git submodule sync --recursive
+git submodule update --init --recursive
+```
+
+Do **not** replace the pinned abPOA revision with upstream's latest commit during RC1 reproduction; its seven-line downstream change is part of the tested implementation.
+
+## 3. Configure and compile
+
+```bash
+cmake -S . -B build \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DHALIGN4_WITH_CURL=OFF
+
+cmake --build build --parallel 2 --target halign4
+
 ./build/halign4 --version
-./build/halign4 -h
+./build/halign4 --help
 ```
 
----
+`build/halign4` is the main executable. The project also exposes some independent native utility targets; building `halign4` alone is sufficient for the CLI examples in this documentation.
 
-## 2. Install / prepare external MSA tools
+For a different compiler, provide `-DCMAKE_CXX_COMPILER=...` when configuring a **fresh** build directory. `HALIGN4_NATIVE_ARCH` is an optional tuning flag, **OFF by default**. Avoid machine-specific tuning when seeking portable binaries.
 
-HAlign-4 uses an external MSA method to align consensus and insertion sequences.
+## 4. Running without an external MSA executable
 
-### 2.1 MAFFT
+The validated `--ultralong-stream` path uses local, in-process native alignment (with abPOA integrated through CMake). **MAFFT, Clustal Omega, and other external aligners are not prerequisites for the RC1 reproduction command.**
 
-Install (Conda recommended):
+The older HAlign-4 workflow may use `-p/--msa-cmd`. In the current CLI, recognized keywords are:
+
+```text
+native | abpoa | mafft | clustalo
+```
+
+A custom command template requires `{input}` and `{output}`, with optional `{thread}`. The older documentation named `minipoa` as a built-in keyword, but it is **not listed in the current compiled CLI help**; do not rely on that mapping for this branch. When using external tools, install them in the same Linux/WSL environment as HAlign-4.
+
+## 5. Common installation problems
+
+**`abPOA submodule missing` at CMake configuration**
 
 ```bash
-conda install -c conda-forge -c bioconda mafft
+git submodule sync --recursive
+git submodule update --init --recursive
 ```
 
-Verify:
+Confirm the working tree is on `feat/ultralong-consolidated` and that `git submodule status` reports the pinned `68d1364...` commit without a leading `-`.
 
-```bash
-mafft --version
-```
+**`not our ref 68d1364...` when fetching abPOA**
 
-### 2.2 Clustal Omega (clustalo)
+This can happen if the checkout still uses the upstream abPOA remote rather than the consolidated branch's fork. Check `.gitmodules`, run `git submodule sync --recursive`, and retry the submodule update. Do not silently use another SHA.
 
-Install (Conda recommended):
+**CMake cannot find OpenMP**
 
-```bash
-conda install -c conda-forge -c bioconda clustalo
-```
+Install the matching OpenMP runtime/development package for your compiler, then reconfigure.
 
-Verify:
+**`-p/--msa-cmd` cannot run its external tool**
 
-```bash
-clustalo --version
-```
+Check that the command exists in the same environment and that a custom template uses the supported placeholders. This is normally irrelevant to the native `--ultralong-stream` workflow.
 
-### 2.3 minipoa
+**No CTest tests are listed**
 
-Project default MSA tool is `minipoa`.
+This is expected for the validated top-level configuration; see [validation and tests](test.md). A successful build does not itself demonstrate alignment correctness.
 
-- Upstream repo: https://github.com/NCl3-lhd/minipoa
+## 6. Next steps
 
-Install options:
+- [Native ultralong and legacy usage](usage.md)
+- [Validated regression methodology](test.md)
+- [Project overview](../README.md)
 
-#### Option A: Conda (recommended)
-
-If available in your channels:
-
-```bash
-conda install -c malab -c conda-forge -c bioconda minipoa
-```
-
-Verify:
-
-```bash
-minipoa -h
-```
-
-#### Option B: Build minipoa from source
-
-Follow the instructions in the minipoa repository. A typical pattern is:
-
-```bash
-git clone https://github.com/NCl3-lhd/minipoa.git
-cd minipoa
-make -j
-# ensure the resulting binary is on PATH, e.g.
-# export PATH="$PWD:$PATH"
-```
-
-Verify:
-
-```bash
-minipoa -h
-```
-
----
-
-## 3. Common issues
-
-### 3.1 `msa_cmd template test failed` at startup
-
-During argument validation, `halign4` runs a tiny self-check command via the system shell.
-
-Checklist:
-
-1. Verify the tool is available on PATH **in the same environment** where `halign4` runs:
-
-```bash
-command -v mafft
-command -v clustalo
-command -v minipoa
-```
-
-2. Verify the tool runs without interactive prompts:
-
-```bash
-mafft --version
-clustalo --version
-minipoa -h
-```
-
-3. If you use `-p/--msa-cmd` with a custom template string, ensure it contains `{input}` and `{output}`.
-
----
-
-## 4. Next: usage and examples
-
-- CLI usage & examples: [`docs/usage.md`](usage.md)
-- Tests: [`docs/test.md`](test.md)
-
+> **Conda:** `conda install -c malab halign4` may install the published HAlign-4 distribution, but it should not be assumed to contain this fork's experimental native ultralong implementation.
