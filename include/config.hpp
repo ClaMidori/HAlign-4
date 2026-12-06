@@ -44,8 +44,9 @@
 // ------------------------------------------------------------------
 // MSA Tool Command Templates
 // ------------------------------------------------------------------
-// Usando o wrapper em Python para fatiar sequências ultralongas e evitar OOM (8TB RAM)
-const std::string ABPOA_CMD = "python3 chunked_msa.py {input} {output}";
+// Legacy external-abPOA command template; this is not the native ultralong stream path.
+// Full input is aligned by the external abpoa CLI (no coordinate slicing).
+const std::string ABPOA_CMD = "abpoa {input} -r 1 > {output}";
 const std::string MAFFT_MSA_CMD = "mafft --thread {thread} --auto {input} > {output}"; // MAFFT multi-sequence alignment command template example
 const std::string CLUSTALO_MSA_CMD = "clustalo -i {input} -o {output} --threads {thread}"; // Clustal Omega multi-sequence alignment command template example
 
