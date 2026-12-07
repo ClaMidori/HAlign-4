@@ -34,6 +34,9 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <unordered_map>
+#include <map>
+#include <tuple>
 #include <unistd.h>
 
 namespace fs=std::filesystem;
@@ -150,10 +153,63 @@ std::vector<Block> localBlocks(const homology_plan::Plan& p,const std::vector<ho
 
 class Stage {
 public:
-    Stage(const fs::path& output,const fs::path& report,const SparseFasta& fasta):out_(output),report_(report),fasta_(fasta),cursor_(fasta.reads().size()) {
+    Stage(const fs::path& output,const fs::path& report,const SparseFasta& fasta,
+          double native_min_identity=0.85):out_(output),report_(report),fasta_(fasta),cursor_(fasta.reads().size()),
+          v33_min_identity_(native_min_identity) {
         if(out_==report_ || out_==fasta.path()||report_==fasta.path()||out_.parent_path()!=report_.parent_path()||
            fs::exists(out_)||fs::exists(report_)||!fs::is_directory(out_.parent_path()))
             throw std::invalid_argument("input, output, report must be distinct new files in a shared directory");
+        // Reject invalid instrumentation settings and output collisions BEFORE
+        // allocating the private staging directory (constructor exception safe).
+        const char* shadow_raw=std::getenv("HALIGN4_V3_SHADOW_LEDGER");
+        if(shadow_raw){
+            if(std::string(shadow_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V3_SHADOW_LEDGER accepts only 1");
+            shadow_dest_=out_;
+            shadow_dest_ += ".v3shadow.tsv";
+            if(fs::exists(shadow_dest_))
+                throw std::invalid_argument("v3 shadow ledger destination already exists");
+        }
+        const char* deferred_raw=std::getenv("HALIGN4_V31_DEFERRED_ASSEMBLY");
+        if(deferred_raw){
+            if(std::string(deferred_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V31_DEFERRED_ASSEMBLY accepts only 1");
+            deferred_mode_=true;
+        }
+        const char* v32_raw=std::getenv("HALIGN4_V32_PRIVATE_BRIDGES");
+        if(v32_raw){
+            if(std::string(v32_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V32_PRIVATE_BRIDGES accepts only 1");
+            if(!deferred_mode_)
+                throw std::invalid_argument("HALIGN4_V32_PRIVATE_BRIDGES requires deferred assembly");
+            v32_dest_=out_;
+            v32_dest_ += ".v32proposals.tsv";
+            if(fs::exists(v32_dest_))
+                throw std::invalid_argument("v3.2 proposal output already exists");
+        }
+        const char* v33_raw=std::getenv("HALIGN4_V33_LOCAL_GATE");
+        if(v33_raw){
+            if(std::string(v33_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V33_LOCAL_GATE accepts only 1");
+            if(v32_dest_.empty() || !deferred_mode_ ||
+               !(v33_min_identity_>=0.5 && v33_min_identity_<=1.0))
+                throw std::invalid_argument("v3.3 local gate requires v3.2, deferred replay and a valid identity threshold");
+            v33_dest_=out_;
+            v33_dest_ += ".v33local.tsv";
+            if(fs::exists(v33_dest_))
+                throw std::invalid_argument("v3.3 local gate output already exists");
+        }
+        const char* v33b_raw=std::getenv("HALIGN4_V33B_INTERIOR_GATE");
+        if(v33b_raw){
+            if(std::string(v33b_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V33B_INTERIOR_GATE accepts only 1");
+            if(v33_dest_.empty() || v32_dest_.empty() || !deferred_mode_)
+                throw std::invalid_argument("v3.3b interior gate requires v3.3a, v3.2 and deferred replay");
+            v33b_dest_=out_;
+            v33b_dest_ += ".v33binterior.tsv";
+            if(fs::exists(v33b_dest_))
+                throw std::invalid_argument("v3.3b interior report already exists");
+        }
         auto temp=out_.parent_path()/(".halign4_outofcore_XXXXXX");
         auto pattern=temp.string();std::vector<char> buffer(pattern.begin(),pattern.end());buffer.push_back('\0');
         if(!mkdtemp(buffer.data()))throw std::runtime_error("cannot allocate private MSA staging directory");
@@ -165,7 +221,33 @@ public:
         }
         journal_.open(dir_/"blocks.tsv",std::ios::binary|std::ios::trunc);
         if(!journal_)throw std::runtime_error("cannot open report spool");
+        const char* v33c_raw=std::getenv("HALIGN4_V33C_NATIVE_RECONCILE");
+        if(v33c_raw){
+            if(std::string(v33c_raw)!="1")
+                throw std::invalid_argument("HALIGN4_V33C_NATIVE_RECONCILE accepts only 1");
+            if(v33b_dest_.empty() || v33_dest_.empty() || v32_dest_.empty() || !deferred_mode_)
+                throw std::invalid_argument("v3.3c requires all v3.3b evidence and deferred assembly");
+            v33c_dest_=out_;
+            v33c_dest_ += ".v33creconcile.tsv";
+            if(fs::exists(v33c_dest_))
+                throw std::invalid_argument("v3.3c report already exists");
+        }
+        if(deferred_mode_){
+            deferred_payload_.open(dir_/"deferred_alignment_rows.bin",std::ios::binary|std::ios::trunc);
+            if(!deferred_payload_)throw std::runtime_error("cannot open deferred MSA payload spool");
+        }
         journal_<<"status\twindow\tblock\tread_id\tquery_start\tquery_end\tref_start\tref_end\tcolumns\tnote\n";
+        // v3.0/v3.1: separate, opt-in, read-only decision representation.
+        // Legacy spools, cursors, block report and MSA remain authoritative.
+        if(!shadow_dest_.empty()){
+            shadow_.open(dir_/"provisional.tsv",std::ios::binary|std::ios::trunc);
+            if(!shadow_)throw std::runtime_error("cannot open v3 shadow ledger staging file");
+            shadow_enabled_=true;
+            shadow_cursor_.assign(cursor_.size(),0);
+            shadow_<<"# HALIGN4_V3_SHADOW_V1 PRE_DUPLICATE_SYNC, NO_REASSEMBLY, NO_MSA_EDITS\n";
+            shadow_<<"event\twindow\tblock\taction\tread_id\tread_index\trow_kind\tquery_start\tquery_end\tcolumn_start\tcolumn_end\tnote\n";
+            if(!shadow_)throw std::runtime_error("cannot write v3 shadow ledger header");
+        }
     }
     ~Stage(){if(!dir_.empty()){std::error_code ec;fs::remove_all(dir_,ec);}}
     const fs::path& dir()const{return dir_;}
@@ -176,18 +258,32 @@ public:
         if(r>=cursor_.size()||to<cursor_[r]||to>fasta_.reads()[r].bases)throw std::runtime_error("private region out of bounds");
         const Pos begin=cursor_[r];
         static constexpr Pos CHUNK=1<<16;
-        Pos pos=begin;
-        while(pos<to){
-            const auto n=std::min(CHUNK,to-pos);
-            auto bases=fasta_.slice(r,pos,n,CHUNK);
-            for(std::size_t j=0;j<cursor_.size();++j){
-                if(j==r)write(j,bases);else gaps(j,n);
+        if(deferred_mode_ && to!=begin){
+            // Logical operation first; original DNA is read only on final replay.
+            DeferredEvent ev;
+            ev.is_private=true;
+            ev.column_begin=width_;
+            ev.columns=to-begin;
+            ev.rows.push_back(DeferredRow{r,begin,to,0});
+            deferred_events_.push_back(std::move(ev));
+            width_+=to-begin;
+            private_bases_+=to-begin;
+        }else if(!deferred_mode_){
+            Pos pos=begin;
+            while(pos<to){
+                const auto n=std::min(CHUNK,to-pos);
+                auto bases=fasta_.slice(r,pos,n,CHUNK);
+                for(std::size_t j=0;j<cursor_.size();++j){
+                    if(j==r)write(j,bases);else gaps(j,n);
+                }
+                width_+=n;private_bases_+=n;pos+=n;
             }
-            width_+=n;private_bases_+=n;pos+=n;
         }
         if(to!=begin) journal_<<"PRIVATE\t"<<window<<'\t'<<block<<'\t'<<fasta_.reads()[r].id<<'\t'<<begin<<'\t'<<to
                               <<"\tNA\tNA\t"<<to-begin<<'\t'<<reason<<'\n';
         cursor_[r]=to;
+        if(to!=begin)recordShadow(window,block,"PRIVATE",reason,width_-(to-begin),to-begin,
+                                  {r},{begin},{to});
     }
     void accepted(Pos window,Pos block,const std::vector<std::size_t>& chosen,
                   const std::vector<Pos>& begin,const std::vector<Pos>& end,
@@ -209,10 +305,30 @@ public:
             if(observed!=fasta_.slice(r,begin[i],end[i]-begin[i],100000))
                 throw std::runtime_error("local MSA DNA reconstruction failed");
         }
-        for(std::size_t r=0;r<cursor_.size();++r){
-            const auto it=std::find(chosen.begin(),chosen.end(),r);
-            if(it==chosen.end())gaps(r,msa.columns);
-            else write(r,msa.rows[static_cast<std::size_t>(it-chosen.begin())].bases);
+        if(deferred_mode_){
+            // Store only alignment payload on disk; operation metadata stays small.
+            // All coordinates and DNA were validated above BEFORE recording.
+            DeferredEvent ev;
+            ev.is_private=false;
+            ev.column_begin=width_;
+            ev.columns=msa.columns;
+            for(std::size_t i=0;i<chosen.size();++i){
+                const auto& aligned=msa.rows[i].bases;
+                if(deferred_payload_bytes_>std::numeric_limits<Pos>::max()-aligned.size())
+                    throw std::runtime_error("deferred payload offset overflow");
+                const Pos offset=deferred_payload_bytes_;
+                deferred_payload_.write(aligned.data(),static_cast<std::streamsize>(aligned.size()));
+                if(!deferred_payload_)throw std::runtime_error("deferred payload write failure");
+                deferred_payload_bytes_+=aligned.size();
+                ev.rows.push_back(DeferredRow{chosen[i],begin[i],end[i],offset});
+            }
+            deferred_events_.push_back(std::move(ev));
+        }else{
+            for(std::size_t r=0;r<cursor_.size();++r){
+                const auto it=std::find(chosen.begin(),chosen.end(),r);
+                if(it==chosen.end())gaps(r,msa.columns);
+                else write(r,msa.rows[static_cast<std::size_t>(it-chosen.begin())].bases);
+            }
         }
         for(std::size_t i=0;i<chosen.size();++i){
             const auto r=chosen[i];cursor_[r]=end[i];
@@ -221,12 +337,34 @@ public:
                     <<(rescued[i] ? "\tRESCUE_K9_10_HEURISTIC_NOT_VERIFIED\n" :
                                       "\tHEURISTIC_NOT_VERIFIED\n");
         }
+        const auto old_width=width_;
         width_+=msa.columns;
+        recordShadow(window,block,"ACCEPTED","LOCAL_ABPOA",old_width,msa.columns,chosen,begin,end);
     }
     void publish() {
         for(std::size_t r=0;r<cursor_.size();++r)
             if(cursor_[r]!=fasta_.reads()[r].bases)throw std::runtime_error("not all original DNA was consumed");
+        if(!v32_dest_.empty())discoverPrivateBridges();
+        if(!v33_dest_.empty())verifyPrivateBridgesLocally();
+        if(!v33b_dest_.empty())verifyPrivateBridgeInteriors();
+        if(deferred_mode_)replayDeferredAssembly();
         for(auto& o:spools_){o->flush();o->close();if(!*o)throw std::runtime_error("spool finalization failed");}
+        // Validate a full logical partition of every row before publishing.
+        // The record describes the pre-duplicate-sync construction, by design.
+        if(shadow_enabled_){
+            if(shadow_columns_!=width_ || shadow_cursor_!=cursor_)
+                throw std::runtime_error("v3 shadow ledger does not cover authoritative Stage");
+            shadow_.flush();shadow_.close();
+            if(!shadow_)throw std::runtime_error("v3 shadow ledger finalization failed");
+        }
+        // Pre-reconciliation ledger is closed and validated above. The v3.3c
+        // experimental refinement changes only the final replayed rows;
+        // it publishes a separate authoritative edit log for those changes.
+        if(!v33c_dest_.empty())reconcileNativePrivateBridges();
+        // Experimental invariant: exactly identical input sequences may share
+        // the same gapped MSA row. This changes no nucleotide or column count.
+        // Synchronize private staged rows BEFORE publication and SP scoring.
+        synchronizeExactDuplicateRows();
         journal_.flush();journal_.close();if(!journal_)throw std::runtime_error("report finalization failed");
         std::ofstream out(dir_/"final.fasta",std::ios::binary|std::ios::trunc);
         if(!out)throw std::runtime_error("cannot write staged aligned FASTA");
@@ -264,10 +402,1377 @@ public:
         }
         out.flush();out.close();if(!out)throw std::runtime_error("final FASTA write failed");
         fs::create_hard_link(dir_/"final.fasta",out_);
-        try{fs::create_hard_link(dir_/"blocks.tsv",report_);}catch(...){std::error_code ec;fs::remove(out_,ec);throw;}
+        try{
+            fs::create_hard_link(dir_/"blocks.tsv",report_);
+            if(shadow_enabled_)fs::create_hard_link(dir_/"provisional.tsv",shadow_dest_);
+            // The proposal file is published LAST. It never changes FASTA/blocks.
+            if(!v32_dest_.empty())fs::create_hard_link(dir_/"v32proposals.tsv",v32_dest_);
+            if(!v33_dest_.empty())fs::create_hard_link(dir_/"v33local.tsv",v33_dest_);
+            if(!v33b_dest_.empty())fs::create_hard_link(dir_/"v33binterior.tsv",v33b_dest_);
+            if(!v33c_dest_.empty())fs::create_hard_link(dir_/"v33creconcile.tsv",v33c_dest_);
+        }catch(...){
+            std::error_code ec;
+            fs::remove(out_,ec);fs::remove(report_,ec);
+            // Do not remove shadow_dest_: a concurrent writer may own that path.
+            // This is the final link operation, so our own shadow cannot have
+            // been published if it failed.
+            throw;
+        }
     }
     std::ofstream& report(){return journal_;}
 private:
+    // v3.1: a REAL intermediate operation representation. In deferred mode,
+    // the row spools are written exactly once, at publish(), by replaying these
+    // validated operations. No homology rescue or choice of new blocks here.
+    struct DeferredRow {
+        std::size_t read;
+        Pos from,to;
+        Pos payload_offset;  // used only for ACCEPTED rows
+    };
+    struct DeferredEvent {
+        bool is_private=false;
+        Pos column_begin=0,columns=0;
+        std::vector<DeferredRow> rows;
+    };
+    // v3.2: candidate-only search for unique exact forward-strand 31-mers.
+    // No proposal is incorporated into Stage, no events are reordered and no
+    // biological homology is assumed. An independent validation pass is needed.
+    void discoverPrivateBridges(){
+        if(!deferred_mode_)throw std::runtime_error("v3.2 requires deferred events");
+        static constexpr Pos K=31, STRIDE=257, CHUNK=1<<16, SHIFT_BIN=8192;
+        static constexpr std::uint64_t MASK=(std::uint64_t{1}<<62)-1;
+        struct Range {Pos from,to;std::size_t event;bool is_private;};
+        struct Seed {Pos pos;std::size_t event;unsigned sampled=0,source_occ=0,target_occ=0;Pos target_pos=0;};
+        struct Hit {Pos source,target;std::size_t source_ev,target_ev;bool target_private;};
+        const auto n=cursor_.size();
+        std::vector<std::vector<Range>> intervals(n);
+        for(std::size_t e=0;e<deferred_events_.size();++e){
+            const auto& ev=deferred_events_[e];
+            for(const auto& row:ev.rows){
+                if(row.from<row.to)intervals[row.read].push_back({row.from,row.to,e,ev.is_private});
+            }
+        }
+        // Scan the WHOLE original read using rolling exact 2-bit 31-mers;
+        // uniqueness is assessed over the full read, not just private regions.
+        const auto scan=[&](std::size_t r,const auto& onKmer){
+            std::uint64_t code=0;unsigned valid=0;
+            const Pos len=fasta_.reads()[r].bases;
+            for(Pos begin=0;begin<len;){
+                const Pos count=std::min(CHUNK,len-begin);
+                const auto chunk=fasta_.slice(r,begin,count,CHUNK);
+                for(std::size_t j=0;j<chunk.size();++j){
+                    unsigned b=0;const char c=chunk[j];
+                    if(c=='A')b=0;else if(c=='C')b=1;
+                    else if(c=='G')b=2;else if(c=='T')b=3;
+                    else {code=0;valid=0;continue;}
+                    code=((code<<2)|b)&MASK;
+                    if(valid<K)++valid;
+                    if(valid==K)onKmer(begin+static_cast<Pos>(j)+1-K,code);
+                }
+                begin+=count;
+            }
+        };
+        const auto eventOf=[&](std::size_t r,Pos pos)->const Range*{
+            const auto& iv=intervals[r];
+            auto it=std::upper_bound(iv.begin(),iv.end(),pos,[](Pos p,const Range& x){return p<x.from;});
+            if(it==iv.begin())return nullptr;
+            --it;return pos<it->to?&*it:nullptr;
+        };
+        std::ofstream out(dir_/"v32proposals.tsv",std::ios::binary|std::ios::trunc);
+        if(!out)throw std::runtime_error("cannot create v3.2 proposal spool");
+        out<<"# HALIGN4_V32_PRIVATE_BRIDGES CANDIDATE_ONLY NO_MSA_EDITS NO_HOMOLOGY_TRUTH\n";
+        out<<"source_read\ttarget_read\tsource_event\ttarget_event\ttarget_kind\t"
+              "source_start\tsource_end\ttarget_start\ttarget_end\tunique_31mer_anchors\t"
+              "source_span\ttarget_span\tshift_bin\tdecision\n";
+        std::uint64_t proposals=0,private_seeds=0,unique_hits=0;
+        std::uint64_t cross_event_kmers_rejected=0;
+        for(std::size_t a=0;a<n;++a){
+            std::unordered_map<std::uint64_t,Seed> seeds;
+            // Sample position is assigned relative to each PRIVATE interval,
+            // not to absolute read zero. No species/read-specific parameters.
+            for(const auto& iv:intervals[a]){
+                if(!iv.is_private || iv.to-iv.from<K)continue;
+                for(Pos pos=iv.from;pos<=iv.to-K;){
+                    const auto bases=fasta_.slice(a,pos,K,K);
+                    std::uint64_t key=0;bool valid=true;
+                    for(char c:bases){
+                        unsigned digit=0;
+                        if(c=='A')digit=0;else if(c=='C')digit=1;
+                        else if(c=='G')digit=2;else if(c=='T')digit=3;
+                        else {valid=false;break;}
+                        key=(key<<2)|digit;
+                    }
+                    if(valid){
+                        auto& seed=seeds[key];
+                        if(seed.sampled==0){seed.pos=pos;seed.event=iv.event;}
+                        ++seed.sampled;
+                        ++private_seeds;
+                    }
+                    if(pos>std::numeric_limits<Pos>::max()-STRIDE)break;
+                    pos+=STRIDE;
+                }
+            }
+            if(seeds.empty())continue;
+            scan(a,[&](Pos, std::uint64_t key){
+                auto it=seeds.find(key);
+                if(it!=seeds.end() && it->second.source_occ<=1)++it->second.source_occ;
+            });
+            // Reject seeds that are nonunique across the ENTIRE source read.
+            for(auto it=seeds.begin();it!=seeds.end();){
+                if(it->second.sampled!=1 || it->second.source_occ!=1)it=seeds.erase(it);
+                else ++it;
+            }
+            if(seeds.empty())continue;
+            for(std::size_t b=0;b<n;++b){
+                if(b==a)continue;
+                for(auto& kv:seeds){kv.second.target_occ=0;kv.second.target_pos=0;}
+                scan(b,[&](Pos pos,std::uint64_t key){
+                    auto it=seeds.find(key);
+                    if(it!=seeds.end()){
+                        auto& seed=it->second;
+                        if(seed.target_occ==0)seed.target_pos=pos;
+                        if(seed.target_occ<=1)++seed.target_occ;
+                    }
+                });
+                // Use both interval identities and a coarse offset bin;
+                // strong proposals also require monotone, widely spaced anchors.
+                using Group=std::tuple<std::size_t,std::size_t,std::int64_t>;
+                std::map<Group,std::vector<Hit>> grouped;
+                for(const auto& kv:seeds){
+                    const auto& x=kv.second;
+                    if(x.target_occ!=1)continue;
+                    const auto* target=eventOf(b,x.target_pos);
+                    if(!target)continue;
+                    // A rolling 31-mer may start in this event but end in the
+                    // next one. Event membership requires the FULL k-mer.
+                    // eventOf() guarantees x.target_pos < target->to;
+                    // subtraction avoids unsigned underflow on short events.
+                    if(target->to-x.target_pos<K){
+                        ++cross_event_kmers_rejected;
+                        continue;
+                    }
+                    ++unique_hits;
+                    const std::int64_t shift=static_cast<std::int64_t>(x.target_pos)-static_cast<std::int64_t>(x.pos);
+                    // floor division for negative offsets
+                    const std::int64_t bin=shift>=0? shift/static_cast<std::int64_t>(SHIFT_BIN)
+                        :-((-shift+static_cast<std::int64_t>(SHIFT_BIN)-1)/static_cast<std::int64_t>(SHIFT_BIN));
+                    grouped[{x.event,target->event,bin}].push_back({x.pos,x.target_pos,x.event,target->event,target->is_private});
+                }
+                for(auto& kv:grouped){
+                    auto& hits=kv.second;
+                    if(hits.size()<8)continue;
+                    std::sort(hits.begin(),hits.end(),[](const Hit& x,const Hit& y){
+                        return x.source==y.source?x.target<y.target:x.source<y.source;
+                    });
+                    // Greedy ordered support: conservative audit only.
+                    std::vector<Hit> chain;
+                    for(const auto& h:hits){
+                        if(chain.empty() || (h.source>chain.back().source && h.target>chain.back().target))
+                            chain.push_back(h);
+                    }
+                    if(chain.size()<8)continue;
+                    const Pos src_span=chain.back().source-chain.front().source;
+                    const Pos dst_span=chain.back().target-chain.front().target;
+                    if(src_span<4096 || dst_span<4096)continue;
+                    const auto& first=chain.front(),last=chain.back();
+                    out<<fasta_.reads()[a].id<<'\t'<<fasta_.reads()[b].id<<'\t'
+                       <<first.source_ev<<'\t'<<first.target_ev<<'\t'
+                       <<(first.target_private?"PRIVATE":"ACCEPTED")<<'\t'
+                       <<first.source<<'\t'<<(last.source+K)<<'\t'
+                       <<first.target<<'\t'<<(last.target+K)<<'\t'
+                       <<chain.size()<<'\t'<<src_span<<'\t'<<dst_span<<'\t'
+                       <<std::get<2>(kv.first)<<'\t'
+                       <<"CANDIDATE_ONLY_REQUIRES_GLOBAL_CONFLICT_CHECK\n";
+                    ++proposals;
+                }
+            }
+        }
+        out.flush();out.close();
+        if(!out)throw std::runtime_error("cannot finalize v3.2 proposal spool");
+        std::cerr<<"HALIGN4_V32_PRIVATE_BRIDGES"
+                 <<"\tproposals="<<proposals
+                 <<"\tprivate_sampled_kmers="<<private_seeds
+                 <<"\tunique_pair_hits="<<unique_hits
+                 <<"\tcross_event_kmers_rejected="<<cross_event_kmers_rejected
+                 <<"\tstatus=CANDIDATE_ONLY_NO_MSA_EDITS\n";
+    }
+    // v3.3a: use the SAME native abPOA library to validate the ends of
+    // candidate regions. This is a bounded LOCAL sample, not an assertion
+    // that the full proposed span is homologous or safe to commit to the MSA.
+    // Do not alter DeferredEvent, journal, shadow, DNA or output columns.
+    void verifyPrivateBridgesLocally(){
+        if(!deferred_mode_ || v32_dest_.empty())
+            throw std::runtime_error("v3.3 local gate requires candidate-only deferred mode");
+        struct Candidate {
+            std::size_t ordinal=0;
+            std::string a,b,kind;
+            Pos a0=0,a1=0,b0=0,b1=0,anchors=0;
+        };
+        const auto path=dir_/"v32proposals.tsv";
+        std::ifstream in(path,std::ios::binary);
+        if(!in)throw std::runtime_error("cannot read v3.2 candidate spool");
+        std::string line;
+        if(!std::getline(in,line) || line.find("HALIGN4_V32_PRIVATE_BRIDGES")==std::string::npos)
+            throw std::runtime_error("v3.3 candidate provenance mismatch");
+        if(!std::getline(in,line) || line!="source_read\ttarget_read\tsource_event\ttarget_event\ttarget_kind\tsource_start\tsource_end\ttarget_start\ttarget_end\tunique_31mer_anchors\tsource_span\ttarget_span\tshift_bin\tdecision")
+            throw std::runtime_error("v3.3 candidate schema mismatch");
+        const auto number33=[](const std::string& field)->Pos {
+            if(field.empty() || field.size()>20)throw std::runtime_error("invalid candidate numeric field");
+            Pos value=0;
+            for(char c:field){
+                if(c<'0'||c>'9'||value>(std::numeric_limits<Pos>::max()-static_cast<unsigned>(c-'0'))/10)
+                    throw std::runtime_error("invalid candidate numeric field");
+                value=value*10+static_cast<unsigned>(c-'0');
+            }
+            return value;
+        };
+        std::vector<Candidate> all;
+        std::map<std::string,std::size_t> ids;
+        for(std::size_t r=0;r<fasta_.reads().size();++r)ids.emplace(fasta_.reads()[r].id,r);
+        while(std::getline(in,line)){
+            if(line.empty())continue;
+            std::vector<std::string> f;
+            std::size_t from=0;
+            while(true){const auto end=line.find('\t',from);f.push_back(line.substr(from,end==std::string::npos?end:end-from));if(end==std::string::npos)break;from=end+1;}
+            if(f.size()!=14 || !ids.count(f[0]) || !ids.count(f[1]) || f[0]==f[1])
+                throw std::runtime_error("v3.3 candidate row invalid");
+            Candidate c;
+            c.ordinal=all.size()+1;c.a=f[0];c.b=f[1];c.kind=f[4];
+            c.a0=number33(f[5]);c.a1=number33(f[6]);
+            c.b0=number33(f[7]);c.b1=number33(f[8]);c.anchors=number33(f[9]);
+            const auto source_event=number33(f[2]),target_event=number33(f[3]);
+            if(source_event>=deferred_events_.size()||target_event>=deferred_events_.size()||
+               !deferred_events_[static_cast<std::size_t>(source_event)].is_private ||
+               deferred_events_[static_cast<std::size_t>(target_event)].is_private!=(c.kind=="PRIVATE") ||
+               c.anchors<8 || c.a1<=c.a0 || c.b1<=c.b0 ||
+               c.a1>fasta_.reads()[ids.at(c.a)].bases || c.b1>fasta_.reads()[ids.at(c.b)].bases)
+                throw std::runtime_error("v3.3 candidate out of bounds");
+            const auto fullyContained=[&](std::size_t ev,std::size_t read,Pos start,Pos stop){
+                for(const auto& row:deferred_events_[ev].rows)
+                    if(row.read==read && row.from<=start && stop<=row.to)return true;
+                return false;
+            };
+            if(!fullyContained(static_cast<std::size_t>(source_event),ids.at(c.a),c.a0,c.a1) ||
+               !fullyContained(static_cast<std::size_t>(target_event),ids.at(c.b),c.b0,c.b1))
+                throw std::runtime_error("v3.3 candidate escaped its native event");
+            all.push_back(c);
+        }
+        if(!in.eof() && in.bad())throw std::runtime_error("v3.3 candidate spool read failure");
+        std::ofstream out(dir_/"v33local.tsv",std::ios::binary|std::ios::trunc);
+        if(!out)throw std::runtime_error("cannot create v3.3 local gate spool");
+        out<<"# HALIGN4_V33_LOCAL_GATE NATIVE_ABPOA_SAMPLE_ONLY NO_MSA_EDITS NO_HOMOLOGY_TRUTH\n";
+        out<<"ordinal\tsource_read\ttarget_read\ttarget_kind\tunique_31mer_anchors\tstatus\tfirst_paired_pct\tfirst_identity_pct\tlast_paired_pct\tlast_identity_pct\tnote\n";
+        const auto maxPerPairRaw=std::getenv("HALIGN4_V33_MAX_PER_PAIR");
+        unsigned maxPerPair=4;
+        if(maxPerPairRaw){
+            const auto v=number33(maxPerPairRaw);
+            if(v<1 || v>100)throw std::invalid_argument("HALIGN4_V33_MAX_PER_PAIR must be between 1 and 100");
+            maxPerPair=static_cast<unsigned>(v);
+        }
+        std::vector<std::size_t> ranked(all.size());
+        for(std::size_t i=0;i<ranked.size();++i)ranked[i]=i;
+        std::sort(ranked.begin(),ranked.end(),[&](std::size_t a,std::size_t b){
+            return all[a].anchors!=all[b].anchors?all[a].anchors>all[b].anchors:all[a].ordinal<all[b].ordinal;
+        });
+        std::map<std::pair<std::string,std::string>,std::vector<std::size_t>> chosen;
+        std::vector<bool> selected(all.size(),false);
+        const auto overlap=[](Pos a0,Pos a1,Pos b0,Pos b1)->Pos{
+            return std::max(a0,b0)<std::min(a1,b1)?std::min(a1,b1)-std::max(a0,b0):0;
+        };
+        std::uint64_t selected_count=0,skipped_overlap=0;
+        for(const auto idx:ranked){
+            const auto& c=all[idx];
+            const auto key=std::minmax(c.a,c.b);
+            const std::pair<std::string,std::string> canonical{key.first,key.second};
+            auto& other=chosen[canonical];
+            if(other.size()>=maxPerPair)continue;
+            const Pos ca0=c.a==canonical.first?c.a0:c.b0;
+            const Pos ca1=c.a==canonical.first?c.a1:c.b1;
+            const Pos cb0=c.a==canonical.first?c.b0:c.a0;
+            const Pos cb1=c.a==canonical.first?c.b1:c.a1;
+            bool duplicate=false;
+            for(const auto oldIndex:other){
+                const auto& x=all[oldIndex];
+                const Pos xa0=x.a==canonical.first?x.a0:x.b0;
+                const Pos xa1=x.a==canonical.first?x.a1:x.b1;
+                const Pos xb0=x.a==canonical.first?x.b0:x.a0;
+                const Pos xb1=x.a==canonical.first?x.b1:x.a1;
+                if(overlap(ca0,ca1,xa0,xa1)*2>=std::min(ca1-ca0,xa1-xa0) &&
+                   overlap(cb0,cb1,xb0,xb1)*2>=std::min(cb1-cb0,xb1-xb0)){
+                    duplicate=true;break;
+                }
+            }
+            if(duplicate){++skipped_overlap;continue;}
+            other.push_back(idx);selected[idx]=true;++selected_count;
+        }
+        static constexpr Pos SAMPLE=2048;
+        std::uint64_t passed=0,failed=0,errors=0;
+        for(std::size_t i=0;i<all.size();++i){
+            const auto& c=all[i];
+            out<<c.ordinal<<'\t'<<c.a<<'\t'<<c.b<<'\t'<<c.kind<<'\t'<<c.anchors<<'\t';
+            if(!selected[i]){out<<"NOT_SAMPLED\tNA\tNA\tNA\tNA\tBUDGET_OR_OVERLAP\n";continue;}
+            const Pos len=std::min({SAMPLE,c.a1-c.a0,c.b1-c.b0});
+            bool ok=true,errored=false;
+            double paired_pct[2]={0,0},identity_pct[2]={0,0};
+            for(int end=0;end<2;++end){
+                const Pos pa=end==0?c.a0:c.a1-len;
+                const Pos pb=end==0?c.b0:c.b1-len;
+                try{
+                    std::vector<native_msa::Sequence> rows={
+                        {c.a,fasta_.slice(ids.at(c.a),pa,len,SAMPLE)},
+                        {c.b,fasta_.slice(ids.at(c.b),pb,len,SAMPLE)}};
+                    native_msa::Options opts;
+                    opts.max_sequences=2;
+                    opts.max_sequence_bases=SAMPLE;
+                    opts.max_total_bases=2*SAMPLE;
+                    const auto aligned=native_msa::align(rows,opts);
+                    if(aligned.rows.size()!=2 || aligned.columns==0 ||
+                       aligned.rows[0].bases.size()!=aligned.columns ||
+                       aligned.rows[1].bases.size()!=aligned.columns){ok=false;continue;}
+                    Pos paired=0,matches=0;
+                    for(std::size_t k=0;k<aligned.columns;++k){
+                        const char a=aligned.rows[0].bases[k],b=aligned.rows[1].bases[k];
+                        if(a!='-' && b!='-'){++paired;if(a==b && a!='N')++matches;}
+                    }
+                    paired_pct[end]=100.0*static_cast<double>(paired)/static_cast<double>(len);
+                    identity_pct[end]=paired?100.0*static_cast<double>(matches)/static_cast<double>(paired):0;
+                    if(paired_pct[end]<65.0 || identity_pct[end]+1e-8<100.0*v33_min_identity_)ok=false;
+                }catch(const std::exception& ex){
+                    std::cerr<<"HALIGN4_V33_LOCAL_GATE\tordinal="<<c.ordinal<<"\tsample="<<end
+                             <<"\terror="<<ex.what()<<"\n";
+                    errored=true;ok=false;
+                }
+            }
+            if(errored){++errors;out<<"ALIGN_ERROR";}
+            else if(ok){++passed;out<<"LOCAL_SAMPLE_PASS";}
+            else {++failed;out<<"LOCAL_SAMPLE_FAIL";}
+            out<<'\t'<<paired_pct[0]<<'\t'<<identity_pct[0]
+               <<'\t'<<paired_pct[1]<<'\t'<<identity_pct[1]
+               <<"\tLOCAL_SAMPLE_ONLY_NOT_GLOBAL_RECONCILIATION\n";
+        }
+        out.flush();out.close();
+        if(!out)throw std::runtime_error("cannot finalize v3.3 local gate spool");
+        std::cerr<<"HALIGN4_V33_LOCAL_GATE\tproposals="<<all.size()
+                 <<"\tselected="<<selected_count
+                 <<"\tpassed="<<passed
+                 <<"\tfailed="<<failed
+                 <<"\terrors="<<errors
+                 <<"\tduplicates_skipped="<<skipped_overlap
+                 <<"\tstatus=SAMPLE_ONLY_NO_MSA_EDITS\n";
+    }
+    // v3.3b: examine the INSIDE of candidate spans whose endpoint samples passed.
+    // This is read-only relative to the MSA: even INTERIOR_SAMPLE_PASS does not
+    // authorize global homology, conflict resolution or assembly modification.
+    void verifyPrivateBridgeInteriors(){
+        if(v33_dest_.empty() || v32_dest_.empty() || !deferred_mode_)
+            throw std::runtime_error("v3.3b interior gate requires local gate and candidate spool");
+        const auto split=[](const std::string& row){
+            std::vector<std::string> fields;std::size_t start=0;
+            while(true){const auto end=row.find('\t',start);
+                fields.push_back(row.substr(start,end==std::string::npos?end:end-start));
+                if(end==std::string::npos)break;
+                start=end+1;
+            }
+            return fields;
+        };
+        const auto parsePos=[](const std::string& value)->Pos {
+            if(value.empty() || value.size()>20)throw std::runtime_error("v3.3b numeric field invalid");
+            Pos num=0;
+            for(char c:value){
+                if(c<'0' || c>'9' ||
+                   num>(std::numeric_limits<Pos>::max()-static_cast<unsigned>(c-'0'))/10)
+                    throw std::runtime_error("v3.3b numeric field invalid");
+                num=num*10+static_cast<unsigned>(c-'0');
+            }
+            return num;
+        };
+        std::ifstream candidate(dir_/"v32proposals.tsv",std::ios::binary);
+        std::ifstream local(dir_/"v33local.tsv",std::ios::binary);
+        if(!candidate || !local)throw std::runtime_error("v3.3b missing local/candidate spool");
+        std::string line;
+        if(!std::getline(candidate,line) || line.find("HALIGN4_V32_PRIVATE_BRIDGES")==std::string::npos ||
+           !std::getline(candidate,line) ||
+           line!="source_read\ttarget_read\tsource_event\ttarget_event\ttarget_kind\tsource_start\tsource_end\ttarget_start\ttarget_end\tunique_31mer_anchors\tsource_span\ttarget_span\tshift_bin\tdecision")
+            throw std::runtime_error("v3.3b unexpected candidate provenance/schema");
+        if(!std::getline(local,line) || line.find("HALIGN4_V33_LOCAL_GATE")==std::string::npos ||
+           !std::getline(local,line) ||
+           line!="ordinal\tsource_read\ttarget_read\ttarget_kind\tunique_31mer_anchors\tstatus\tfirst_paired_pct\tfirst_identity_pct\tlast_paired_pct\tlast_identity_pct\tnote")
+            throw std::runtime_error("v3.3b unexpected local-gate provenance/schema");
+        std::map<std::string,std::size_t> ids;
+        for(std::size_t r=0;r<fasta_.reads().size();++r)ids.emplace(fasta_.reads()[r].id,r);
+        std::ofstream out(dir_/"v33binterior.tsv",std::ios::binary|std::ios::trunc);
+        if(!out)throw std::runtime_error("v3.3b cannot create report spool");
+        out<<"# HALIGN4_V33B_INTERIOR_GATE THREE_INTERNAL_ABPOA_SAMPLES NO_MSA_EDITS NO_HOMOLOGY_TRUTH\n";
+        out<<"ordinal\tsource_read\ttarget_read\ttarget_kind\tanchors\tprevious_status\tstatus"
+           <<"\tquarter_paired_pct\tquarter_identity_pct\tmiddle_paired_pct\tmiddle_identity_pct"
+           <<"\tthreequarter_paired_pct\tthreequarter_identity_pct\tnote\n";
+        static constexpr Pos PROBE=2048;
+        std::uint64_t considered=0,passed=0,failed=0,errors=0,skipped=0,ordinal=0;
+        std::string cr,lr;
+        while(std::getline(candidate,cr)){
+            if(cr.empty())continue;
+            if(!std::getline(local,lr))throw std::runtime_error("v3.3b local report truncated");
+            const auto c=split(cr),g=split(lr);++ordinal;
+            if(c.size()!=14 || g.size()!=11 ||
+               g[0]!=std::to_string(ordinal) ||
+               g[1]!=c[0] || g[2]!=c[1] || g[3]!=c[4] || g[4]!=c[9] ||
+               !ids.count(c[0]) || !ids.count(c[1]) || c[0]==c[1])
+                throw std::runtime_error("v3.3b local/candidate reports disagree");
+            const Pos a0=parsePos(c[5]),a1=parsePos(c[6]);
+            const Pos b0=parsePos(c[7]),b1=parsePos(c[8]);
+            if(a0>=a1 || b0>=b1 || a1>fasta_.reads()[ids.at(c[0])].bases ||
+               b1>fasta_.reads()[ids.at(c[1])].bases)
+                throw std::runtime_error("v3.3b invalid span coordinates");
+            out<<ordinal<<'\t'<<c[0]<<'\t'<<c[1]<<'\t'<<c[4]<<'\t'<<c[9]<<'\t'<<g[5]<<'\t';
+            if(g[5]!="LOCAL_SAMPLE_PASS"){
+                ++skipped;
+                out<<"SKIPPED_PRIOR_GATE\tNA\tNA\tNA\tNA\tNA\tNA\tNOT_PROMOTED\n";
+                continue;
+            }
+            ++considered;
+            const Pos sample=std::min({PROBE,a1-a0,b1-b0});
+            bool ok=true,error=false;
+            std::array<double,3> pairs{{0,0,0}},ident{{0,0,0}};
+            const std::array<Pos,3> fractions{{25,50,75}};
+            for(std::size_t k=0;k<3;++k){
+                const Pos pa=a0+(a1-a0-sample)*fractions[k]/100;
+                const Pos pb=b0+(b1-b0-sample)*fractions[k]/100;
+                try{
+                    std::vector<native_msa::Sequence> rows={
+                        {c[0],fasta_.slice(ids.at(c[0]),pa,sample,PROBE)},
+                        {c[1],fasta_.slice(ids.at(c[1]),pb,sample,PROBE)}};
+                    native_msa::Options opts;
+                    opts.max_sequences=2;
+                    opts.max_sequence_bases=PROBE;
+                    opts.max_total_bases=2*PROBE;
+                    const auto a=native_msa::align(rows,opts);
+                    if(a.rows.size()!=2 || !a.columns ||
+                       a.rows[0].bases.size()!=a.columns || a.rows[1].bases.size()!=a.columns){
+                        ok=false;continue;
+                    }
+                    Pos paired=0,matches=0;
+                    for(std::size_t j=0;j<a.columns;++j){
+                        const char x=a.rows[0].bases[j],y=a.rows[1].bases[j];
+                        if(x!='-' && y!='-'){++paired;if(x==y && x!='N')++matches;}
+                    }
+                    pairs[k]=100.0*static_cast<double>(paired)/static_cast<double>(sample);
+                    ident[k]=paired?100.0*static_cast<double>(matches)/static_cast<double>(paired):0.0;
+                    if(pairs[k]<65.0 || ident[k]+1e-8<100.0*v33_min_identity_)ok=false;
+                }catch(const std::exception& e){
+                    std::cerr<<"HALIGN4_V33B_INTERIOR_GATE\tordinal="<<ordinal
+                             <<"\tprobe="<<k<<"\terror="<<e.what()<<'\n';
+                    ok=false;error=true;
+                }
+            }
+            if(error){++errors;out<<"INTERIOR_ALIGN_ERROR";}
+            else if(ok){++passed;out<<"INTERIOR_SAMPLE_PASS";}
+            else {++failed;out<<"INTERIOR_SAMPLE_FAIL";}
+            for(std::size_t k=0;k<3;++k)out<<'\t'<<pairs[k]<<'\t'<<ident[k];
+            out<<"\tSAMPLES_ONLY_NOT_GLOBAL_COMMIT\n";
+        }
+        if(!candidate.eof() && candidate.bad())throw std::runtime_error("v3.3b read error in candidates");
+        if(std::getline(local,line))throw std::runtime_error("v3.3b extra local report rows");
+        if(local.bad())throw std::runtime_error("v3.3b read error in local report");
+        out.flush();out.close();
+        if(!out)throw std::runtime_error("v3.3b cannot finalize interior report");
+        std::cerr<<"HALIGN4_V33B_INTERIOR_GATE\tproposals="<<ordinal
+                 <<"\tconsidered="<<considered<<"\tpassed="<<passed
+                 <<"\tfailed="<<failed<<"\terrors="<<errors
+                 <<"\tskipped="<<skipped
+                 <<"\tstatus=INTERIOR_SAMPLE_ONLY_NO_MSA_EDITS\n";
+    }
+    // v3.3c: first ACTUAL native MSA reconstruction.
+    // Only consume complete PRIVATE events, using full-span pairwise abPOA.
+    // Existing ACCEPTED participants are never realigned against each other:
+    // PRIVATE->ACCEPTED is a gap-column preserving insertion into the profile.
+    // PRIVATE->PRIVATE coalesces two disjoint gap-only events.
+    // Never commit proposals until *full* local alignment and cursor order pass.
+    void reconcileNativePrivateBridges(){
+        if(!deferred_mode_ || v33b_dest_.empty() || v32_dest_.empty())
+            throw std::runtime_error("v3.3c requires deferred replay and all v3.3 evidence");
+        static constexpr Pos COPY_CHUNK=1<<16;
+        // v3.3d: opt-in partial PRIVATE -> ACCEPTED rescue. This is an
+        // experimental extension of v3.3c, never enabled for legacy runs.
+        bool partial_enabled=false;
+        if(const char* flag=std::getenv("HALIGN4_V33D_PARTIAL_RECONCILE")){
+            if(std::string(flag)!="1")
+                throw std::invalid_argument("HALIGN4_V33D_PARTIAL_RECONCILE accepts only 1");
+            partial_enabled=true;
+        }
+        // v3.3f: opt-in assembly of several compatible private/private
+        // anchored windows. In particular, PRIVATE targets must not be excluded
+        // simply because both containing events are longer than max_bases.
+        bool private_private_windows=false;
+        if(const char* flag=std::getenv("HALIGN4_V33F_PRIVATE_PRIVATE_WINDOWS")){
+            if(std::string(flag)!="1")
+                throw std::invalid_argument("HALIGN4_V33F_PRIVATE_PRIVATE_WINDOWS accepts only 1");
+            if(!partial_enabled)
+                throw std::invalid_argument("v3.3f needs HALIGN4_V33D_PARTIAL_RECONCILE=1");
+            private_private_windows=true;
+        }
+        Pos max_pp_windows=64;
+        if(const char* cap=std::getenv("HALIGN4_V33F_MAX_WINDOWS_PER_PAIR")){
+            max_pp_windows=number(cap);
+            if(max_pp_windows<1 || max_pp_windows>256)
+                throw std::invalid_argument("HALIGN4_V33F_MAX_WINDOWS_PER_PAIR must be 1..256");
+        }
+        Pos max_private=6000000;
+        if(const char* cap=std::getenv("HALIGN4_V33D_MAX_PRIVATE_BASES")){
+            max_private=number(cap);
+            if(max_private<32768 || max_private>20000000)
+                throw std::invalid_argument("HALIGN4_V33D_MAX_PRIVATE_BASES must be 32768..20000000");
+        }
+        Pos max_bases=32768;
+        if(const char* cap=std::getenv("HALIGN4_V33C_MAX_BASES")){
+            max_bases=number(cap);
+            if(max_bases<2048 || max_bases>100000)
+                throw std::invalid_argument("HALIGN4_V33C_MAX_BASES must be 2048..100000");
+        }
+        // A candidate may occupy only a small anchored interval within a much
+        // larger ACCEPTED event. This cap controls only temporary profile memory.
+        Pos max_target_columns=12000000;
+        if(const char* cap=std::getenv("HALIGN4_V33E_MAX_TARGET_COLUMNS")){
+            max_target_columns=number(cap);
+            if(max_target_columns<32768 || max_target_columns>20000000)
+                throw std::invalid_argument("HALIGN4_V33E_MAX_TARGET_COLUMNS must be 32768..20000000");
+        }
+        Pos local_window=8192;
+        if(const char* cap=std::getenv("HALIGN4_V33E_WINDOW")){
+            local_window=number(cap);
+            if(local_window<512 || local_window>100000)
+                throw std::invalid_argument("HALIGN4_V33E_WINDOW must be 512..100000");
+        }
+        struct Proposal {
+            std::size_t a=0,b=0,source_e=0,target_e=0;
+            Pos anchors=0,source_lo=0,source_hi=0,target_lo=0,target_hi=0;
+            std::string kind;
+            Pos ordinal=0;
+        };
+        std::map<std::string,std::size_t> ids;
+        for(std::size_t r=0;r<fasta_.reads().size();++r)
+            ids.emplace(fasta_.reads()[r].id,r);
+        std::ifstream proposals(dir_/"v32proposals.tsv",std::ios::binary);
+        std::ifstream gated(dir_/"v33binterior.tsv",std::ios::binary);
+        if(!proposals || !gated)throw std::runtime_error("v3.3c missing candidate/gate reports");
+        std::string line;
+        if(!std::getline(proposals,line) ||
+           line.find("HALIGN4_V32_PRIVATE_BRIDGES")==std::string::npos ||
+           !std::getline(proposals,line) ||
+           line!="source_read\ttarget_read\tsource_event\ttarget_event\ttarget_kind\tsource_start\tsource_end\ttarget_start\ttarget_end\tunique_31mer_anchors\tsource_span\ttarget_span\tshift_bin\tdecision")
+            throw std::runtime_error("v3.3c candidate schema mismatch");
+        if(!std::getline(gated,line) ||
+           line.find("HALIGN4_V33B_INTERIOR_GATE")==std::string::npos ||
+           !std::getline(gated,line) || line.find("ordinal\tsource_read\ttarget_read\t")!=0)
+            throw std::runtime_error("v3.3c interior gate schema mismatch");
+        std::vector<Proposal> todo;
+        std::uint64_t ordinal=0,qualified=0;
+        std::string p_row,g_row;
+        while(std::getline(proposals,p_row)){
+            if(p_row.empty())continue;
+            if(!std::getline(gated,g_row))throw std::runtime_error("v3.3c gate truncated");
+            const auto p=tabs(p_row),g=tabs(g_row);++ordinal;
+            if(p.size()!=14 || g.size()!=14 || g[0]!=std::to_string(ordinal) ||
+               g[1]!=p[0] || g[2]!=p[1] || g[3]!=p[4] || g[4]!=p[9])
+                throw std::runtime_error("v3.3c candidate/gate ordinal mismatch");
+            if(g[6]!="INTERIOR_SAMPLE_PASS")continue;
+            ++qualified;
+            if(!ids.count(p[0])||!ids.count(p[1])||p[0]==p[1])
+                throw std::runtime_error("v3.3c invalid read IDs");
+            Proposal q;
+            q.a=ids.at(p[0]);q.b=ids.at(p[1]);
+            q.source_e=static_cast<std::size_t>(number(p[2]));
+            q.target_e=static_cast<std::size_t>(number(p[3]));
+            q.kind=p[4];q.anchors=number(p[9]);q.ordinal=ordinal;
+            q.source_lo=number(p[5]);q.source_hi=number(p[6]);
+            q.target_lo=number(p[7]);q.target_hi=number(p[8]);
+            if(q.anchors<8 || q.source_e>=deferred_events_.size() ||
+               q.target_e>=deferred_events_.size() || q.source_e==q.target_e)
+                continue;
+            const auto& se=deferred_events_[q.source_e];
+            const auto& te=deferred_events_[q.target_e];
+            if(!se.is_private || se.rows.size()!=1 || se.rows[0].read!=q.a ||
+               (q.kind=="PRIVATE")!=te.is_private ||
+               (te.is_private && (te.rows.size()!=1 || te.rows[0].read!=q.b)))continue;
+            const auto found=std::find_if(te.rows.begin(),te.rows.end(),[&](const DeferredRow& r){return r.read==q.b;});
+            if(found==te.rows.end())continue;
+            // Do not infer that an arbitrary inner k-mer represents the whole
+            // event; a complete native alignment is mandatory below.
+            if(number(p[5])<se.rows[0].from || number(p[6])>se.rows[0].to ||
+               number(p[7])<found->from || number(p[8])>found->to)continue;
+            todo.push_back(std::move(q));
+        }
+        if(std::getline(gated,line))throw std::runtime_error("v3.3c extra gate records");
+        if(proposals.bad()||gated.bad())throw std::runtime_error("v3.3c evidence read error");
+        // Higher support first. Equal support deterministic by event/ordinal.
+        std::sort(todo.begin(),todo.end(),[](const Proposal& x,const Proposal& y){
+            if(x.anchors!=y.anchors)return x.anchors>y.anchors;
+            if(x.kind!=y.kind)return x.kind=="ACCEPTED";
+            return x.ordinal<y.ordinal;
+        });
+        const auto n=fasta_.reads().size();
+        std::vector<bool> used(deferred_events_.size(),false);
+        std::map<std::size_t,std::vector<std::string>> replacement;
+        std::set<std::size_t> removed;
+        std::vector<std::ifstream> original(n);
+        for(std::size_t r=0;r<n;++r){
+            const auto path=dir_/("read_"+std::to_string(r)+".raw");
+            original[r].open(path,std::ios::binary);
+            if(!original[r] || fs::file_size(path)!=width_)
+                throw std::runtime_error("v3.3c cannot read replayed row spool");
+        }
+        const auto readOld=[&](std::size_t r,const DeferredEvent& ev)->std::string {
+            const Pos cap=(partial_enabled?max_target_columns:(2*max_bases+65536));
+            if(ev.columns>cap)
+                throw std::runtime_error("v3.3e event exceeds supported profile buffer");
+            std::string result(static_cast<std::size_t>(ev.columns),'\0');
+            auto& in=original[r];in.clear();
+            in.seekg(static_cast<std::streamoff>(ev.column_begin));
+            in.read(result.data(),static_cast<std::streamsize>(result.size()));
+            if(in.gcount()!=static_cast<std::streamsize>(result.size()))
+                throw std::runtime_error("v3.3c truncated original alignment");
+            return result;
+        };
+        std::ofstream report(dir_/"v33creconcile.tsv",std::ios::binary|std::ios::trunc);
+        if(!report)throw std::runtime_error("v3.3c cannot create reconciliation log");
+        report<<"# HALIGN4_V33C_NATIVE_RECONCILE POST_REPLAY ACTUAL_MSA_EDITS ";
+        report<<"PRIOR_BLOCKS_AND_SHADOW_REMAIN_FIRST_PASS\n";
+        report<<"ordinal\tsource_read\ttarget_read\tprivate_event\ttarget_event\tmode\tanchors"
+              "\told_private_columns\told_target_columns\tnew_columns\tpaired_pct\tidentity_pct\tstatus\n";
+        Pos attempts=0,commits=0,commit_accepted=0,commit_private=0,partial_commits=0;
+        std::map<std::string,Pos> skip;
+        const auto mark=[&](int pass,const char* label){if(pass==1)++skip[label];};
+        std::set<std::pair<std::size_t,std::size_t>> tried_private_pairs;
+        Pos pp_groups_seen=0,pp_groups_committed=0,pp_windows_attempted=0,
+            pp_windows_committed=0,pp_recovered_pairs=0;
+        // First preserve all v3.3c full-event commits, in identical order.
+        // Only then attempt new partial rescues on events still unused.
+        for(int pass=0;pass<(partial_enabled?2:1);++pass){
+        for(const auto& q:todo){
+            if(used[q.source_e]||used[q.target_e]){mark(pass,"USED_EVENT");continue;}
+            const auto& se=deferred_events_[q.source_e];
+            const auto& te=deferred_events_[q.target_e];
+            const auto& src=se.rows[0];
+            const auto tr=std::find_if(te.rows.begin(),te.rows.end(),[&](const DeferredRow& x){return x.read==q.b;});
+            if(tr==te.rows.end()){mark(pass,"TARGET_ROW_MISSING");continue;}
+            // v3.3f: TRUE PRIVATE -> PRIVATE *partial* reconciliation. Both
+            // events are gap-only for all other reads; a collinear set of
+            // non-overlapping windows can be grouped into an aligned block.
+            // The unaligned prefix and suffix of each read remain private.
+            if(pass==1 && te.is_private && private_private_windows){
+                const auto key=std::make_pair(std::min(q.source_e,q.target_e),
+                                              std::max(q.source_e,q.target_e));
+                if(!tried_private_pairs.insert(key).second)continue;
+                ++pp_groups_seen;
+                const auto& first=deferred_events_[key.first];
+                const auto& last=deferred_events_[key.second];
+                if(first.rows.size()!=1 || last.rows.size()!=1 ||
+                   !first.is_private || !last.is_private){mark(pass,"PP_EVENT_GEOMETRY");continue;}
+                const auto fr=first.rows[0],lr=last.rows[0];
+                if(fr.read==lr.read){mark(pass,"PP_SAME_READ");continue;}
+                const Pos f_len=fr.to-fr.from,l_len=lr.to-lr.from;
+                if(f_len<512 || l_len<512 ||
+                   f_len>max_private || l_len>max_private){mark(pass,"PP_EVENT_OUTSIDE_CAP");continue;}
+                // Moving a later read's prefix before the earlier event, or
+                // the earlier read's suffix after the later event, is safe only
+                // if neither read has intervening alignment events.
+                bool order_conflict=false;
+                for(std::size_t e=key.first+1;e<key.second && !order_conflict;++e)
+                    for(const auto& row:deferred_events_[e].rows)
+                        if(row.read==fr.read || row.read==lr.read){order_conflict=true;break;}
+                if(order_conflict){mark(pass,"PP_ORDER_CROSSING");continue;}
+                struct PairWindow {
+                    Pos f0=0,f1=0,l0=0,l1=0,anchors=0,ordinal=0;
+                    Pos paired=0,matches=0;
+                    std::string fa,lb;
+                };
+                std::vector<PairWindow> windows;
+                for(const auto& z:todo){
+                    if(z.kind!="PRIVATE" ||
+                       std::min(z.source_e,z.target_e)!=key.first ||
+                       std::max(z.source_e,z.target_e)!=key.second)continue;
+                    const bool forward=z.source_e==key.first;
+                    const Pos f0=forward?z.source_lo:z.target_lo;
+                    const Pos f1=forward?z.source_hi:z.target_hi;
+                    const Pos l0=forward?z.target_lo:z.source_lo;
+                    const Pos l1=forward?z.target_hi:z.source_hi;
+                    if(f0<fr.from || f1>fr.to || f0>=f1 ||
+                       l0<lr.from || l1>lr.to || l0>=l1)continue;
+                    const Pos want=std::min({local_window,max_bases,f_len,l_len});
+                    if(want<512)continue;
+                    const auto centered=[&](Pos begin,Pos end,Pos a,Pos b){
+                        const Pos center=a+(b-a)/2;
+                        Pos from=(center>begin+want/2?center-want/2:begin);
+                        if(from>end-want)from=end-want;
+                        return from;
+                    };
+                    PairWindow w;
+                    w.f0=centered(fr.from,fr.to,f0,f1);
+                    w.f1=w.f0+want;
+                    w.l0=centered(lr.from,lr.to,l0,l1);
+                    w.l1=w.l0+want;
+                    w.anchors=z.anchors;
+                    w.ordinal=z.ordinal;
+                    windows.push_back(std::move(w));
+                }
+                if(windows.empty()){mark(pass,"PP_NO_ANCHORED_WINDOWS");continue;}
+                // Deterministic weighted-greedy collinearity. Only a window
+                // which actually PASSES native alignment reserves its span;
+                // a failed high-support hypothesis cannot mask a lower one.
+                std::sort(windows.begin(),windows.end(),[](const PairWindow& a,const PairWindow& b){
+                    if(a.anchors!=b.anchors)return a.anchors>b.anchors;
+                    return a.ordinal<b.ordinal;
+                });
+                std::vector<PairWindow> chosen;
+                for(auto w:windows){
+                    if(chosen.size()>=max_pp_windows)break;
+                    bool conflict=false;
+                    for(const auto& old:chosen){
+                        if(!((w.f1<=old.f0 && w.l1<=old.l0) ||
+                             (old.f1<=w.f0 && old.l1<=w.l0))){conflict=true;break;}
+                    }
+                    if(conflict)continue;
+                    ++attempts;
+                    ++pp_windows_attempted;
+                    try{
+                        std::vector<native_msa::Sequence> dna={
+                            {fasta_.reads()[fr.read].id,fasta_.slice(fr.read,w.f0,w.f1-w.f0,max_bases)},
+                            {fasta_.reads()[lr.read].id,fasta_.slice(lr.read,w.l0,w.l1-w.l0,max_bases)}};
+                        native_msa::Options opts;
+                        opts.max_sequences=2;
+                        opts.max_sequence_bases=static_cast<std::size_t>(max_bases);
+                        opts.max_total_bases=static_cast<std::size_t>(2*max_bases);
+                        const auto a=native_msa::align(dna,opts);
+                        if(a.rows.size()!=2 || !a.columns ||
+                           a.rows[0].id!=dna[0].id || a.rows[1].id!=dna[1].id ||
+                           a.rows[0].bases.size()!=a.columns ||
+                           a.rows[1].bases.size()!=a.columns)continue;
+                        auto strip=[](const std::string& x){
+                            std::string y;y.reserve(x.size());
+                            for(char c:x)if(c!='-')y.push_back(c);
+                            return y;
+                        };
+                        if(strip(a.rows[0].bases)!=dna[0].bases ||
+                           strip(a.rows[1].bases)!=dna[1].bases)continue;
+                        for(std::size_t i=0;i<a.columns;++i){
+                            const char x=a.rows[0].bases[i],y=a.rows[1].bases[i];
+                            if(x!='-'&&y!='-'){
+                                ++w.paired;
+                                if(x==y && x!='N')++w.matches;
+                            }
+                        }
+                        const double paired_pct=100.0*static_cast<double>(w.paired)/
+                            static_cast<double>(std::min(w.f1-w.f0,w.l1-w.l0));
+                        const double identity_pct=w.paired?100.0*static_cast<double>(w.matches)/
+                            static_cast<double>(w.paired):0.0;
+                        if(paired_pct<65.0 || identity_pct+1e-8<100.0*v33_min_identity_)
+                            continue;
+                        w.fa=a.rows[0].bases;
+                        w.lb=a.rows[1].bases;
+                        chosen.push_back(std::move(w));
+                    }catch(const std::exception& e){
+                        std::cerr<<"HALIGN4_V33F_PRIVATE_PRIVATE\tordinal="<<w.ordinal
+                                 <<"\tlocal_reject="<<e.what()<<'\n';
+                    }
+                }
+                if(chosen.empty()){mark(pass,"PP_NO_NATIVE_PASS");continue;}
+                std::sort(chosen.begin(),chosen.end(),[](const PairWindow& a,const PairWindow& b){
+                    return a.f0<b.f0;
+                });
+                try{
+                    std::vector<std::string> front(n),back(n);
+                    const auto appendPrivate=[&](std::vector<std::string>& dst,
+                                                 std::size_t r,Pos from,Pos to){
+                        if(to<from)throw std::runtime_error("v3.3f reversed private interval");
+                        const Pos len=to-from;
+                        if(!len)return;
+                        const std::string bases=fasta_.slice(r,from,len,max_private);
+                        for(std::size_t k=0;k<n;++k){
+                            if(k==r)dst[k]+=bases;
+                            else dst[k].append(static_cast<std::size_t>(len),'-');
+                        }
+                    };
+                    Pos fc=fr.from,lc=lr.from,pairs=0,matches=0,window_bases=0;
+                    for(const auto& w:chosen){
+                        if(w.f0<fc || w.l0<lc)
+                            throw std::runtime_error("v3.3f nonmonotone accepted windows");
+                        appendPrivate(front,fr.read,fc,w.f0);
+                        appendPrivate(front,lr.read,lc,w.l0);
+                        if(w.fa.size()!=w.lb.size())
+                            throw std::runtime_error("v3.3f native aligned window widths disagree");
+                        for(std::size_t k=0;k<n;++k){
+                            if(k==fr.read)front[k]+=w.fa;
+                            else if(k==lr.read)front[k]+=w.lb;
+                            else front[k].append(w.fa.size(),'-');
+                        }
+                        fc=w.f1;lc=w.l1;
+                        pairs+=w.paired;matches+=w.matches;
+                        window_bases+=w.f1-w.f0;
+                    }
+                    appendPrivate(back,fr.read,fc,fr.to);
+                    appendPrivate(back,lr.read,lc,lr.to);
+                    const auto width_front=front[0].size();
+                    const auto width_back=back[0].size();
+                    if(!width_front || width_front+width_back>first.columns+last.columns)
+                        throw std::runtime_error("v3.3f invalid replacement width");
+                    for(std::size_t k=0;k<n;++k)
+                        if(front[k].size()!=width_front || back[k].size()!=width_back)
+                            throw std::runtime_error("v3.3f nonrectangular replacement");
+                    auto strip=[](const std::string& x){
+                        std::string y;y.reserve(x.size());
+                        for(char c:x)if(c!='-')y.push_back(c);
+                        return y;
+                    };
+                    if(strip(front[fr.read])+strip(back[fr.read])!=
+                           fasta_.slice(fr.read,fr.from,f_len,max_private) ||
+                       strip(front[lr.read])+strip(back[lr.read])!=
+                           fasta_.slice(lr.read,lr.from,l_len,max_private))
+                        throw std::runtime_error("v3.3f private event DNA mismatch");
+                    for(std::size_t k=0;k<n;++k)
+                        if(k!=fr.read && k!=lr.read &&
+                           (front[k].find_first_not_of('-')!=std::string::npos ||
+                            back[k].find_first_not_of('-')!=std::string::npos))
+                            throw std::runtime_error("v3.3f polluted unrelated read");
+                    if(!pairs || width_front+width_back!=first.columns+last.columns-pairs)
+                        throw std::runtime_error("v3.3f inconsistent number of newly paired bases");
+                    if(replacement.count(key.first) || replacement.count(key.second) ||
+                       removed.count(key.first) || removed.count(key.second))
+                        throw std::runtime_error("v3.3f event already staged");
+                    if(!replacement.emplace(key.first,std::move(front)).second)
+                        throw std::runtime_error("v3.3f first event already replaced");
+                    try{
+                        if(width_back){
+                            if(!replacement.emplace(key.second,std::move(back)).second)
+                                throw std::runtime_error("v3.3f second event already replaced");
+                        }else removed.insert(key.second);
+                    }catch(...){replacement.erase(key.first);throw;}
+                    used[key.first]=used[key.second]=true;
+                    ++commits;++partial_commits;++commit_private;++pp_groups_committed;
+                    pp_windows_committed+=static_cast<Pos>(chosen.size());
+                    pp_recovered_pairs+=pairs;
+                    report<<q.ordinal<<'\t'<<fasta_.reads()[fr.read].id<<'\t'
+                          <<fasta_.reads()[lr.read].id<<'\t'<<key.first<<'\t'<<key.second
+                          <<"\tPRIVATE\t"<<q.anchors<<'\t'<<first.columns<<'\t'
+                          <<last.columns<<'\t'<<width_front+width_back<<'\t'
+                          <<(100.0*static_cast<double>(pairs)/window_bases)
+                          <<'\t'<<(100.0*static_cast<double>(matches)/pairs)
+                          <<"\tCOMMITTED_MULTI_WINDOW_PRIVATE_NATIVE_ABPOA\n";
+                }catch(const std::exception& e){
+                    std::cerr<<"HALIGN4_V33F_PRIVATE_PRIVATE\tgroup="<<key.first<<","<<key.second
+                             <<"\tstaging_reject="<<e.what()<<'\n';
+                    mark(pass,"PP_STAGING_REJECT");
+                }
+                continue;
+            }
+            const Pos sl=src.to-src.from,tl=tr->to-tr->from;
+            // Keep the original whole-event v3.3c pass unchanged. In the
+            // second pass, recover an anchored source slice against an anchored
+            // ACCEPTED target slice, even if the enclosing target event is long.
+            const bool partial=(sl>max_bases || tl>max_bases ||
+                               te.columns>2*max_bases+65536) && !te.is_private;
+            if(pass==0 && partial)continue;
+            if(pass==1 && !partial){mark(pass,"NOT_PARTIAL");continue;}
+            if(sl<512 || tl<512){mark(pass,"TOO_SHORT");continue;}
+            if(!partial && (sl>max_bases || tl>max_bases ||
+                            te.columns>2*max_bases+65536)){
+                mark(pass,"WHOLE_EVENT_TOO_BIG");continue;
+            }
+            if(partial && (!partial_enabled || te.is_private ||
+                           sl>max_private || te.columns>max_target_columns)){
+                mark(pass,"PARTIAL_NOT_ELIGIBLE_OR_OVER_CAP");continue;
+            }
+            Pos chosen_from=src.from,chosen_to=src.to;
+            Pos target_from=tr->from,target_to=tr->to;
+            if(partial){
+                const Pos want=std::min({local_window,max_bases,sl,tl});
+                if(want<512){mark(pass,"WINDOW_TOO_SHORT");continue;}
+                const auto centered=[&](Pos left,Pos right,Pos lo,Pos hi)->Pos{
+                    const Pos middle=lo+(hi-lo)/2;
+                    const Pos half=want/2;
+                    Pos from=(middle>left+half?middle-half:left);
+                    if(from>right-want)from=right-want;
+                    return from;
+                };
+                chosen_from=centered(src.from,src.to,q.source_lo,q.source_hi);
+                chosen_to=chosen_from+want;
+                target_from=centered(tr->from,tr->to,q.target_lo,q.target_hi);
+                target_to=target_from+want;
+                if(chosen_from>=chosen_to || chosen_to>src.to ||
+                   target_from>=target_to || target_to>tr->to){
+                    mark(pass,"WINDOW_OUT_OF_BOUNDS");continue;
+                }
+            }
+            const Pos chosen_length=chosen_to-chosen_from;
+            const Pos target_length=target_to-target_from;
+            // Moving a whole PRIVATE interval past an event containing its
+            // read would reverse original DNA order. Such edits are forbidden.
+            const auto lo=std::min(q.source_e,q.target_e),hi=std::max(q.source_e,q.target_e);
+            bool crossing=false;
+            for(auto e=lo+1;e<hi && !crossing;++e){
+                for(const auto& row:deferred_events_[e].rows)
+                    if(row.read==q.a || (te.is_private && row.read==q.b)){
+                        crossing=true;break;
+                    }
+            }
+            if(crossing){mark(pass,"ORDER_CROSSING");continue;}
+            if(!te.is_private){
+                for(const auto& row:te.rows)if(row.read==q.a)crossing=true;
+            }
+            if(crossing){mark(pass,"SOURCE_ALREADY_IN_TARGET");continue;}
+            ++attempts;
+            try{
+                std::vector<native_msa::Sequence> dna={
+                    {fasta_.reads()[q.a].id,fasta_.slice(q.a,chosen_from,chosen_length,max_bases)},
+                    {fasta_.reads()[q.b].id,fasta_.slice(q.b,target_from,target_length,max_bases)}};
+                native_msa::Options opts;
+                opts.max_sequences=2;
+                opts.max_sequence_bases=static_cast<std::size_t>(max_bases);
+                opts.max_total_bases=static_cast<std::size_t>(2*max_bases);
+                const auto aligned=native_msa::align(dna,opts);
+                if(aligned.rows.size()!=2 || aligned.columns==0 ||
+                   aligned.rows[0].id!=dna[0].id || aligned.rows[1].id!=dna[1].id ||
+                   aligned.rows[0].bases.size()!=aligned.columns ||
+                   aligned.rows[1].bases.size()!=aligned.columns)continue;
+                Pos paired=0,matches=0;
+                for(std::size_t c=0;c<aligned.columns;++c){
+                    const char a=aligned.rows[0].bases[c],b=aligned.rows[1].bases[c];
+                    if(a!='-' && b!='-'){
+                        ++paired;
+                        if(a==b && a!='N')++matches;
+                    }
+                }
+                const double paired_pct=100.0*static_cast<double>(paired)/static_cast<double>(std::min(chosen_length,target_length));
+                const double identity_pct=paired?100.0*static_cast<double>(matches)/static_cast<double>(paired):0.0;
+                if(paired_pct<65.0 || identity_pct+1e-8<100.0*v33_min_identity_){
+                    mark(pass,"LOCAL_IDENTITY_OR_COVERAGE");continue;
+                }
+                auto strip=[](const std::string& x){std::string y;for(char c:x)if(c!='-')y.push_back(c);return y;};
+                if(strip(aligned.rows[0].bases)!=dna[0].bases ||
+                   strip(aligned.rows[1].bases)!=dna[1].bases)continue;
+                std::vector<std::string> newrows(n);
+                std::size_t insertion=0,erasure=0;
+                if(te.is_private){
+                    insertion=lo;erasure=hi;
+                    for(auto& row:newrows)row.assign(aligned.columns,'-');
+                    newrows[q.a]=aligned.rows[0].bases;
+                    newrows[q.b]=aligned.rows[1].bases;
+                }else{
+                    insertion=q.target_e;erasure=q.source_e;
+                    std::vector<std::string> old(n);
+                    for(std::size_t r=0;r<n;++r)old[r]=readOld(r,te);
+                    // Map the selected target-base interval back into the
+                    // multi-sequence ACCEPTED profile. Preserve all columns
+                    // outside that interval without changing existing pairings.
+                    std::size_t begin_col=0,end_col=old[q.b].size();
+                    if(partial){
+                        const Pos begin_base=target_from-tr->from;
+                        const Pos end_base=target_to-tr->from;
+                        Pos count=0;
+                        bool found_begin=false,found_end=false;
+                        for(std::size_t col=0;col<=old[q.b].size();++col){
+                            if(!found_begin && count==begin_base){begin_col=col;found_begin=true;}
+                            if(!found_end && count==end_base){end_col=col;found_end=true;break;}
+                            if(col<old[q.b].size() && old[q.b][col]!='-')++count;
+                        }
+                        if(!found_begin || !found_end || end_col<=begin_col){
+                            mark(pass,"PROFILE_CURSOR");continue;
+                        }
+                    }
+                    if(old[q.a].find_first_not_of('-')!=std::string::npos)
+                        throw std::runtime_error("v3.3e target profile already contains source residues");
+                    const std::string existing_target=old[q.b].substr(begin_col,end_col-begin_col);
+                    if(strip(existing_target)!=dna[1].bases){
+                        mark(pass,"PROFILE_TARGET_MISMATCH");continue;
+                    }
+                    std::size_t pp=0;
+                    for(std::size_t col=0;col<existing_target.size();++col){
+                        if(existing_target[col]!='-'){
+                            while(pp<aligned.columns && aligned.rows[1].bases[pp]=='-'){
+                                for(std::size_t r=0;r<n;++r)newrows[r].push_back('-');
+                                newrows[q.a].back()=aligned.rows[0].bases[pp];
+                                ++pp;
+                            }
+                            if(pp>=aligned.columns || aligned.rows[1].bases[pp]!=existing_target[col])
+                                throw std::runtime_error("v3.3c profile anchor mismatch");
+                            for(std::size_t r=0;r<n;++r)newrows[r].push_back(old[r][begin_col+col]);
+                            newrows[q.a].back()=aligned.rows[0].bases[pp++];
+                        }else{
+                            for(std::size_t r=0;r<n;++r)newrows[r].push_back(old[r][begin_col+col]);
+                            newrows[q.a].back()='-';
+                        }
+                    }
+                    while(pp<aligned.columns){
+                        if(aligned.rows[1].bases[pp]!='-')
+                            throw std::runtime_error("v3.3c unconsumed target base");
+                        for(std::size_t r=0;r<n;++r)newrows[r].push_back('-');
+                        newrows[q.a].back()=aligned.rows[0].bases[pp++];
+                    }
+                    if(strip(newrows[q.a])!=dna[0].bases)continue;
+                    if(partial){
+                        for(std::size_t r=0;r<n;++r)
+                            newrows[r]=old[r].substr(0,begin_col)+newrows[r]+old[r].substr(end_col);
+                    }
+                    for(std::size_t r=0;r<n;++r){
+                        if(r==q.a)continue;
+                        if(strip(newrows[r])!=strip(old[r]))
+                            throw std::runtime_error("v3.3c changed existing accepted participant DNA");
+                    }
+                }
+                // v3.3d: split a long PRIVATE event at an anchored interior.
+                // The private event contains no cross-read homology, so its
+                // unaligned flanks can be moved to either side of the target
+                // event without breaking an existing pairwise correspondence.
+                // The intervening read-order check above is mandatory.
+                std::vector<std::string> source_remainder;
+                if(partial){
+                    const Pos prefix_len=chosen_from-src.from;
+                    const Pos suffix_len=src.to-chosen_to;
+                    const bool source_before=(q.source_e<q.target_e);
+                    const Pos held_len=source_before?prefix_len:suffix_len;
+                    const Pos displaced_len=source_before?suffix_len:prefix_len;
+                    const Pos held_from=source_before?src.from:chosen_to;
+                    const Pos displaced_from=source_before?chosen_to:src.from;
+                    if(held_len){
+                        source_remainder.assign(n,std::string(static_cast<std::size_t>(held_len),'-'));
+                        source_remainder[q.a]=fasta_.slice(q.a,held_from,held_len,max_private);
+                    }
+                    if(displaced_len){
+                        const std::string displaced=fasta_.slice(q.a,displaced_from,displaced_len,max_private);
+                        const std::size_t gap_count=static_cast<std::size_t>(displaced_len);
+                        for(std::size_t r=0;r<n;++r){
+                            const std::string block=(r==q.a?displaced:std::string(gap_count,'-'));
+                            if(source_before)newrows[r].append(block);
+                            else newrows[r].insert(0,block);
+                        }
+                    }
+                    // Each original source base now appears exactly once:
+                    // held flank + aligned interior + displaced flank.
+                    const auto& moved=aligned.rows[0].bases;
+                    if(strip(moved)!=dna[0].bases ||
+                       held_len+chosen_length+displaced_len!=sl)
+                        throw std::runtime_error("v3.3d private split did not partition source DNA");
+                }
+                const auto newcols=newrows[0].size();
+                if(newcols==0)continue;
+                for(const auto& row:newrows)if(row.size()!=newcols)
+                    throw std::runtime_error("v3.3c replacement row width mismatch");
+                if(partial){
+                    replacement.emplace(q.target_e,std::move(newrows));
+                    if(source_remainder.empty())removed.insert(q.source_e);
+                    else replacement.emplace(q.source_e,std::move(source_remainder));
+                    ++partial_commits;
+                }else{
+                    replacement.emplace(insertion,std::move(newrows));
+                    removed.insert(erasure);
+                }
+                used[q.source_e]=used[q.target_e]=true;
+                ++commits;
+                if(te.is_private)++commit_private;else ++commit_accepted;
+                report<<q.ordinal<<'\t'<<fasta_.reads()[q.a].id<<'\t'
+                      <<fasta_.reads()[q.b].id<<'\t'<<q.source_e<<'\t'<<q.target_e<<'\t'
+                      <<q.kind<<'\t'<<q.anchors<<'\t'<<se.columns<<'\t'<<te.columns
+                      <<'\t'<<newcols<<'\t'<<paired_pct<<'\t'<<identity_pct
+                      <<(partial?"\tCOMMITTED_PARTIAL_PRIVATE_NATIVE_ABPOA":"\tCOMMITTED_FULL_SPAN_NATIVE_ABPOA")
+                      <<'\n';
+            }catch(const std::exception& e){
+                std::cerr<<"HALIGN4_V33C_RECONCILE\tordinal="<<q.ordinal
+                         <<"\tlocal_reject="<<e.what()<<'\n';
+            }
+        }
+        } // final v3.3d partial pass (if enabled)
+        for(auto& in:original)in.close();
+        if(commits){
+            // Transactional rewrite within Stage's private temporary directory.
+            // If validation/publication fails, its destructor removes the temp
+            // files and no new user-facing FASTA is linked into place.
+            std::vector<std::ifstream> old(n);
+            std::vector<std::ofstream> newer(n);
+            for(std::size_t r=0;r<n;++r){
+                const auto path=dir_/("read_"+std::to_string(r)+".raw");
+                old[r].open(path,std::ios::binary);
+                newer[r].open(dir_/("read_"+std::to_string(r)+".v33c"),std::ios::binary|std::ios::trunc);
+                if(!old[r]||!newer[r])throw std::runtime_error("v3.3c spool staging failed");
+            }
+            Pos newwidth=0;
+            std::string buffer(static_cast<std::size_t>(COPY_CHUNK),'\0');
+            for(std::size_t e=0;e<deferred_events_.size();++e){
+                const auto& ev=deferred_events_[e];
+                if(removed.count(e))continue;
+                const auto repl=replacement.find(e);
+                if(repl!=replacement.end()){
+                    const auto& rows=repl->second;
+                    for(std::size_t r=0;r<n;++r){
+                        newer[r].write(rows[r].data(),static_cast<std::streamsize>(rows[r].size()));
+                    }
+                    newwidth+=static_cast<Pos>(rows[0].size());
+                }else{
+                    for(std::size_t r=0;r<n;++r){
+                        old[r].clear();old[r].seekg(static_cast<std::streamoff>(ev.column_begin));
+                        Pos rem=ev.columns;
+                        while(rem){
+                            const auto take=static_cast<std::size_t>(std::min<Pos>(COPY_CHUNK,rem));
+                            old[r].read(buffer.data(),static_cast<std::streamsize>(take));
+                            if(old[r].gcount()!=static_cast<std::streamsize>(take))
+                                throw std::runtime_error("v3.3c original spool truncated");
+                            newer[r].write(buffer.data(),static_cast<std::streamsize>(take));
+                            rem-=take;
+                        }
+                    }
+                    newwidth+=ev.columns;
+                }
+            }
+            for(std::size_t r=0;r<n;++r){
+                newer[r].flush();newer[r].close();old[r].close();
+                const auto tmp=dir_/("read_"+std::to_string(r)+".v33c");
+                if(!newer[r] || fs::file_size(tmp)!=newwidth)
+                    throw std::runtime_error("v3.3c repaired row width mismatch");
+                fs::rename(tmp,dir_/("read_"+std::to_string(r)+".raw"));
+            }
+            width_=newwidth;
+        }
+        if(private_private_windows){
+            std::cerr<<"HALIGN4_V33F_PRIVATE_PRIVATE"
+                     <<"\tgroups_seen="<<pp_groups_seen
+                     <<"\tgroups_committed="<<pp_groups_committed
+                     <<"\twindows_attempted="<<pp_windows_attempted
+                     <<"\twindows_committed="<<pp_windows_committed
+                     <<"\trecovered_pairs="<<pp_recovered_pairs
+                     <<"\tstatus=NATIVE_MSA_EDIT_OPT_IN\n";
+        }
+        if(partial_enabled){
+            std::cerr<<"HALIGN4_V33E_ELIGIBILITY\tqualified="<<qualified
+                     <<"\tstructural_candidates="<<todo.size();
+            for(const auto& entry:skip)
+                std::cerr<<"\t"<<entry.first<<"="<<entry.second;
+            std::cerr<<"\tstatus=REPORT_ONLY_FOR_SKIPS\n";
+        }
+        report.flush();report.close();
+        if(!report)throw std::runtime_error("v3.3c report finalization failed");
+        std::cerr<<"HALIGN4_V33C_NATIVE_RECONCILE"
+                 <<"\tqualified="<<qualified<<"\tfull_align_attempts="<<attempts
+                 <<"\tcommitted="<<commits<<"\tprivate_to_accepted="<<commit_accepted
+                 <<"\tprivate_to_private="<<commit_private
+                 <<"\tpartial_committed="<<partial_commits
+                 <<"\tfinal_columns="<<width_
+                 <<"\tstatus=POST_REPLAY_NATIVE_MSA_REPAIRED\n";
+    }
+
+    void replayDeferredAssembly(){
+        if(!deferred_mode_)return;
+        deferred_payload_.flush();
+        deferred_payload_.close();
+        if(!deferred_payload_)throw std::runtime_error("deferred payload finalization failed");
+        const auto payload_path=dir_/"deferred_alignment_rows.bin";
+        if(fs::file_size(payload_path)!=deferred_payload_bytes_)
+            throw std::runtime_error("deferred payload size mismatch");
+        std::ifstream payload(payload_path,std::ios::binary);
+        if(!payload)throw std::runtime_error("deferred payload cannot be opened for replay");
+        std::vector<Pos> replay_cursor(cursor_.size(),0);
+        Pos replay_width=0;
+        static constexpr Pos CHUNK=1<<16;
+        for(const auto& ev:deferred_events_){
+            if(ev.columns==0 || ev.column_begin!=replay_width ||
+               ev.columns>std::numeric_limits<Pos>::max()-replay_width ||
+               ev.rows.empty() || (ev.is_private && ev.rows.size()!=1))
+                throw std::runtime_error("invalid deferred event geometry");
+            std::vector<const DeferredRow*> selected(cursor_.size(),nullptr);
+            for(const auto& row:ev.rows){
+                if(row.read>=cursor_.size() || selected[row.read] ||
+                   row.from!=replay_cursor[row.read] || row.to<row.from ||
+                   row.to>fasta_.reads()[row.read].bases ||
+                   (ev.is_private && row.to-row.from!=ev.columns) ||
+                   (!ev.is_private && (row.to-row.from>ev.columns ||
+                    row.payload_offset>deferred_payload_bytes_ ||
+                    ev.columns>deferred_payload_bytes_-row.payload_offset)))
+                    throw std::runtime_error("invalid deferred row / cursor / payload interval");
+                selected[row.read]=&row;
+            }
+            for(std::size_t r=0;r<cursor_.size();++r){
+                const auto* row=selected[r];
+                if(!row){gaps(r,ev.columns);continue;}
+                if(ev.is_private){
+                    Pos pos=row->from;
+                    while(pos<row->to){
+                        const Pos take=std::min(CHUNK,row->to-pos);
+                        write(r,fasta_.slice(r,pos,take,CHUNK));
+                        pos+=take;
+                    }
+                }else{
+                    payload.clear();
+                    payload.seekg(static_cast<std::streamoff>(row->payload_offset));
+                    if(!payload)throw std::runtime_error("deferred payload offset invalid");
+                    Pos remaining=ev.columns;
+                    std::string buf;
+                    buf.resize(static_cast<std::size_t>(CHUNK));
+                    while(remaining){
+                        const auto take=static_cast<std::size_t>(std::min<Pos>(remaining,CHUNK));
+                        payload.read(buf.data(),static_cast<std::streamsize>(take));
+                        if(payload.gcount()!=static_cast<std::streamsize>(take))
+                            throw std::runtime_error("truncated deferred alignment payload");
+                        write(r,std::string(buf.data(),take));
+                        remaining-=take;
+                    }
+                }
+                replay_cursor[r]=row->to;
+            }
+            replay_width+=ev.columns;
+        }
+        if(replay_width!=width_ || replay_cursor!=cursor_)
+            throw std::runtime_error("deferred replay differs from logical assembly");
+        for(auto& out:spools_){
+            out->flush();
+            if(!*out)throw std::runtime_error("deferred replay flush failed");
+        }
+        for(std::size_t r=0;r<spools_.size();++r){
+            const auto path=dir_/("read_"+std::to_string(r)+".raw");
+            if(fs::file_size(path)!=width_)
+                throw std::runtime_error("deferred replay MSA row width mismatch");
+        }
+        std::cerr<<"HALIGN4_V31_DEFERRED_ASSEMBLY"
+                 <<"\tevents="<<deferred_events_.size()
+                 <<"\tcolumns="<<replay_width
+                 <<"\tpayload_bytes="<<deferred_payload_bytes_
+                 <<"\tstatus=REPLAY_VERIFIED_NO_RESCUE\n";
+    }
+    // Shadow-only representation of the MSA assembly decisions. It records
+    // every emitted column range for ALL input rows, including gap-only rows.
+    // It does NOT defer writes or infer homology. That is a future stage.
+    void recordShadow(Pos window,Pos block,const char* action,const char* note,
+                      Pos col_begin,Pos columns,
+                      const std::vector<std::size_t>& selected,
+                      const std::vector<Pos>& begins,
+                      const std::vector<Pos>& ends){
+        if(!shadow_enabled_)return;
+        if(columns==0 || col_begin!=shadow_columns_ ||
+           col_begin>std::numeric_limits<Pos>::max()-columns ||
+           col_begin+columns!=width_ ||
+           selected.size()!=begins.size() || begins.size()!=ends.size())
+            throw std::runtime_error("v3 shadow event geometry mismatch");
+        std::vector<bool> seen(cursor_.size(),false);
+        std::vector<Pos> from=shadow_cursor_,to=shadow_cursor_;
+        for(std::size_t i=0;i<selected.size();++i){
+            const auto r=selected[i];
+            if(r>=seen.size() || seen[r] || begins[i]!=shadow_cursor_[r] ||
+               ends[i]<begins[i] || ends[i]>fasta_.reads()[r].bases)
+                throw std::runtime_error("v3 shadow duplicate/invalid read range");
+            seen[r]=true;
+            from[r]=begins[i];to[r]=ends[i];
+        }
+        for(std::size_t r=0;r<cursor_.size();++r){
+            if(to[r]!=cursor_[r])throw std::runtime_error("v3 shadow cursor divergence");
+            const char* kind=seen[r] ? action : "GAP";
+            shadow_<<shadow_events_<<'\t'<<window<<'\t'<<block<<'\t'<<action<<'\t'
+                   <<fasta_.reads()[r].id<<'\t'<<r<<'\t'<<kind<<'\t'
+                   <<from[r]<<'\t'<<to[r]<<'\t'<<col_begin<<'\t'
+                   <<(col_begin+columns)<<'\t'<<note<<'\n';
+        }
+        if(!shadow_)throw std::runtime_error("v3 shadow ledger write failed");
+        shadow_cursor_=std::move(to);
+        shadow_columns_=col_begin+columns;
+        ++shadow_events_;
+    }
+    // This is a general exact-sequence invariant, not a species-specific rescue.
+    // It applies only when original DNA is byte-for-byte equal, checked through
+    // bounded FASTA slices. Differing or merely similar sequences are untouched.
+    void synchronizeExactDuplicateRows() {
+        const char* raw=std::getenv("HALIGN4_EXACT_DUPLICATES_OPT_IN");
+        if(!raw)return;
+        if(std::string(raw)!="1")
+            throw std::invalid_argument("HALIGN4_EXACT_DUPLICATES_OPT_IN accepts only 1");
+        const auto n=fasta_.reads().size();
+        std::vector<std::size_t> group(n);
+        for(std::size_t r=0;r<n;++r)group[r]=r;
+        static constexpr std::uint64_t CHUNK=1<<16;
+        const auto sameOriginalDNA=[&](std::size_t a,std::size_t b) {
+            if(fasta_.reads()[a].bases!=fasta_.reads()[b].bases)return false;
+            const auto length=fasta_.reads()[a].bases;
+            for(Pos offset=0;offset<length;){
+                const auto count=std::min<Pos>(CHUNK,length-offset);
+                if(fasta_.slice(a,offset,count,CHUNK)!=fasta_.slice(b,offset,count,CHUNK))
+                    return false;
+                offset+=count;
+            }
+            return true;
+        };
+        for(std::size_t r=0;r<n;++r){
+            for(std::size_t earlier=0;earlier<r;++earlier){
+                if(sameOriginalDNA(earlier,r)) {group[r]=group[earlier];break;}
+            }
+        }
+        bool any=false;
+        for(std::size_t r=0;r<n;++r)if(group[r]!=r)any=true;
+        if(!any)return;
+
+        // Choose the representative using ONLY evidence already in the native
+        // MSA: matched non-N residues against nonduplicate sequences, followed
+        // by paired-column support. External aligners never enter this choice.
+        std::vector<std::uint64_t> matches(n,0),paired(n,0);
+        std::vector<std::ifstream> inputs(n);
+        for(std::size_t r=0;r<n;++r){
+            inputs[r].open(dir_/("read_"+std::to_string(r)+".raw"),std::ios::binary);
+            if(!inputs[r] || fs::file_size(dir_/("read_"+std::to_string(r)+".raw"))!=width_)
+                throw std::runtime_error("duplicate synchronization input spool invalid");
+        }
+        std::vector<std::string> slices(n);
+        for(Pos start=0;start<width_;start+=CHUNK){
+            const auto count=static_cast<std::size_t>(std::min<Pos>(CHUNK,width_-start));
+            for(std::size_t r=0;r<n;++r){
+                slices[r].resize(count);
+                inputs[r].read(&slices[r][0],static_cast<std::streamsize>(count));
+                if(inputs[r].gcount()!=static_cast<std::streamsize>(count))
+                    throw std::runtime_error("duplicate synchronization truncated spool");
+            }
+            for(std::size_t r=0;r<n;++r){
+                bool duplicate_group=false;
+                for(std::size_t q=0;q<n;++q)if(q!=r && group[q]==group[r]){
+                    duplicate_group=true;break;
+                }
+                if(!duplicate_group)continue;
+                for(std::size_t col=0;col<count;++col){
+                    const char a=slices[r][col];
+                    if(a=='-')continue;
+                    for(std::size_t q=0;q<n;++q){
+                        if(group[q]==group[r])continue;
+                        const char b=slices[q][col];
+                        if(b=='-')continue;
+                        ++paired[r];
+                        if(a==b && a!='N')++matches[r];
+                    }
+                }
+            }
+        }
+        for(auto& input:inputs){
+            if(input.bad())throw std::runtime_error("duplicate synchronization spool read failure");
+            input.close();
+        }
+        for(std::size_t leader=0;leader<n;++leader){
+            if(group[leader]!=leader)continue;
+            std::size_t representative=leader;
+            for(std::size_t r=leader+1;r<n;++r){
+                if(group[r]==leader &&
+                  (matches[r]>matches[representative] ||
+                   (matches[r]==matches[representative] && paired[r]>paired[representative])))
+                    representative=r;
+            }
+            for(std::size_t r=leader;r<n;++r){
+                if(group[r]!=leader || r==representative)continue;
+                const auto from=dir_/("read_"+std::to_string(representative)+".raw");
+                const auto to=dir_/("read_"+std::to_string(r)+".raw");
+                fs::copy_file(from,to,fs::copy_options::overwrite_existing);
+                if(fs::file_size(to)!=width_)
+                    throw std::runtime_error("duplicate synchronization output width mismatch");
+                journal_<<"DUPLICATE_ROW_SYNC\t0\t0\t"<<fasta_.reads()[r].id
+                        <<"\t0\t"<<fasta_.reads()[r].bases
+                        <<"\tNA\tNA\t"<<width_
+                        <<"\tEXACT_DNA_REPRESENTATIVE="<<fasta_.reads()[representative].id<<'\n';
+                std::cerr<<"HALIGN4_EXACT_DUPLICATES"
+                         <<"\tread="<<fasta_.reads()[r].id
+                         <<"\trepresentative="<<fasta_.reads()[representative].id
+                         <<"\tmatched_support="<<matches[representative]
+                         <<"\tpaired_support="<<paired[representative]
+                         <<"\tdecision=SYNCHRONIZED_EXACT_DNA_ONLY\n";
+            }
+        }
+    }
     void write(std::size_t r,const std::string& text) {
         spools_[r]->write(text.data(),static_cast<std::streamsize>(text.size()));
         if(!*spools_[r])throw std::runtime_error("MSA spool write error");
@@ -281,11 +1786,21 @@ private:
             n-=take;
         }
     }
-    fs::path dir_,out_,report_;
+    fs::path dir_,out_,report_,v32_dest_,v33_dest_,v33b_dest_,v33c_dest_;
     const SparseFasta& fasta_;
     std::vector<Pos> cursor_;
     std::vector<std::unique_ptr<std::ofstream>> spools_;
     std::ofstream journal_;
+    std::ofstream shadow_;
+    std::ofstream deferred_payload_;
+    std::vector<DeferredEvent> deferred_events_;
+    Pos deferred_payload_bytes_=0;
+    bool deferred_mode_=false;
+    double v33_min_identity_=0.85;
+    fs::path shadow_dest_;
+    std::vector<Pos> shadow_cursor_;
+    bool shadow_enabled_=false;
+    Pos shadow_columns_=0,shadow_events_=0;
     Pos width_=0,private_bases_=0;
 };
 
@@ -574,7 +2089,7 @@ WindowMsaStats runWindowMsa(const fs::path& in,const fs::path& output,const fs::
     const auto fasta=SparseFasta::build(source,65536,cfg.max_reads);
     if(fasta.reads().size()<2||fasta.totalBases()>cfg.max_total_bases)
         throw std::invalid_argument("source exceeds DNA/reads bounded budget");
-    Stage stage(out,side,fasta);
+    Stage stage(out,side,fasta,cfg.min_reference_identity);
     Window64Config wc;
     wc.max_reads=cfg.max_reads;wc.max_total_bases=cfg.max_total_bases;
     wc.rescue_unresolved=cfg.rescue_unresolved;

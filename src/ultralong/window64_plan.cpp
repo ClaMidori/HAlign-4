@@ -15,10 +15,132 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <unordered_map>
+#include <iostream>
 
 namespace fs=std::filesystem;
 namespace ultralong {
 namespace {
+// Opt-in, bounded discovery of global coordinate offsets, not alignment evidence.
+// A seed is eligible only if its exact 31-mer occurs exactly once in EACH genome.
+// The index stores sparse reference seeds (every 257th base); the query is
+// searched at every base, in bounded overlapping tiles. No whole genome loaded.
+struct GlobalSeedOffsets {
+    static constexpr std::size_t K=31;
+    static constexpr std::uint64_t TILE=262144;
+    static constexpr std::uint64_t STEP=257;
+    struct Seed {std::uint64_t rp=0,qp=0;unsigned char ref_hits=0,query_hits=0;};
+    struct Match {std::uint64_t rp=0,qp=0;};
+    std::unordered_map<std::uint64_t,Seed> seeds;
+    std::vector<std::vector<Match>> matches;
+
+    static int baseCode(char c) {
+        switch(c) {
+            case 'A':case 'a':return 0;
+            case 'C':case 'c':return 1;
+            case 'G':case 'g':return 2;
+            case 'T':case 't':return 3;
+            default:return -1;
+        }
+    }
+    template <typename F>
+    static void scan(const SparseFasta& fasta,std::size_t read,F&& f) {
+        const auto length=fasta.reads().at(read).bases;
+        constexpr auto MASK=(std::uint64_t{1}<<(K*2))-1;
+        for(std::uint64_t begin=0;begin<length;begin+=TILE) {
+            const auto central=std::min<std::uint64_t>(TILE,length-begin);
+            const auto requested=std::min<std::uint64_t>(central+K-1,length-begin);
+            const auto chunk=fasta.slice(read,begin,requested,TILE+K-1);
+            std::uint64_t key=0;
+            std::size_t valid=0;
+            for(std::size_t i=0;i<chunk.size();++i) {
+                const auto code=baseCode(chunk[i]);
+                if(code<0) {key=0;valid=0;continue;}
+                key=((key<<2)|static_cast<unsigned>(code))&MASK;
+                if(valid<K)++valid;
+                if(valid==K) {
+                    const auto start=i+1-K;
+                    if(start<central) f(begin+start,key);
+                }
+            }
+        }
+    }
+    explicit GlobalSeedOffsets(const SparseFasta& fasta)
+        :matches(fasta.reads().size()) {
+        scan(fasta,0,[this](std::uint64_t pos,std::uint64_t key){
+            if(pos%STEP!=0)return;
+            seeds.emplace(key,Seed{pos,0,0,0});
+        });
+        // A sampled reference k-mer is not trusted if it occurs elsewhere,
+        // including at non-sampled coordinates.
+        scan(fasta,0,[this](std::uint64_t,std::uint64_t key){
+            auto it=seeds.find(key);
+            if(it!=seeds.end() && it->second.ref_hits<2)++it->second.ref_hits;
+        });
+        for(std::size_t read=1;read<fasta.reads().size();++read) {
+            for(auto& item:seeds)item.second.query_hits=0;
+            scan(fasta,read,[this](std::uint64_t pos,std::uint64_t key){
+                const auto it=seeds.find(key);
+                if(it==seeds.end() || it->second.ref_hits!=1)return;
+                auto& s=it->second;
+                if(s.query_hits==0)s.qp=pos;
+                if(s.query_hits<2)++s.query_hits;
+            });
+            auto& hits=matches.at(read);
+            for(const auto& item:seeds) {
+                const auto& s=item.second;
+                if(s.ref_hits==1 && s.query_hits==1)hits.push_back({s.rp,s.qp});
+            }
+            std::sort(hits.begin(),hits.end(),[](const Match& a,const Match& b){return a.rp<b.rp;});
+            std::cerr<<"HALIGN4_GLOBAL_OFFSETS\tread="<<fasta.reads()[read].id
+                     <<"\tunique_matches="<<hits.size()<<"\tmode=CANDIDATE_ONLY\n";
+        }
+    }
+    std::optional<std::int64_t> offsetFor(std::size_t read,
+             std::uint64_t from,std::uint64_t to,std::uint64_t after) const {
+        const auto& hits=matches.at(read);
+        auto first=std::lower_bound(hits.begin(),hits.end(),from,
+            [](const Match& x,std::uint64_t pos){return x.rp<pos;});
+        struct Candidate {std::int64_t d;std::uint64_t rp,qp;};
+        std::vector<Candidate> relevant;
+        for(auto it=first;it!=hits.end() && it->rp<to;++it) {
+            if(it->qp<after || it->qp>static_cast<std::uint64_t>(INT64_MAX) ||
+               it->rp>static_cast<std::uint64_t>(INT64_MAX))continue;
+            relevant.push_back({static_cast<std::int64_t>(it->qp)-
+                 static_cast<std::int64_t>(it->rp),it->rp,it->qp});
+        }
+        if(relevant.size()<12)return std::nullopt;
+        std::vector<std::int64_t> offsets;
+        for(const auto& item:relevant)offsets.push_back(item.d);
+        std::sort(offsets.begin(),offsets.end());
+        // Find strongest 8-kb offset band. This is a hypothesis only:
+        // full homology_plan and Stage postchecks remain mandatory.
+        std::size_t best_start=0,best_end=0;
+        for(std::size_t i=0,j=0;i<offsets.size();++i) {
+            if(j<i)j=i;
+            while(j<offsets.size() && offsets[j]-offsets[i]<=8192)++j;
+            if(j-i>best_end-best_start) {best_start=i;best_end=j;}
+        }
+        if(best_end-best_start<12)return std::nullopt;
+        const auto median=offsets[best_start+(best_end-best_start)/2];
+        std::array<bool,4> quarters{};
+        std::uint64_t prev_q=0;
+        bool prev_set=false;
+        std::size_t coherent=0;
+        for(const auto& item:relevant) {
+            if(item.d<median-4096 || item.d>median+4096)continue;
+            if(prev_set && item.qp<=prev_q)return std::nullopt; // inverted/noncollinear
+            prev_q=item.qp;prev_set=true;
+            const auto quarter=std::min<std::size_t>(3,(item.rp-from)*4/(to-from));
+            quarters[quarter]=true;
+            ++coherent;
+        }
+        if(coherent<12 || !std::all_of(quarters.begin(),quarters.end(),
+              [](bool present){return present;}))return std::nullopt;
+        return median;
+    }
+};
+
 struct Track {
     std::int64_t shift = 0; // q_global - r_global; updated ONLY on supported proposals
     std::uint64_t last_q_end = 0;
@@ -120,6 +242,10 @@ Window64Stats planWindows(const fs::path& input,const fs::path& output,Window64C
     if(!journal)throw std::runtime_error("cannot write staged plan");
     journal<<"# PR3D.4D.2 candidate-only, NO_MSA, NO_ORACLE, NO_VERIFIED_HOMOLOGY\n";
     journal<<"window\tread_id\tref_start\tref_end\tquery_start_est\tquery_end_est\tanchors\tstatus\n";
+    const char* offsets_flag=std::getenv("HALIGN4_GLOBAL_OFFSETS_OPT_IN");
+    const bool offsets_enabled=offsets_flag && std::string(offsets_flag)=="1";
+    std::optional<GlobalSeedOffsets> global_offsets;
+    if(offsets_enabled)global_offsets.emplace(fasta);
     for(std::uint64_t r0=0;r0<ref_size;){
         const auto rlen=std::min(cfg.window_bases,ref_size-r0);
         const auto r1=r0+rlen;
@@ -167,6 +293,39 @@ Window64Stats planWindows(const fs::path& input,const fs::path& output,Window64C
                         status="RESCUE_CANDIDATE_ONLY";
                         ++stats.rescued_candidate_pairs;
                         break;
+                    }
+                }
+            }
+            // Last resort: repeat the SAME strict local planning on a different
+            // query slice suggested by globally unique, collinear 31-mers.
+            // Never overwrite a primary/rescue proposal or force an MSA block.
+            if(global_offsets && status!="CANDIDATE_ONLY" &&
+               status!="RESCUE_CANDIDATE_ONLY") {
+                const auto hypothesis=global_offsets->offsetFor(r,r0,r1,tracks[r].last_q_end);
+                if(hypothesis && r0<=static_cast<std::uint64_t>(INT64_MAX)) {
+                    const auto shifted=static_cast<std::int64_t>(r0)+*hypothesis;
+                    const auto alt_start=clampedStart(shifted,cfg.flank_bases,item.bases);
+                    const auto alt_len=std::min<std::uint64_t>(item.bases-alt_start,
+                                           rlen+cfg.flank_bases*2);
+                    if(alt_start!=qs && alt_len>=std::min<std::uint64_t>(rlen,4096) && rlen>=4096) {
+                        const auto alternate_query=fasta.slice(r,alt_start,alt_len,total_window);
+                        std::vector<homology_plan::Sequence> alt_local{
+                            {fasta.reads()[0].id,ref},{item.id,alternate_query}};
+                        const auto alt_plan=homology_plan::build(alt_local,pc,local_limits);
+                        Track trial=tracks[r];
+                        std::uint64_t a=0,b=0,c=0;
+                        const auto trial_status=statusFor(alt_plan,rlen,alt_start,
+                                 item.bases,trial,r0,r1,a,b,c);
+                        if(trial_status=="CANDIDATE_ONLY") {
+                            tracks[r]=trial;
+                            qa=a;qb=b;anchor_count=c;
+                            status="RESCUE_CANDIDATE_ONLY";
+                            ++stats.rescued_candidate_pairs;
+                            std::cerr<<"HALIGN4_GLOBAL_OFFSETS\tread="<<item.id
+                                     <<"\twindow="<<stats.windows<<"\tshift="<<*hypothesis
+                                     <<"\tquery_from="<<qa<<"\tquery_to="<<qb
+                                     <<"\tdecision=CANDIDATE_ONLY_NOT_TRUTH\n";
+                        }
                     }
                 }
             }
