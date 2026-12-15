@@ -1,0 +1,126 @@
+{
+  "VARV": {
+    "HAlign4_Stage10": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/VARV/HAlign4_Stage10/aligned.fasta",
+      "seconds": 21.93,
+      "rss_peak_mib": 38.8,
+      "reason": ""
+    },
+    "FMAlign2": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/VARV/FMAlign2/aligned.fasta",
+      "seconds": 6.67,
+      "rss_peak_mib": 26.43,
+      "reason": ""
+    },
+    "MAFFT": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/VARV/MAFFT/aligned.fasta",
+      "seconds": 82.47,
+      "rss_peak_mib": 155.41,
+      "reason": ""
+    }
+  },
+  "M_genitalium": {
+    "HAlign4_Stage10": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/mycoplasma_stage10_20261214T170738Z/Stage10_candidate/aligned.fasta",
+      "seconds": 21.16,
+      "rss_peak_mib": 95.75
+    },
+    "FMAlign2": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/mycoplasma_stage8_20261211T193429Z/FMAlign2/aligned.fasta",
+      "seconds": 7.21,
+      "rss_peak_mib": 56.49
+    },
+    "MAFFT": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/mycoplasma_stage8_20261211T193429Z/MAFFT/aligned.fasta",
+      "seconds": 314.8,
+      "rss_peak_mib": 777.19
+    }
+  },
+  "S_pneumoniae": {
+    "HAlign4_Stage10": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/streptococcus_stage10_v34_20261214T164714Z/Stage10_candidate/aligned.fasta",
+      "seconds": 56.72,
+      "rss_peak_mib": 444.96
+    },
+    "FMAlign2": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/streptococcus_stage8_20261211T194523Z/FMAlign2/aligned.fasta",
+      "seconds": 209.99,
+      "rss_peak_mib": 1357.25
+    },
+    "MAFFT": {
+      "status": "PASS",
+      "origin": "REUSED_VERIFIED",
+      "path": "/home/midori_torres/halign4_benchmarks/streptococcus_stage8_20261211T194523Z/MAFFT/aligned.fasta",
+      "seconds": 1745.87,
+      "rss_peak_mib": 669.11
+    }
+  },
+  "E_coli": {
+    "HAlign4_Stage10": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli/HAlign4_Stage10/aligned.fasta",
+      "seconds": 144.21,
+      "rss_peak_mib": 984.38,
+      "reason": ""
+    },
+    "FMAlign2": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli/FMAlign2/aligned.fasta",
+      "seconds": 1421.57,
+      "rss_peak_mib": 2843.77,
+      "reason": ""
+    },
+    "MAFFT": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli/MAFFT/aligned.fasta",
+      "seconds": 3514.74,
+      "rss_peak_mib": 1021.27,
+      "reason": ""
+    }
+  },
+  "E_coli_low_similarity": {
+    "HAlign4_Stage10": {
+      "status": "PASS",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli_low_similarity/HAlign4_Stage10/aligned.fasta",
+      "seconds": 43.57,
+      "rss_peak_mib": 99.18,
+      "reason": ""
+    },
+    "FMAlign2": {
+      "status": "TIMEOUT",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli_low_similarity/FMAlign2/aligned.fasta",
+      "seconds": 14400.03,
+      "rss_peak_mib": null,
+      "reason": "See stderr.log/gnu_time.txt"
+    },
+    "MAFFT": {
+      "status": "TIMEOUT",
+      "origin": "EXECUTED",
+      "path": "/home/midori_torres/halign4_benchmarks/stage10_frozen_matrix_20261215T104312Z/E_coli_low_similarity/MAFFT/aligned.fasta",
+      "seconds": 14400.02,
+      "rss_peak_mib": null,
+      "reason": "See stderr.log/gnu_time.txt"
+    }
+  }
+}

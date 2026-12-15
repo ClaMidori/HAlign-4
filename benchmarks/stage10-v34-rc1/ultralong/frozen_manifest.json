@@ -1,0 +1,105 @@
+{
+  "binary_sha256": "afa3e86a82f69d20ac52c7a20b3e3b4dcdc16d72797cfb3f309d26ef58706abf",
+  "stage10_flags": {
+    "HALIGN4_MACROSEGMENTS": "1",
+    "HALIGN4_VIRTUAL_MACROS": "1",
+    "HALIGN4_MACRO_BLOCK_FEEDBACK": "1",
+    "HALIGN4_LOCAL_CONSOLIDATE": "1",
+    "HALIGN4_MULTIWAY_LOCAL_RECRUIT": "1",
+    "HALIGN4_V31_DEFERRED_ASSEMBLY": "1",
+    "HALIGN4_V32_PRIVATE_BRIDGES": "1",
+    "HALIGN4_V33_LOCAL_GATE": "1",
+    "HALIGN4_V33B_INTERIOR_GATE": "1",
+    "HALIGN4_V33C_NATIVE_RECONCILE": "1",
+    "HALIGN4_V33D_PARTIAL_RECONCILE": "1",
+    "HALIGN4_V33F_PRIVATE_PRIVATE_WINDOWS": "1",
+    "HALIGN4_V33I_PROFILE_DAG": "1",
+    "HALIGN4_V33I_WINDOW": "2048",
+    "HALIGN4_V33I_MAX_ATTEMPTS": "20",
+    "HALIGN4_V33I_MAX_DAG_CHECKS": "8",
+    "HALIGN4_V33K_ADDITIVE_SWEEP": "1",
+    "HALIGN4_V33K_MAX_ATTEMPTS": "20",
+    "HALIGN4_V33K_MAX_DAG_CHECKS": "8",
+    "HALIGN4_EXACT_DUPLICATES_OPT_IN": "1",
+    "HALIGN4_ULTRALONG_CONSERVATIVE_REFINE": "0",
+    "HALIGN4_V34_STAR_REALIGN": "1"
+  },
+  "suite": "stage10_additional_validation_v1",
+  "short_cases": [
+    [
+      "short_04_500",
+      4,
+      500,
+      73101,
+      0.02,
+      false
+    ],
+    [
+      "short_08_1200",
+      8,
+      1200,
+      73111,
+      0.015,
+      true
+    ],
+    [
+      "short_16_750",
+      16,
+      750,
+      73121,
+      0.023,
+      true
+    ],
+    [
+      "short_32_450",
+      32,
+      450,
+      73131,
+      0.025,
+      false
+    ],
+    [
+      "short_08_2300",
+      8,
+      2300,
+      73141,
+      0.008,
+      false
+    ]
+  ],
+  "long_cases": [
+    [
+      "oracle_4x1p25Mb",
+      4,
+      1250000,
+      946211,
+      0.012,
+      true
+    ],
+    [
+      "oracle_6x2p2Mb",
+      6,
+      2200000,
+      946229,
+      0.018,
+      false
+    ],
+    [
+      "oracle_8x2Mb",
+      8,
+      2000000,
+      946243,
+      0.009,
+      false
+    ]
+  ],
+  "threads": 8,
+  "short_timeout": 10,
+  "long_timeout": 120,
+  "external_synthetic": false,
+  "external_timeout": 120,
+  "score_timeout": 30,
+  "neisseria_four_sha256": "c1a2c9acafb590957e9bd32f9b23d602a97c69ac9a2fe726059eeffec2185eb3",
+  "neisseria_five_sha256": "49b25c88b94d085d9ab61aae4697ebc74ffa0fd9028580ae834acc1c42064e82",
+  "legacy_binary_sha256": null
+}

@@ -1,0 +1,192 @@
+--- src/ultralong/window64_msa.cpp.before
++++ src/ultralong/window64_msa.cpp.trace
+@@ -1615,6 +1615,14 @@
+                 k_new_pairs=0,k_cycles=0,k_occupancy_conflicts=0,k_dag_checks=0;
+             Pos k_probes_aligned=0,k_probes_native_pass=0,k_chosen_noncentral=0;
+             Pos first_pass_columns=width_;
++            // Debug only, no influence on proposal ranking or DAG decisions.
++            const bool trace_stages = [](){
++                const char* v=std::getenv("HALIGN4_V33K_TRACE_STAGES");
++                return v && std::string(v)=="1";
++            }();
++            if(trace_stages)
++                std::cerr<<"H4TRACE stage=AFTER_V33F columns="<<width_
++                         <<" reads="<<n<<"\n";
+             std::map<std::string,Pos> reasons,k_reasons;
+             std::ofstream v33i(dir_/"v33iprofile.tsv",std::ios::binary|std::ios::trunc);
+             if(!v33i)throw std::runtime_error("v3.3i cannot create edit journal");
+@@ -1655,6 +1663,9 @@
+                 };
+                 for(int phase=0;phase<(profile_additive_sweep?2:1);++phase){
+                     const bool k_phase=(phase==1);
++                    if(trace_stages)
++                        std::cerr<<"H4TRACE stage=PHASE_START phase="<<(k_phase?"K_NONCENTRAL":"I_CENTER")
++                                 <<" columns="<<width_<<"\n";
+                     auto& phase_tried=k_phase?k_tried:tried;
+                     auto& phase_native_pass=k_phase?k_native_pass:passed_native;
+                     auto& phase_committed=k_phase?k_committed:dag_committed;
+@@ -1673,16 +1684,41 @@
+                     // The target of this experiment is specifically the
+                     // v3.3f USED_EVENT limitation, not a replacement of its
+                     // existing full/partial event choices.
+-                    if(!used[q.source_e] && !used[q.target_e])continue;
++                    if(!used[q.source_e] && !used[q.target_e]){
++                        if(trace_stages)
++                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal<<" reason=NOT_USED_EVENT\n";
++                        continue;
++                    }
+                     const auto& se=deferred_events_[q.source_e];
+                     const auto& te=deferred_events_[q.target_e];
+                     const auto& sr=se.rows[0];
+                     const auto tr=std::find_if(te.rows.begin(),te.rows.end(),
+                         [&](const DeferredRow& x){return x.read==q.b;});
+-                    if(tr==te.rows.end())continue;
++                    if(tr==te.rows.end()){
++                        if(trace_stages)
++                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal<<" reason=TARGET_ROW_ABSENT\n";
++                        continue;
++                    }
+                     const Pos len=std::min({profile_window,sr.to-sr.from,tr->to-tr->from});
+-                    if(len<512)continue;
++                    if(len<512){
++                        if(trace_stages)
++                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal<<" len="<<len
++                                     <<" reason=WINDOW_BELOW_512\n";
++                        continue;
++                    }
+                     ++phase_tried;
++                    if(trace_stages)
++                        std::cerr<<"H4TRACE stage=PROPOSAL phase="<<(k_phase?"K":"I")
++                                 <<" ordinal="<<q.ordinal<<" a="<<q.a<<" b="<<q.b
++                                 <<" source_event="<<q.source_e<<" target_event="<<q.target_e
++                                 <<" from_a="<<sr.from<<" to_a="<<sr.to
++                                 <<" from_b="<<tr->from<<" to_b="<<tr->to
++                                 <<" source_lo="<<q.source_lo<<" source_hi="<<q.source_hi
++                                 <<" target_lo="<<q.target_lo<<" target_hi="<<q.target_hi
++                                 <<" window="<<len<<" profile_columns="<<width_<<"\n";
+                     try{
+                         // Quantiles progress together on both proposed spans:
+                         // the proposal's source/target geometry is retained.
+@@ -1709,6 +1745,7 @@
+                         std::set<std::pair<Pos,Pos>> probed;
+                         std::vector<std::pair<profile_dag::Col,profile_dag::Col>> links;
+                         Pos paired=0,best_links=0;
++                        Pos trace_best_a=0,trace_best_b=0;
+                         bool had_native_pass=false,best_was_center=false;
+                         for(std::size_t probe=0;probe<total_probes;++probe){
+                             // The center-only path has identical coordinates
+@@ -1731,6 +1768,11 @@
+                                from_b+len>fasta_.reads()[q.b].bases)continue;
+                             if(!probed.emplace(from_a,from_b).second)continue;
+                             ++phase_probes_aligned;
++                            if(trace_stages)
++                                std::cerr<<"H4TRACE stage=PROBE_BEGIN phase="<<(k_phase?"K":"I")
++                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
++                                         <<" from_a="<<from_a<<" from_b="<<from_b
++                                         <<" length="<<len<<"\n";
+                             std::vector<native_msa::Sequence> dna={
+                                 {fasta_.reads()[q.a].id,fasta_.slice(q.a,from_a,len,len)},
+                                 {fasta_.reads()[q.b].id,fasta_.slice(q.b,from_b,len,len)}};
+@@ -1753,6 +1795,12 @@
+                                 phase_reasons["NATIVE_DNA_CHANGED"]++;continue;
+                             }
+                             Pos pos_a=from_a,pos_b=from_b,local_paired=0,matches=0;
++                            if(trace_stages)
++                                std::cerr<<"H4TRACE stage=NATIVE_ALIGNMENT phase="<<(k_phase?"K":"I")
++                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
++                                         <<" A="<<a.rows[0].bases.substr(0,64)
++                                         <<" B="<<a.rows[1].bases.substr(0,64)<<"
++";
+                             std::vector<std::pair<profile_dag::Col,profile_dag::Col>> local_links;
+                             for(std::size_t j=0;j<a.columns;++j){
+                                 const char ca=a.rows[0].bases[j],cb=a.rows[1].bases[j];
+@@ -1776,6 +1824,15 @@
+                             if(pos_a!=from_a+len || pos_b!=from_b+len){
+                                 phase_reasons["NATIVE_DNA_SPAN"]++;continue;
+                             }
++                            if(trace_stages)
++                                std::cerr<<"H4TRACE stage=PROBE_RESULT phase="<<(k_phase?"K":"I")
++                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
++                                         <<" paired="<<local_paired<<" matches="<<matches
++                                         <<" native_columns="<<a.columns
++                                         <<" novel_links="<<local_links.size()
++                                         <<" native_identity="
++                                         <<(local_paired?static_cast<double>(matches)/local_paired:0.0)
++                                         <<" required_identity="<<v33_min_identity_<<"\n";
+                             if(local_paired*100<len*65 || !local_paired ||
+                                static_cast<double>(matches)/local_paired+1e-8<v33_min_identity_){
+                                 phase_reasons["NATIVE_IDENTITY"]++;continue;
+@@ -1786,6 +1843,8 @@
+                             // no FMAlign2/MAFFT information is used here.
+                             if(local_links.size()>best_links){
+                                 best_links=static_cast<Pos>(local_links.size());
++                                trace_best_a=from_a;
++                                trace_best_b=from_b;
+                                 paired=local_paired;
+                                 links=std::move(local_links);
+                                 best_was_center=(num*2==den);
+@@ -1793,6 +1852,19 @@
+                         }
+                         if(!had_native_pass)continue;
+                         ++phase_native_pass;
++                        if(trace_stages){
++                            std::cerr<<"H4TRACE stage=SELECT phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal
++                                     <<" best_a="<<trace_best_a<<" best_b="<<trace_best_b
++                                     <<" links="<<links.size()<<" native_pairs="<<paired
++                                     <<" gate="<<(links.size()>=128?"DAG":"TOO_FEW_NEW_LINKS")
++                                     <<"\n";
++                            for(std::size_t di=0;di<links.size() && di<3;++di)
++                                std::cerr<<"H4TRACE stage=LINK_SAMPLE phase="<<(k_phase?"K":"I")
++                                         <<" ordinal="<<q.ordinal<<" i="<<di
++                                         <<" col_a="<<links[di].first
++                                         <<" col_b="<<links[di].second<<"\n";
++                        }
+                         if(links.size()<128){phase_reasons["TOO_FEW_NEW_LINKS"]++;continue;}
+                         if(profile_probe_sweep && !best_was_center)++probes_rescued;
+                         if(k_phase)++k_chosen_noncentral;
+@@ -1816,6 +1888,14 @@
+                                 if(attempt.accepted){merged=std::move(attempt);break;}
+                             }
+                         }
++                        if(trace_stages)
++                            std::cerr<<"H4TRACE stage=DAG_RESULT phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal
++                                     <<" accepted="<<(merged.accepted?1:0)
++                                     <<" reason="<<merged.reason
++                                     <<" merges="<<merged.merged_columns
++                                     <<" added_pairs="<<merged.added_residue_pairs
++                                     <<"\n";
+                         if(!merged.accepted){
+                             ++phase_reasons[merged.reason];
+                             if(merged.reason=="PRECEDENCE_CYCLE")++phase_cycles;
+@@ -1830,6 +1910,13 @@
+                         rows=std::move(merged.rows);
+                         columnOf=std::move(nextMap);
+                         width_=static_cast<Pos>(rows[0].size());
++                        if(trace_stages)
++                            std::cerr<<"H4TRACE stage=COMMIT phase="<<(k_phase?"K":"I")
++                                     <<" ordinal="<<q.ordinal
++                                     <<" before="<<old_width<<" after="<<width_
++                                     <<" merged_columns="<<merged.merged_columns
++                                     <<" added_pairs="<<merged.added_residue_pairs
++                                     <<"\n";
+                         ++phase_committed;
+                         phase_merged+=merged.merged_columns;
+                         phase_new_pairs+=merged.added_residue_pairs;
+@@ -1845,6 +1932,12 @@
+                                  <<"\tlocal_reject="<<e.what()<<'\n';
+                     }
+                 }
++                if(trace_stages)
++                    std::cerr<<"H4TRACE stage=PHASE_END phase="<<(k_phase?"K":"I")
++                             <<" columns="<<width_
++                             <<" attempts="<<phase_tried
++                             <<" committed="<<phase_committed
++                             <<" new_pairs="<<phase_new_pairs<<"\n";
+                 if(!k_phase)first_pass_columns=width_;
+                 } // center v3.3i pass, then optional non-central v3.3k pass
+                 if(dag_committed || k_committed){

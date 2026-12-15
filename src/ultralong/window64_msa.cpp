@@ -1,5 +1,9 @@
 #include <cstdlib>
 #include "ultralong/window64_msa.hpp"
+#include "ultralong/conservative_profile_refine.hpp"
+#include "ultralong/global_star_realign.hpp"
+#include "profile_dag_merge.hpp"
+#include "v33l_unique_anchor.hpp"
 #include "ultralong/divergence_rescue.hpp"
 #include "ultralong/sp_quality.hpp"
 #include "ultralong/macrosegments.hpp"
@@ -161,6 +165,12 @@ public:
             throw std::invalid_argument("input, output, report must be distinct new files in a shared directory");
         // Reject invalid instrumentation settings and output collisions BEFORE
         // allocating the private staging directory (constructor exception safe).
+        if(std::getenv("HALIGN4_V33L_ANCHOR_BATCH")){
+            auto new_sidecar=out_;
+            new_sidecar += ".v33lanchor.tsv";
+            if(fs::exists(new_sidecar))
+                throw std::invalid_argument("v3.3L anchor report destination already exists");
+        }
         const char* shadow_raw=std::getenv("HALIGN4_V3_SHADOW_LEDGER");
         if(shadow_raw){
             if(std::string(shadow_raw)!="1")
@@ -262,6 +272,8 @@ public:
             // Logical operation first; original DNA is read only on final replay.
             DeferredEvent ev;
             ev.is_private=true;
+            ev.window=window;
+            ev.block=block;
             ev.column_begin=width_;
             ev.columns=to-begin;
             ev.rows.push_back(DeferredRow{r,begin,to,0});
@@ -310,6 +322,10 @@ public:
             // All coordinates and DNA were validated above BEFORE recording.
             DeferredEvent ev;
             ev.is_private=false;
+            ev.window=window;
+            ev.block=block;
+            ev.reference_from=ref_from;
+            ev.reference_to=ref_to;
             ev.column_begin=width_;
             ev.columns=msa.columns;
             for(std::size_t i=0;i<chosen.size();++i){
@@ -365,6 +381,32 @@ public:
         // the same gapped MSA row. This changes no nucleotide or column count.
         // Synchronize private staged rows BEFORE publication and SP scoring.
         synchronizeExactDuplicateRows();
+        tryGlobalQualityRealignment();
+        // HAlign-4 native, conservative SP-affine four-read ultralong refinement.
+        // Evaluated on PRIVATE rows; never touches short-read legacy aligner.
+        // STAGE8_DEFAULT_MODE=OFF_UNTIL_HOLDOUT_VALIDATION
+        {
+            const char* refine_flag=std::getenv("HALIGN4_ULTRALONG_CONSERVATIVE_REFINE");
+            const std::string mode=refine_flag?std::string(refine_flag):"0";
+            if(mode!="0" && mode!="1")
+                throw std::invalid_argument("HALIGN4_ULTRALONG_CONSERVATIVE_REFINE accepts only 0 or 1");
+            if(mode=="1"){
+                const auto refined=halign4_conservative::refine_staged_rows(dir_,cursor_.size(),
+                    static_cast<std::size_t>(width_));
+                width_=static_cast<Pos>(refined.columns);
+                std::cerr<<"HALIGN4_CONSERVATIVE_REFINER"
+                         <<"\texamined="<<refined.examined
+                         <<"\taccepted="<<refined.accepted
+                         <<"\tadded="<<refined.added_pairs
+                         <<"\tlost="<<refined.lost_pairs
+                         <<"\tscore_delta="<<refined.score_delta
+                         <<"\told_columns="<<refined.old_columns
+                         <<"\tnew_columns="<<refined.columns
+                         <<"\tstatus="<<(refined.skipped?"SKIPPED_OUTSIDE_CAP_OR_ROW_COUNT":"NATIVE_CONSERVATIVE_SP_AFFINE")
+                         <<"\n";
+            }
+        }
+
         journal_.flush();journal_.close();if(!journal_)throw std::runtime_error("report finalization failed");
         std::ofstream out(dir_/"final.fasta",std::ios::binary|std::ios::trunc);
         if(!out)throw std::runtime_error("cannot write staged aligned FASTA");
@@ -410,6 +452,16 @@ public:
             if(!v33_dest_.empty())fs::create_hard_link(dir_/"v33local.tsv",v33_dest_);
             if(!v33b_dest_.empty())fs::create_hard_link(dir_/"v33binterior.tsv",v33b_dest_);
             if(!v33c_dest_.empty())fs::create_hard_link(dir_/"v33creconcile.tsv",v33c_dest_);
+            if(std::getenv("HALIGN4_V33I_PROFILE_DAG")){
+                auto dag_dest=out_;dag_dest += ".v33iprofile.tsv";
+                fs::create_hard_link(dir_/"v33iprofile.tsv",dag_dest);
+            }
+            // Separate schema; do not append v3.3L records to v33iprofile.tsv.
+            // Published last after full output DNA validation.
+            if(std::getenv("HALIGN4_V33L_ANCHOR_BATCH")){
+                auto anchor_dest=out_;anchor_dest += ".v33lanchor.tsv";
+                fs::create_hard_link(dir_/"v33lanchor.tsv",anchor_dest);
+            }
         }catch(...){
             std::error_code ec;
             fs::remove(out_,ec);fs::remove(report_,ec);
@@ -432,6 +484,8 @@ private:
     struct DeferredEvent {
         bool is_private=false;
         Pos column_begin=0,columns=0;
+        // Original first-pass provenance only. Never inferred from an oracle.
+        Pos window=0,block=0,reference_from=0,reference_to=0;
         std::vector<DeferredRow> rows;
     };
     // v3.2: candidate-only search for unique exact forward-strand 31-mers.
@@ -909,6 +963,94 @@ private:
             if(!partial_enabled)
                 throw std::invalid_argument("v3.3f needs HALIGN4_V33D_PARTIAL_RECONCILE=1");
             private_private_windows=true;
+        }
+        // v3.3i: post-v3.3f additive profile-DAG reconciliation. Unlike
+        // preemptive triples, this can never break an old shared column.
+        bool profile_dag_enabled=false;
+        if(const char* flag=std::getenv("HALIGN4_V33I_PROFILE_DAG")){
+            if(std::string(flag)!="1" || !private_private_windows)
+                throw std::invalid_argument("v3.3i requires HALIGN4_V33F_PRIVATE_PRIVATE_WINDOWS=1 and accepts only 1");
+            profile_dag_enabled=true;
+        }
+        Pos profile_max_attempts=8;
+        if(const char* value=std::getenv("HALIGN4_V33I_MAX_ATTEMPTS")){
+            profile_max_attempts=number(value);
+            if(profile_max_attempts<1 || profile_max_attempts>100)
+                throw std::invalid_argument("HALIGN4_V33I_MAX_ATTEMPTS must be 1..100");
+        }
+        Pos profile_max_dag_checks=6;
+        if(const char* value=std::getenv("HALIGN4_V33I_MAX_DAG_CHECKS")){
+            profile_max_dag_checks=number(value);
+            if(profile_max_dag_checks<1 || profile_max_dag_checks>100)
+                throw std::invalid_argument("HALIGN4_V33I_MAX_DAG_CHECKS must be 1..100");
+        }
+        Pos profile_window=2048;
+        if(const char* value=std::getenv("HALIGN4_V33I_WINDOW")){
+            profile_window=number(value);
+            if(profile_window<512 || profile_window>8192)
+                throw std::invalid_argument("HALIGN4_V33I_WINDOW must be 512..8192");
+        }
+        // v3.3j: evaluate several positions within an already-qualified
+        // proposal before asking the profile DAG to reconcile its columns.
+        // Opt-in: leaving this flag unset keeps v3.3i's center-only behavior.
+        bool profile_probe_sweep=false;
+        if(const char* flag=std::getenv("HALIGN4_V33J_PROBE_SWEEP")){
+            if(std::string(flag)!="1" || !profile_dag_enabled)
+                throw std::invalid_argument("v3.3j requires HALIGN4_V33I_PROFILE_DAG=1 and accepts only 1");
+            profile_probe_sweep=true;
+        }
+        Pos profile_probe_count=3;
+        if(const char* value=std::getenv("HALIGN4_V33J_PROBES")){
+            profile_probe_count=number(value);
+            if(profile_probe_count!=3 && profile_probe_count!=5)
+                throw std::invalid_argument("HALIGN4_V33J_PROBES must be 3 or 5");
+        }
+        // v3.3k: run the proven v3.3i center pass FIRST, then probe only
+        // non-central positions on that same, already updated profile.
+        // The second DAG pass cannot split existing co-column residue pairs.
+        bool profile_additive_sweep=false;
+        if(const char* flag=std::getenv("HALIGN4_V33K_ADDITIVE_SWEEP")){
+            if(std::string(flag)!="1" || !profile_dag_enabled || profile_probe_sweep)
+                throw std::invalid_argument("v3.3k requires V33I_PROFILE_DAG=1, and V33J_PROBE_SWEEP must be unset");
+            profile_additive_sweep=true;
+        }
+        Pos k_max_attempts=20;
+        if(const char* value=std::getenv("HALIGN4_V33K_MAX_ATTEMPTS")){
+            k_max_attempts=number(value);
+            if(k_max_attempts<1 || k_max_attempts>100)
+                throw std::invalid_argument("HALIGN4_V33K_MAX_ATTEMPTS must be 1..100");
+        }
+        Pos k_max_dag_checks=8;
+        if(const char* value=std::getenv("HALIGN4_V33K_MAX_DAG_CHECKS")){
+            k_max_dag_checks=number(value);
+            if(k_max_dag_checks<1 || k_max_dag_checks>100)
+                throw std::invalid_argument("HALIGN4_V33K_MAX_DAG_CHECKS must be 1..100");
+        }
+        // v3.3L: exact globally unique anchors + multi-candidate batch DAG.
+        // Off by default, and requires the validated v3.3k two-phase pipeline.
+        bool v33l_anchor_batch=false;
+        if(const char* flag=std::getenv("HALIGN4_V33L_ANCHOR_BATCH")){
+            if(std::string(flag)!="1" || !profile_dag_enabled || !profile_additive_sweep)
+                throw std::invalid_argument("v3.3L anchor batch requires V33I_PROFILE_DAG=1 and V33K_ADDITIVE_SWEEP=1");
+            v33l_anchor_batch=true;
+        }
+        Pos v33l_max_candidates=24;
+        if(const char* raw=std::getenv("HALIGN4_V33L_MAX_CANDIDATES")){
+            v33l_max_candidates=number(raw);
+            if(v33l_max_candidates<1 || v33l_max_candidates>64)
+                throw std::invalid_argument("HALIGN4_V33L_MAX_CANDIDATES must be 1..64");
+        }
+        Pos v33l_max_batches=6;
+        if(const char* raw=std::getenv("HALIGN4_V33L_MAX_BATCHES")){
+            v33l_max_batches=number(raw);
+            if(v33l_max_batches<1 || v33l_max_batches>16)
+                throw std::invalid_argument("HALIGN4_V33L_MAX_BATCHES must be 1..16");
+        }
+        Pos profile_max_columns=20000000;
+        if(const char* value=std::getenv("HALIGN4_V33I_MAX_COLUMNS")){
+            profile_max_columns=number(value);
+            if(profile_max_columns<100000 || profile_max_columns>40000000)
+                throw std::invalid_argument("HALIGN4_V33I_MAX_COLUMNS must be 100000..40000000");
         }
         Pos max_pp_windows=64;
         if(const char* cap=std::getenv("HALIGN4_V33F_MAX_WINDOWS_PER_PAIR")){
@@ -1529,6 +1671,586 @@ private:
             }
             width_=newwidth;
         }
+        // v3.3i AFTER all v3.3f event reconstructions. Candidate alignments
+        // propose ADDITIVE links between existing profile columns. The DAG
+        // merge preserves existing co-column residue sets as indivisible nodes;
+        // Kahn sorting enforces the original order along every read. A cycle
+        // rejects the whole candidate, rather than replacing old homologies.
+        if(profile_dag_enabled){
+            Pos tried=0,passed_native=0,dag_committed=0,links_committed=0,
+                pairs_recovered=0,cycles=0,occupancy_conflicts=0,dag_checks=0;
+            Pos probes_aligned=0,probes_native_pass=0,probes_rescued=0;
+            Pos k_tried=0,k_native_pass=0,k_committed=0,k_merged=0,
+                k_new_pairs=0,k_cycles=0,k_occupancy_conflicts=0,k_dag_checks=0;
+            Pos k_probes_aligned=0,k_probes_native_pass=0,k_chosen_noncentral=0;
+            Pos first_pass_columns=width_;
+            Pos v33l_committed=0,v33l_added_pairs=0,v33l_merges=0;
+            // Debug only, no influence on proposal ranking or DAG decisions.
+            const bool trace_stages = [](){
+                const char* v=std::getenv("HALIGN4_V33K_TRACE_STAGES");
+                return v && std::string(v)=="1";
+            }();
+            if(trace_stages)
+                std::cerr<<"H4TRACE stage=AFTER_V33F columns="<<width_
+                         <<" reads="<<n<<"\n";
+            std::map<std::string,Pos> reasons,k_reasons;
+            std::ofstream v33i(dir_/"v33iprofile.tsv",std::ios::binary|std::ios::trunc);
+            if(!v33i)throw std::runtime_error("v3.3i cannot create edit journal");
+            v33i<<"# HALIGN4_V33I_PROFILE_DAG POST_V33F ADDITIVE NATIVE_MSA_EDITS\n"
+                 <<"ordinal\tsource_read\ttarget_read\tnative_pairs\tmerged_columns"
+                   "\tnew_residue_pairs\told_columns\tnew_columns\tstatus\n";
+            std::ofstream v33l_log;
+            if(v33l_anchor_batch){
+                v33l_log.open(dir_/"v33lanchor.tsv",std::ios::binary|std::ios::trunc);
+                if(!v33l_log)throw std::runtime_error("v3.3L cannot open anchor journal");
+                v33l_log<<"# HALIGN4_V33L_ANCHOR_BATCH OPT_IN EXACT_SEEDS NO_ORACLE\n"
+                         <<"target_event\tparticipants\tlinks\taccepted\treason"
+                           "\told_columns\tnew_columns\tmerged_columns\tnew_pairs\n";
+            }
+            // Input-size guard avoids allocating large in-memory DAGs on
+            // machines that run the original out-of-core pipeline.
+            if(width_>profile_max_columns || width_>=std::numeric_limits<profile_dag::Col>::max()){
+                reasons["WIDTH_OUTSIDE_CAP"]++;
+                if(v33l_anchor_batch)
+                    std::cerr<<"HALIGN4_V33L_ANCHOR_BATCH\tstatus=SKIP_PROFILE_CAP\tcolumns="<<width_<<"\n";
+            }else{
+                std::vector<std::string> rows(n);
+                for(std::size_t r=0;r<n;++r){
+                    std::ifstream in(dir_/("read_"+std::to_string(r)+".raw"),std::ios::binary);
+                    if(!in)throw std::runtime_error("v3.3i cannot read v3.3f profile");
+                    rows[r].resize(static_cast<std::size_t>(width_));
+                    in.read(rows[r].data(),static_cast<std::streamsize>(rows[r].size()));
+                    if(in.gcount()!=static_cast<std::streamsize>(rows[r].size()))
+                        throw std::runtime_error("v3.3i truncated profile row");
+                }
+                const auto makeMap=[&](const std::vector<std::string>& candidate_rows){
+                    std::vector<std::vector<profile_dag::Col>> map(n);
+                    for(std::size_t r=0;r<n;++r){
+                        map[r].reserve(static_cast<std::size_t>(fasta_.reads()[r].bases));
+                        for(std::size_t c=0;c<candidate_rows[r].size();++c)
+                            if(candidate_rows[r][c]!='-')map[r].push_back(static_cast<profile_dag::Col>(c));
+                        if(map[r].size()!=fasta_.reads()[r].bases)
+                            throw std::runtime_error("v3.3i input profile DNA/base count mismatch");
+                    }
+                    return map;
+                };
+                auto columnOf=makeMap(rows);
+                const auto centered=[&](Pos left,Pos right,Pos lo,Pos hi,Pos size){
+                    const Pos mid=lo+(hi-lo)/2;
+                    Pos from=mid>left+size/2?mid-size/2:left;
+                    if(from>right-size)from=right-size;
+                    return from;
+                };
+                for(int phase=0;phase<(profile_additive_sweep?2:1);++phase){
+                    const bool k_phase=(phase==1);
+                    if(trace_stages)
+                        std::cerr<<"H4TRACE stage=PHASE_START phase="<<(k_phase?"K_NONCENTRAL":"I_CENTER")
+                                 <<" columns="<<width_<<"\n";
+                    auto& phase_tried=k_phase?k_tried:tried;
+                    auto& phase_native_pass=k_phase?k_native_pass:passed_native;
+                    auto& phase_committed=k_phase?k_committed:dag_committed;
+                    auto& phase_merged=k_phase?k_merged:links_committed;
+                    auto& phase_new_pairs=k_phase?k_new_pairs:pairs_recovered;
+                    auto& phase_cycles=k_phase?k_cycles:cycles;
+                    auto& phase_occupancy=k_phase?k_occupancy_conflicts:occupancy_conflicts;
+                    auto& phase_dag_checks=k_phase?k_dag_checks:dag_checks;
+                    auto& phase_probes_aligned=k_phase?k_probes_aligned:probes_aligned;
+                    auto& phase_probes_pass=k_phase?k_probes_native_pass:probes_native_pass;
+                    auto& phase_reasons=k_phase?k_reasons:reasons;
+                    const Pos attempt_cap=k_phase?k_max_attempts:profile_max_attempts;
+                    const Pos dag_cap=k_phase?k_max_dag_checks:profile_max_dag_checks;
+                for(const auto& q:todo){
+                    if(phase_tried>=attempt_cap || phase_dag_checks>=dag_cap)break;
+                    // The target of this experiment is specifically the
+                    // v3.3f USED_EVENT limitation, not a replacement of its
+                    // existing full/partial event choices.
+                    if(!used[q.source_e] && !used[q.target_e]){
+                        if(trace_stages)
+                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal<<" reason=NOT_USED_EVENT\n";
+                        continue;
+                    }
+                    const auto& se=deferred_events_[q.source_e];
+                    const auto& te=deferred_events_[q.target_e];
+                    const auto& sr=se.rows[0];
+                    const auto tr=std::find_if(te.rows.begin(),te.rows.end(),
+                        [&](const DeferredRow& x){return x.read==q.b;});
+                    if(tr==te.rows.end()){
+                        if(trace_stages)
+                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal<<" reason=TARGET_ROW_ABSENT\n";
+                        continue;
+                    }
+                    const Pos len=std::min({profile_window,sr.to-sr.from,tr->to-tr->from});
+                    if(len<512){
+                        if(trace_stages)
+                            std::cerr<<"H4TRACE stage=SKIP phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal<<" len="<<len
+                                     <<" reason=WINDOW_BELOW_512\n";
+                        continue;
+                    }
+                    ++phase_tried;
+                    if(trace_stages)
+                        std::cerr<<"H4TRACE stage=PROPOSAL phase="<<(k_phase?"K":"I")
+                                 <<" ordinal="<<q.ordinal<<" a="<<q.a<<" b="<<q.b
+                                 <<" source_event="<<q.source_e<<" target_event="<<q.target_e
+                                 <<" from_a="<<sr.from<<" to_a="<<sr.to
+                                 <<" from_b="<<tr->from<<" to_b="<<tr->to
+                                 <<" source_lo="<<q.source_lo<<" source_hi="<<q.source_hi
+                                 <<" target_lo="<<q.target_lo<<" target_hi="<<q.target_hi
+                                 <<" window="<<len<<" profile_columns="<<width_<<"\n";
+                    try{
+                        // Quantiles progress together on both proposed spans:
+                        // the proposal's source/target geometry is retained.
+                        // The old center is always considered, so sweeping
+                        // cannot eliminate a previously considered window.
+                        const auto quantileFrom=[&](Pos left,Pos right,Pos lo,Pos hi,
+                                                   Pos size,Pos numerator,Pos denominator){
+                            const Pos pivot=lo+(hi-lo)*numerator/denominator;
+                            Pos from=pivot>left+size/2?pivot-size/2:left;
+                            if(from>right-size)from=right-size;
+                            return from;
+                        };
+                        const Pos fractions3[]={2,1,3};
+                        const Pos fractions5[]={4,2,6,1,7};
+                        const Pos second3[]={1,3};       // 25%, 75%
+                        const Pos second5[]={2,6,1,7}; // 25%, 75%, 12.5%, 87.5%
+                        const Pos* fractions=k_phase?
+                            (profile_probe_count==5?second5:second3):
+                            (profile_probe_count==5?fractions5:fractions3);
+                        const Pos denom=(profile_probe_count==5?8:4);
+                        const std::size_t total_probes=k_phase?
+                            (profile_probe_count==5?4u:2u):
+                            (profile_probe_sweep?static_cast<std::size_t>(profile_probe_count):1u);
+                        std::set<std::pair<Pos,Pos>> probed;
+                        std::vector<std::pair<profile_dag::Col,profile_dag::Col>> links;
+                        Pos paired=0,best_links=0;
+                        Pos trace_best_a=0,trace_best_b=0;
+                        bool had_native_pass=false,best_was_center=false;
+                        for(std::size_t probe=0;probe<total_probes;++probe){
+                            // The center-only path has identical coordinates
+                            // to the original v3.3i implementation.
+                            const Pos num=(k_phase||profile_probe_sweep)?fractions[probe]:1;
+                            const Pos den=(k_phase||profile_probe_sweep)?denom:2;
+                            const Pos from_a=(k_phase||profile_probe_sweep)?
+                                quantileFrom(sr.from,sr.to,q.source_lo,q.source_hi,len,num,den):
+                                centered(sr.from,sr.to,q.source_lo,q.source_hi,len);
+                            const Pos from_b=(k_phase||profile_probe_sweep)?
+                                quantileFrom(tr->from,tr->to,q.target_lo,q.target_hi,len,num,den):
+                                centered(tr->from,tr->to,q.target_lo,q.target_hi,len);
+                            // A clamped flank that lands on the original
+                            // center is not a genuinely new v3.3k probe.
+                            if(k_phase &&
+                               from_a==centered(sr.from,sr.to,q.source_lo,q.source_hi,len) &&
+                               from_b==centered(tr->from,tr->to,q.target_lo,q.target_hi,len))
+                                continue;
+                            if(from_a+len>fasta_.reads()[q.a].bases ||
+                               from_b+len>fasta_.reads()[q.b].bases)continue;
+                            if(!probed.emplace(from_a,from_b).second)continue;
+                            ++phase_probes_aligned;
+                            if(trace_stages)
+                                std::cerr<<"H4TRACE stage=PROBE_BEGIN phase="<<(k_phase?"K":"I")
+                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
+                                         <<" from_a="<<from_a<<" from_b="<<from_b
+                                         <<" length="<<len<<"\n";
+                            std::vector<native_msa::Sequence> dna={
+                                {fasta_.reads()[q.a].id,fasta_.slice(q.a,from_a,len,len)},
+                                {fasta_.reads()[q.b].id,fasta_.slice(q.b,from_b,len,len)}};
+                            native_msa::Options opts;
+                            opts.max_sequences=2;
+                            opts.max_sequence_bases=static_cast<std::size_t>(len);
+                            opts.max_total_bases=static_cast<std::size_t>(2*len);
+                            const auto a=native_msa::align(dna,opts);
+                            if(a.rows.size()!=2 || !a.columns ||
+                               a.rows[0].id!=dna[0].id || a.rows[1].id!=dna[1].id ||
+                               a.rows[0].bases.size()!=a.columns ||
+                               a.rows[1].bases.size()!=a.columns){phase_reasons["NATIVE_SHAPE"]++;continue;}
+                            const auto ungap=[](const std::string& x){
+                                std::string result;result.reserve(x.size());
+                                for(char c:x)if(c!='-')result.push_back(c);
+                                return result;
+                            };
+                            if(ungap(a.rows[0].bases)!=dna[0].bases ||
+                               ungap(a.rows[1].bases)!=dna[1].bases){
+                                phase_reasons["NATIVE_DNA_CHANGED"]++;continue;
+                            }
+                            Pos pos_a=from_a,pos_b=from_b,local_paired=0,matches=0;
+                            if(trace_stages)
+                                std::cerr<<"H4TRACE stage=NATIVE_ALIGNMENT phase="<<(k_phase?"K":"I")
+                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
+                                         <<" A="<<a.rows[0].bases.substr(0,64)
+                                         <<" B="<<a.rows[1].bases.substr(0,64)<<"\n";
+                            std::vector<std::pair<profile_dag::Col,profile_dag::Col>> local_links;
+                            for(std::size_t j=0;j<a.columns;++j){
+                                const char ca=a.rows[0].bases[j],cb=a.rows[1].bases[j];
+                                if(ca!='-' && cb!='-'){
+                                    ++local_paired;
+                                    if(ca==cb && ca!='N')++matches;
+                                    const auto col_a=columnOf[q.a][static_cast<std::size_t>(pos_a)];
+                                    const auto col_b=columnOf[q.b][static_cast<std::size_t>(pos_b)];
+                                    if(col_a!=col_b){
+                                        bool overlap=false;
+                                        for(std::size_t r=0;r<n;++r)
+                                            if(rows[r][col_a]!='-' && rows[r][col_b]!='-'){
+                                                overlap=true;break;
+                                            }
+                                        if(!overlap)local_links.emplace_back(col_a,col_b);
+                                    }
+                                }
+                                if(ca!='-')++pos_a;
+                                if(cb!='-')++pos_b;
+                            }
+                            if(pos_a!=from_a+len || pos_b!=from_b+len){
+                                phase_reasons["NATIVE_DNA_SPAN"]++;continue;
+                            }
+                            if(trace_stages)
+                                std::cerr<<"H4TRACE stage=PROBE_RESULT phase="<<(k_phase?"K":"I")
+                                         <<" ordinal="<<q.ordinal<<" probe="<<probe
+                                         <<" paired="<<local_paired<<" matches="<<matches
+                                         <<" native_columns="<<a.columns
+                                         <<" novel_links="<<local_links.size()
+                                         <<" native_identity="
+                                         <<(local_paired?static_cast<double>(matches)/local_paired:0.0)
+                                         <<" required_identity="<<v33_min_identity_<<"\n";
+                            if(local_paired*100<len*65 || !local_paired ||
+                               static_cast<double>(matches)/local_paired+1e-8<v33_min_identity_){
+                                phase_reasons["NATIVE_IDENTITY"]++;continue;
+                            }
+                            ++phase_probes_pass;
+                            had_native_pass=true;
+                            // Prefer maximal unoccupied links, then identities;
+                            // no FMAlign2/MAFFT information is used here.
+                            if(local_links.size()>best_links){
+                                best_links=static_cast<Pos>(local_links.size());
+                                trace_best_a=from_a;
+                                trace_best_b=from_b;
+                                paired=local_paired;
+                                links=std::move(local_links);
+                                best_was_center=(num*2==den);
+                            }
+                        }
+                        if(!had_native_pass)continue;
+                        ++phase_native_pass;
+                        if(trace_stages){
+                            std::cerr<<"H4TRACE stage=SELECT phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal
+                                     <<" best_a="<<trace_best_a<<" best_b="<<trace_best_b
+                                     <<" links="<<links.size()<<" native_pairs="<<paired
+                                     <<" gate="<<(links.size()>=128?"DAG":"TOO_FEW_NEW_LINKS")
+                                     <<"\n";
+                            for(std::size_t di=0;di<links.size() && di<3;++di)
+                                std::cerr<<"H4TRACE stage=LINK_SAMPLE phase="<<(k_phase?"K":"I")
+                                         <<" ordinal="<<q.ordinal<<" i="<<di
+                                         <<" col_a="<<links[di].first
+                                         <<" col_b="<<links[di].second<<"\n";
+                        }
+                        if(links.size()<128){phase_reasons["TOO_FEW_NEW_LINKS"]++;continue;}
+                        if(profile_probe_sweep && !best_was_center)++probes_rescued;
+                        if(k_phase)++k_chosen_noncentral;
+                        ++phase_dag_checks;
+                        auto merged=profile_dag::reconcile(
+                            rows,links,static_cast<std::size_t>(profile_max_columns));
+                        // If a long candidate creates a global cycle, test up
+                        // to three disjoint 256-link subwindows. This keeps
+                        // rescues local without weakening the cycle invariant.
+                        if(!merged.accepted && merged.reason=="PRECEDENCE_CYCLE" &&
+                           links.size()>=512){
+                            const std::size_t width=256;
+                            const std::size_t starts[]={0,(links.size()-width)/2,links.size()-width};
+                            for(const auto start:starts){
+                                if(phase_dag_checks>=dag_cap)break;
+                                const std::vector<std::pair<profile_dag::Col,profile_dag::Col>> subset(
+                                    links.begin()+start,links.begin()+start+width);
+                                ++phase_dag_checks;
+                                auto attempt=profile_dag::reconcile(
+                                    rows,subset,static_cast<std::size_t>(profile_max_columns));
+                                if(attempt.accepted){merged=std::move(attempt);break;}
+                            }
+                        }
+                        if(trace_stages)
+                            std::cerr<<"H4TRACE stage=DAG_RESULT phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal
+                                     <<" accepted="<<(merged.accepted?1:0)
+                                     <<" reason="<<merged.reason
+                                     <<" merges="<<merged.merged_columns
+                                     <<" added_pairs="<<merged.added_residue_pairs
+                                     <<"\n";
+                        if(!merged.accepted){
+                            ++phase_reasons[merged.reason];
+                            if(merged.reason=="PRECEDENCE_CYCLE")++phase_cycles;
+                            if(merged.reason=="ROW_OCCUPANCY_CONFLICT")++phase_occupancy;
+                            continue;
+                        }
+                        // Validate coordinate maps BEFORE mutating the
+                        // accepted profile, so a failed candidate cannot
+                        // leave the staged width inconsistent.
+                        auto nextMap=makeMap(merged.rows);
+                        const auto old_width=width_;
+                        rows=std::move(merged.rows);
+                        columnOf=std::move(nextMap);
+                        width_=static_cast<Pos>(rows[0].size());
+                        if(trace_stages)
+                            std::cerr<<"H4TRACE stage=COMMIT phase="<<(k_phase?"K":"I")
+                                     <<" ordinal="<<q.ordinal
+                                     <<" before="<<old_width<<" after="<<width_
+                                     <<" merged_columns="<<merged.merged_columns
+                                     <<" added_pairs="<<merged.added_residue_pairs
+                                     <<"\n";
+                        ++phase_committed;
+                        phase_merged+=merged.merged_columns;
+                        phase_new_pairs+=merged.added_residue_pairs;
+                        v33i<<q.ordinal<<'\t'<<fasta_.reads()[q.a].id<<'\t'
+                            <<fasta_.reads()[q.b].id<<'\t'<<paired<<'\t'
+                            <<merged.merged_columns<<'\t'<<merged.added_residue_pairs
+                            <<'\t'<<old_width<<'\t'<<width_
+                            <<(k_phase?"\tCOMMITTED_V33K_ADDITIVE\n":"\tCOMMITTED_PROFILE_DAG\n");
+                    }catch(const std::exception& e){
+                        ++phase_reasons["NATIVE_ERROR"];
+                        std::cerr<<(k_phase?"HALIGN4_V33K_ADDITIVE_SWEEP":"HALIGN4_V33I_PROFILE_DAG")
+                                 <<"\tordinal="<<q.ordinal
+                                 <<"\tlocal_reject="<<e.what()<<'\n';
+                    }
+                }
+                if(trace_stages)
+                    std::cerr<<"H4TRACE stage=PHASE_END phase="<<(k_phase?"K":"I")
+                             <<" columns="<<width_
+                             <<" attempts="<<phase_tried
+                             <<" committed="<<phase_committed
+                             <<" new_pairs="<<phase_new_pairs<<"\n";
+                if(!k_phase)first_pass_columns=width_;
+                } // center v3.3i pass, then optional non-central v3.3k pass
+                // v3.3L experimental anchor-only batch rescue. Do NOT infer
+                // matches in the intervals between exact k-mers. Multiple
+                // PRIVATE participants may connect to the same target profile
+                // in one DAG call; failed multiway batches are rejected whole.
+                // No FMAlign2, MAFFT, benchmark truth or raw coordinates fixed
+                // to a particular organism are used for candidate decisions.
+                if(v33l_anchor_batch){
+                    struct LCandidate {
+                        std::size_t a=0,b=0,target_event=0;
+                        v33l_anchor::Bounds bounds;
+                        const char* kind="";
+                    };
+                    Pos candidates_considered=0,candidates_supported=0,
+                        batches_attempted=0,overlap_rejected=0,unanchored=0;
+                    std::map<std::size_t,std::vector<LCandidate>> grouped;
+                    // The v3.2 proposals already contain native homology
+                    // evidence for both PRIVATE->ACCEPTED and PRIVATE->PRIVATE.
+                    for(const auto& q:todo){
+                        if(candidates_considered>=v33l_max_candidates/2)break;
+                        const auto& se=deferred_events_[q.source_e];
+                        const auto& te=deferred_events_[q.target_e];
+                        if(!se.is_private || se.rows.size()!=1)continue;
+                        auto tr=std::find_if(te.rows.begin(),te.rows.end(),
+                            [&](const DeferredRow& x){return x.read==q.b;});
+                        if(tr==te.rows.end())continue;
+                        if(q.source_lo>=q.source_hi || q.target_lo>=q.target_hi)continue;
+                        if(q.source_hi-q.source_lo>65536 || q.target_hi-q.target_lo>65536)continue;
+                        grouped[q.target_e].push_back({q.a,q.b,q.target_e,
+                            {q.source_lo,q.source_hi,q.target_lo,q.target_hi},
+                            te.is_private?"PP":"PA"});
+                        ++candidates_considered;
+                    }
+                    // Supplement the existing proposed events with PRIVATE /
+                    // PRIVATE intervals of unequal length sharing the SAME
+                    // adjacent accepted-reference flanks. This evidence was
+                    // absent from the old equal-window probe planner.
+                    using FlankKey=std::tuple<Pos,Pos,Pos>;
+                    std::map<FlankKey,std::vector<std::size_t>> private_flanks;
+                    std::vector<std::vector<std::size_t>> by_read(n);
+                    for(std::size_t e=0;e<deferred_events_.size();++e)
+                        for(const auto& er:deferred_events_[e].rows)
+                            if(er.to>er.from)by_read[er.read].push_back(e);
+                    for(std::size_t r=0;r<n;++r){
+                        const auto& evs=by_read[r];
+                        for(std::size_t i=1;i+1<evs.size();++i){
+                            const auto& cur=deferred_events_[evs[i]];
+                            const auto& left=deferred_events_[evs[i-1]];
+                            const auto& right=deferred_events_[evs[i+1]];
+                            if(!cur.is_private || left.is_private || right.is_private ||
+                               cur.rows.size()!=1 || left.reference_to>right.reference_from)
+                                continue;
+                            const auto& pr=cur.rows[0];
+                            if(pr.to-pr.from<128 || pr.to-pr.from>65536)continue;
+                            private_flanks[{cur.window,left.reference_to,right.reference_from}].push_back(evs[i]);
+                        }
+                    }
+                    std::set<std::tuple<std::size_t,std::size_t,std::size_t,std::size_t>> seen_pp;
+                    for(const auto& entry:private_flanks){
+                        const auto& events=entry.second;
+                        for(std::size_t i=0;i<events.size();++i)
+                            for(std::size_t j=i+1;j<events.size();++j){
+                                if(candidates_considered>=v33l_max_candidates)break;
+                                std::size_t a_e=events[i],b_e=events[j];
+                                const auto& ar=deferred_events_[a_e].rows[0];
+                                const auto& br=deferred_events_[b_e].rows[0];
+                                if(ar.read==br.read)continue;
+                                if(ar.to-ar.from>br.to-br.from){
+                                    std::swap(a_e,b_e);
+                                }
+                                const auto& sr=deferred_events_[a_e].rows[0];
+                                const auto& tr=deferred_events_[b_e].rows[0];
+                                if(!seen_pp.emplace(sr.read,tr.read,a_e,b_e).second)continue;
+                                grouped[b_e].push_back({sr.read,tr.read,b_e,
+                                    {sr.from,sr.to,tr.from,tr.to},"PP_FLANK"});
+                                ++candidates_considered;
+                            }
+                    }
+                    Pos total_bases=0;
+                    for(const auto& read:fasta_.reads())total_bases+=read.bases;
+                    // Fail closed on unusually large inputs rather than
+                    // consuming unbounded RAM for global uniqueness checks.
+                    if(total_bases>64000000){
+                        std::cerr<<"HALIGN4_V33L_ANCHOR_BATCH"
+                                 <<"\tstatus=SKIP_RAW_INPUT_CAP\ttotal_bases="<<total_bases<<"\n";
+                    }else{
+                        std::vector<std::string> raw(n);
+                        for(std::size_t r=0;r<n;++r)
+                            raw[r]=fasta_.slice(r,0,fasta_.reads()[r].bases,1ULL<<26);
+                        // Do not exceed 16 simultaneous DAG checks. Each check
+                        // still validates the full read-order partial DAG.
+                        for(const auto& grp:grouped){
+                            if(batches_attempted>=v33l_max_batches)break;
+                            std::set<std::pair<profile_dag::Col,profile_dag::Col>> batch;
+                            Pos group_supported=0;
+                            for(const auto& q:grp.second){
+                                const auto anchors=v33l_anchor::unique_chain(raw[q.a],raw[q.b],q.bounds,128);
+                                if(anchors.size()<5){++unanchored;continue;}
+                                std::set<std::pair<profile_dag::Col,profile_dag::Col>> candidate_links;
+                                bool conflict=false;
+                                for(const auto& anchor:anchors){
+                                    for(std::size_t k=0;k<31;++k){
+                                        const auto ca=columnOf[q.a][static_cast<std::size_t>(anchor.a+k)];
+                                        const auto cb=columnOf[q.b][static_cast<std::size_t>(anchor.b+k)];
+                                        if(ca==cb)continue;
+                                        for(std::size_t r=0;r<n;++r){
+                                            if(rows[r][ca]!='-' && rows[r][cb]!='-'){
+                                                conflict=true;break;
+                                            }
+                                        }
+                                        if(conflict)break;
+                                        candidate_links.emplace(ca,cb);
+                                    }
+                                    if(conflict)break;
+                                }
+                                if(conflict){++overlap_rejected;continue;}
+                                if(candidate_links.size()<128){++unanchored;continue;}
+                                ++group_supported;
+                                batch.insert(candidate_links.begin(),candidate_links.end());
+                            }
+                            candidates_supported+=group_supported;
+                            if(batch.size()<128 || batch.size()>16000){
+                                v33l_log<<grp.first<<'\t'<<group_supported<<'\t'<<batch.size()
+                                         <<"\t0\tOUTSIDE_LINK_BUDGET\t"<<width_<<'\t'<<width_
+                                         <<"\t0\t0\n";
+                                continue;
+                            }
+                            ++batches_attempted;
+                            const std::vector<std::pair<profile_dag::Col,profile_dag::Col>> links(batch.begin(),batch.end());
+                            auto merged=profile_dag::reconcile(rows,links,
+                                static_cast<std::size_t>(profile_max_columns));
+                            std::cerr<<"HALIGN4_V33L_BATCH"
+                                     <<"\ttarget_event="<<grp.first
+                                     <<"\tparticipants="<<group_supported
+                                     <<"\tlinks="<<links.size()
+                                     <<"\taccepted="<<(merged.accepted?1:0)
+                                     <<"\treason="<<merged.reason<<"\n";
+                            if(!merged.accepted){
+                                v33l_log<<grp.first<<'\t'<<group_supported<<'\t'<<links.size()
+                                         <<"\t0\t"<<merged.reason<<'\t'<<width_<<'\t'<<width_
+                                         <<"\t0\t0\n";
+                                continue;
+                            }
+                            auto nextMap=makeMap(merged.rows);
+                            const Pos before=width_;
+                            rows=std::move(merged.rows);
+                            columnOf=std::move(nextMap);
+                            width_=static_cast<Pos>(rows[0].size());
+                            ++v33l_committed;
+                            v33l_added_pairs+=merged.added_residue_pairs;
+                            v33l_merges+=merged.merged_columns;
+                            v33l_log<<grp.first<<'\t'<<group_supported<<'\t'<<links.size()
+                                     <<"\t1\tACCEPTED\t"<<before<<'\t'<<width_
+                                     <<'\t'<<merged.merged_columns<<'\t'
+                                     <<merged.added_residue_pairs<<'\n';
+                        }
+                    }
+                    std::cerr<<"HALIGN4_V33L_ANCHOR_BATCH"
+                             <<"\tcandidates="<<candidates_considered
+                             <<"\tsupported="<<candidates_supported
+                             <<"\tbatches_checked="<<batches_attempted
+                             <<"\tbatches_committed="<<v33l_committed
+                             <<"\tadded_pairs="<<v33l_added_pairs
+                             <<"\tmerged_columns="<<v33l_merges
+                             <<"\toverlap_rejected="<<overlap_rejected
+                             <<"\tunanchored="<<unanchored
+                             <<"\tstatus=OPT_IN_EXACT_ANCHOR_DAG_NO_GAP_EXTRAPOLATION\n";
+                }
+                if(dag_committed || k_committed || v33l_committed){
+                    // Publication stays transactional in Stage's private temp
+                    // directory, with the same final DNA audit as v3.3f.
+                    for(std::size_t r=0;r<n;++r){
+                        const auto tmp=dir_/("read_"+std::to_string(r)+".v33i");
+                        std::ofstream out(tmp,std::ios::binary|std::ios::trunc);
+                        if(!out)throw std::runtime_error("v3.3i cannot stage profile row");
+                        out.write(rows[r].data(),static_cast<std::streamsize>(rows[r].size()));
+                        out.flush();out.close();
+                        if(!out || fs::file_size(tmp)!=width_)
+                            throw std::runtime_error("v3.3i invalid staged row width");
+                    }
+                    for(std::size_t r=0;r<n;++r)
+                        fs::rename(dir_/("read_"+std::to_string(r)+".v33i"),
+                                   dir_/("read_"+std::to_string(r)+".raw"));
+                }
+            }
+            v33i.flush();v33i.close();
+            if(!v33i)throw std::runtime_error("v3.3i cannot finalize edit log");
+            if(v33l_anchor_batch){
+                v33l_log.flush();v33l_log.close();
+                if(!v33l_log)throw std::runtime_error("v3.3L cannot finalize anchor journal");
+            }
+            std::cerr<<"HALIGN4_V33I_PROFILE_DAG"
+                     <<"\tattempted="<<tried
+                     <<"\tnative_pass="<<passed_native
+                     <<"\tcommitted="<<dag_committed
+                     <<"\tdag_checks="<<dag_checks
+                     <<"\tmerged_columns="<<links_committed
+                     <<"\tnew_pairs="<<pairs_recovered
+                     <<"\tcycles="<<cycles
+                     <<"\toccupancy_conflicts="<<occupancy_conflicts;
+            for(const auto& entry:reasons)
+                std::cerr<<"\t"<<entry.first<<"="<<entry.second;
+            std::cerr<<"\tfinal_columns="
+                     <<(profile_additive_sweep?first_pass_columns:width_)
+                     <<"\tstatus=POST_V33F_ADDITIVE_PROFILE_DAG\n";
+            if(profile_additive_sweep){
+                std::cerr<<"HALIGN4_V33K_ADDITIVE_SWEEP"
+                         <<"\tproposals_attempted="<<k_tried
+                         <<"\tnative_pass="<<k_native_pass
+                         <<"\tnative_probes="<<k_probes_aligned
+                         <<"\tnative_probe_pass="<<k_probes_native_pass
+                         <<"\tchosen_noncentral="<<k_chosen_noncentral
+                         <<"\tcommitted="<<k_committed
+                         <<"\tdag_checks="<<k_dag_checks
+                         <<"\tmerged_columns="<<k_merged
+                         <<"\tnew_pairs="<<k_new_pairs
+                         <<"\tcycles="<<k_cycles
+                         <<"\toccupancy_conflicts="<<k_occupancy_conflicts;
+                for(const auto& entry:k_reasons)
+                    std::cerr<<"\t"<<entry.first<<"="<<entry.second;
+                std::cerr<<"\tbase_columns="<<first_pass_columns
+                         <<"\tfinal_columns="<<width_
+                         <<"\tstatus=POST_V33I_ADDITIVE_NONCENTRAL\n";
+            }
+            if(profile_probe_sweep)
+                std::cerr<<"HALIGN4_V33J_PROBE_SWEEP"
+                         <<"\\tproposals_attempted="<<tried
+                         <<"\\tnative_probes="<<probes_aligned
+                         <<"\\tnative_probe_pass="<<probes_native_pass
+                         <<"\\tchosen_noncentral="<<probes_rescued
+                         <<"\\tcommitted="<<dag_committed
+                         <<"\\tstatus=ADDITIVE_DAG_PROBE_SELECTION\n";
+        }
         if(private_private_windows){
             std::cerr<<"HALIGN4_V33F_PRIVATE_PRIVATE"
                      <<"\tgroups_seen="<<pp_groups_seen
@@ -1673,6 +2395,134 @@ private:
     // This is a general exact-sequence invariant, not a species-specific rescue.
     // It applies only when original DNA is byte-for-byte equal, checked through
     // bounded FASTA slices. Differing or merely similar sequences are untouched.
+    // Experimental Stage 10. Builds a separate, DNA-only global candidate
+    // from exact anchors and bounded affine DP; NEVER consults FMAlign2/MAFFT.
+    // Disabled by default and confined to the ultralong Stage::publish path.
+    void tryGlobalQualityRealignment() {
+        const char* flag=std::getenv("HALIGN4_V34_STAR_REALIGN");
+        if(!flag)return;
+        if(std::string(flag)!="1")
+            throw std::invalid_argument("HALIGN4_V34_STAR_REALIGN accepts only 1");
+        const std::size_t n=cursor_.size();
+        if(n<2 || n>8 || width_>20000000){
+            std::cerr<<"HALIGN4_V34_STAR_REALIGN\tstatus=SKIP_ROW_OR_WIDTH_CAP\n";
+            return;
+        }
+        std::vector<std::string> dna;
+        dna.reserve(n);
+        std::vector<std::string> ids;
+        std::vector<std::uint64_t> lengths;
+        std::uint64_t total=0;
+        for(std::size_t r=0;r<n;++r){
+            const Pos len=fasta_.reads()[r].bases;
+            if(len>64000000 || total>64000000-len){
+                std::cerr<<"HALIGN4_V34_STAR_REALIGN\tstatus=SKIP_INPUT_CAP\n";
+                return;
+            }
+            total+=len;
+            dna.push_back(fasta_.slice(r,0,len,1ULL<<26));
+            ids.push_back(fasta_.reads()[r].id);
+            lengths.push_back(len);
+        }
+        auto candidate=quality_global::reconstruct(dna);
+        if(!candidate.valid){
+            std::cerr<<"HALIGN4_V34_STAR_REALIGN\tstatus=SKIP_CANDIDATE"
+                     <<"\treason="<<candidate.reason<<"\n";
+            return;
+        }
+        std::vector<fs::path> currentPaths,candidatePaths;
+        currentPaths.reserve(n);candidatePaths.reserve(n);
+        for(std::size_t r=0;r<n;++r){
+            currentPaths.push_back(dir_/("read_"+std::to_string(r)+".raw"));
+            const auto temp=dir_/("read_"+std::to_string(r)+".v34candidate");
+            candidatePaths.push_back(temp);
+            std::ofstream out(temp,std::ios::binary|std::ios::trunc);
+            if(!out)throw std::runtime_error("v34 cannot stage candidate");
+            out.write(candidate.rows[r].data(),static_cast<std::streamsize>(candidate.rows[r].size()));
+            out.flush();out.close();
+            if(!out || fs::file_size(temp)!=candidate.columns)
+                throw std::runtime_error("v34 candidate spool width mismatch");
+        }
+        const auto before=sp_quality::score_raw_rows(currentPaths,ids,lengths,width_);
+        const auto after=sp_quality::score_raw_rows(candidatePaths,ids,lengths,candidate.columns);
+        // Independent of external comparators. Retention protects existing
+        // substantial paired-column evidence; sparse pairs are diagnostic only.
+        std::vector<std::vector<std::uint32_t>> newColumn(n);
+        for(std::size_t r=0;r<n;++r){
+            newColumn[r].resize(static_cast<std::size_t>(lengths[r]));
+            std::size_t pos=0;
+            for(std::size_t c=0;c<candidate.columns;++c){
+                if(candidate.rows[r][c]!='-'){
+                    if(pos>=newColumn[r].size())throw std::runtime_error("v34 candidate DNA overrun");
+                    newColumn[r][pos++]=static_cast<std::uint32_t>(c);
+                }
+            }
+            if(pos!=newColumn[r].size())throw std::runtime_error("v34 candidate DNA underrun");
+        }
+        std::vector<std::ifstream> old(n);
+        for(std::size_t r=0;r<n;++r){
+            old[r].open(currentPaths[r],std::ios::binary);
+            if(!old[r])throw std::runtime_error("v34 cannot inspect baseline spool");
+        }
+        std::vector<std::uint64_t> positions(n,0);
+        std::vector<std::vector<std::uint64_t>> oldLinks(n,std::vector<std::uint64_t>(n,0));
+        std::vector<std::vector<std::uint64_t>> preserved(n,std::vector<std::uint64_t>(n,0));
+        std::vector<char> bases(n);
+        for(Pos c=0;c<width_;++c){
+            for(std::size_t r=0;r<n;++r){
+                if(!old[r].get(bases[r]))throw std::runtime_error("v34 baseline spool truncated");
+            }
+            for(std::size_t r=0;r<n;++r){
+                if(bases[r]=='-')continue;
+                for(std::size_t q=r+1;q<n;++q){
+                    if(bases[q]=='-')continue;
+                    ++oldLinks[r][q];
+                    if(newColumn[r][positions[r]]==newColumn[q][positions[q]])
+                        ++preserved[r][q];
+                }
+            }
+            for(std::size_t r=0;r<n;++r)
+                positions[r]+=(bases[r]!='-');
+        }
+        bool retention=true;
+        std::uint64_t allOld=0,allShared=0;
+        for(std::size_t r=0;r<n;++r){
+            if(positions[r]!=lengths[r])throw std::runtime_error("v34 baseline DNA length mismatch");
+            for(std::size_t q=r+1;q<n;++q){
+                allOld+=oldLinks[r][q];allShared+=preserved[r][q];
+                // Do not use very sparse/unsupported old relationships to veto
+                // a well supported reconstruction of the other pairs.
+                if(oldLinks[r][q]>=100000 && preserved[r][q]*100<oldLinks[r][q]*90)
+                    retention=false;
+                std::cerr<<"HALIGN4_V34_PAIR_RETENTION\ta="<<ids[r]
+                         <<"\tb="<<ids[q]<<"\told="<<oldLinks[r][q]
+                         <<"\tshared="<<preserved[r][q]<<"\n";
+            }
+        }
+        const bool score_gain=(after.fm_sum<before.fm_sum && after.sum_score<before.sum_score);
+        const bool accept=score_gain && retention;
+        std::cerr<<"HALIGN4_V34_STAR_REALIGN"
+                 <<"\tstatus="<<(accept?"ACCEPTED_EXPERIMENTAL":"REJECTED_BY_GATE")
+                 <<"\tcandidate_columns="<<candidate.columns
+                 <<"\tbaseline_columns="<<width_
+                 <<"\tbaseline_fm_sp_sum="<<before.fm_sum
+                 <<"\tcandidate_fm_sp_sum="<<after.fm_sum
+                 <<"\tbaseline_linear_sp_sum="<<before.sum_score
+                 <<"\tcandidate_linear_sp_sum="<<after.sum_score
+                 <<"\told_links="<<allOld<<"\tshared_old_links="<<allShared
+                 <<"\tretention_pass="<<retention
+                 <<"\tscore_gain="<<score_gain
+                 <<"\talgorithm=EXACT_UNIQUE_ANCHORS_AFFINE_STAR"
+                 <<"\tno_optimality_claim=1\n";
+        if(accept){
+            for(std::size_t r=0;r<n;++r)
+                fs::rename(candidatePaths[r],currentPaths[r]);
+            width_=candidate.columns;
+        }else{
+            for(const auto& path:candidatePaths)fs::remove(path);
+        }
+    }
+
     void synchronizeExactDuplicateRows() {
         const char* raw=std::getenv("HALIGN4_EXACT_DUPLICATES_OPT_IN");
         if(!raw)return;
