@@ -2,6 +2,7 @@
 #include "ultralong/window64_msa.hpp"
 #include "ultralong/conservative_profile_refine.hpp"
 #include "ultralong/global_star_realign.hpp"
+#include "ultralong/v36_rc0_rethread.hpp"
 #include "profile_dag_merge.hpp"
 #include "v33l_unique_anchor.hpp"
 #include "ultralong/divergence_rescue.hpp"
@@ -2399,8 +2400,28 @@ private:
     // from exact anchors and bounded affine DP; NEVER consults FMAlign2/MAFFT.
     // Disabled by default and confined to the ultralong Stage::publish path.
     void tryGlobalQualityRealignment() {
+        const char* shadow=std::getenv("HALIGN4_V35_GATE_SHADOW");
+        if(shadow && std::string(shadow)!="1")
+            throw std::invalid_argument("HALIGN4_V35_GATE_SHADOW accepts only 1");
+        const char* v35_mode=std::getenv("HALIGN4_V35_GATE_MODE");
+        if(v35_mode && std::string(v35_mode)!="A" && std::string(v35_mode)!="B")
+            throw std::invalid_argument("HALIGN4_V35_GATE_MODE accepts only A or B");
+        // V36 RC0 is strictly experimental and opt-in, only above V35-A.
+        const char* v36_rc0=std::getenv("HALIGN4_V36_RC0");
+        if(v36_rc0 && std::string(v36_rc0)!="1")
+            throw std::invalid_argument("HALIGN4_V36_RC0 accepts only 1");
+        if(v36_rc0 && (!v35_mode || std::string(v35_mode)!="A"))
+            throw std::invalid_argument("V36 RC0 requires HALIGN4_V35_GATE_MODE=A");
+        if(v36_rc0){
+            const char* refine=std::getenv("HALIGN4_ULTRALONG_CONSERVATIVE_REFINE");
+            if(refine && std::string(refine)=="1")
+                throw std::invalid_argument("V36 RC0 cannot combine with conservative refiner");
+        }
         const char* flag=std::getenv("HALIGN4_V34_STAR_REALIGN");
-        if(!flag)return;
+        if(!flag){
+            if(shadow || v35_mode)throw std::invalid_argument("V35 shadow/mode requires HALIGN4_V34_STAR_REALIGN=1");
+            return;
+        }
         if(std::string(flag)!="1")
             throw std::invalid_argument("HALIGN4_V34_STAR_REALIGN accepts only 1");
         const std::size_t n=cursor_.size();
@@ -2485,6 +2506,8 @@ private:
                 positions[r]+=(bases[r]!='-');
         }
         bool retention=true;
+        bool shadow_retention80=true;
+        std::uint64_t shadow_material_pairs=0;
         std::uint64_t allOld=0,allShared=0;
         for(std::size_t r=0;r<n;++r){
             if(positions[r]!=lengths[r])throw std::runtime_error("v34 baseline DNA length mismatch");
@@ -2494,13 +2517,73 @@ private:
                 // a well supported reconstruction of the other pairs.
                 if(oldLinks[r][q]>=100000 && preserved[r][q]*100<oldLinks[r][q]*90)
                     retention=false;
+                if(oldLinks[r][q]>=100000){
+                    ++shadow_material_pairs;
+                    if(preserved[r][q]*100<oldLinks[r][q]*80)shadow_retention80=false;
+                }
                 std::cerr<<"HALIGN4_V34_PAIR_RETENTION\ta="<<ids[r]
                          <<"\tb="<<ids[q]<<"\told="<<oldLinks[r][q]
                          <<"\tshared="<<preserved[r][q]<<"\n";
             }
         }
         const bool score_gain=(after.fm_sum<before.fm_sum && after.sum_score<before.sum_score);
-        const bool accept=score_gain && retention;
+        const bool v34_accept=score_gain && retention;
+        bool v35a_accept=false,v35b_accept=false;
+        // Compute V35 decisions in shadow OR explicit experimental modes.
+        // Only V35_A/B can affect publishing, never the default V34 path.
+        if(shadow || v35_mode){
+            bool dna_exact=true;
+            for(std::size_t r=0;r<n;++r){
+                if(candidate.rows[r].size()!=candidate.columns){
+                    dna_exact=false;
+                    continue;
+                }
+                std::size_t pos=0;
+                for(const char base:candidate.rows[r]){
+                    if(base=='-')continue;
+                    if(pos>=dna[r].size() || base!=dna[r][pos]){
+                        dna_exact=false;
+                        break;
+                    }
+                    ++pos;
+                }
+                if(pos!=dna[r].size())dna_exact=false;
+            }
+            v35a_accept=score_gain && dna_exact;
+            v35b_accept=v35a_accept && shadow_retention80;
+            std::cerr<<"HALIGN4_V35_GATE_SHADOW"
+                     <<"\tstatus=EVALUATED"
+                     <<"\tv34_accept="<<v34_accept
+                     <<"\tv35a_accept="<<v35a_accept
+                     <<"\tv35b_accept="<<v35b_accept
+                     <<"\tscore_gain="<<score_gain
+                     <<"\tdna_exact="<<dna_exact
+                     <<"\tretention90_pass="<<retention
+                     <<"\tretention80_pass="<<shadow_retention80
+                     <<"\tmaterial_pairs="<<shadow_material_pairs
+                     <<"\tbaseline_fm_sp_sum="<<before.fm_sum
+                     <<"\tcandidate_fm_sp_sum="<<after.fm_sum
+                     <<"\tbaseline_linear_sp_sum="<<before.sum_score
+                     <<"\tcandidate_linear_sp_sum="<<after.sum_score
+                     <<"\tbaseline_columns="<<width_
+                     <<"\tcandidate_columns="<<candidate.columns
+                     <<"\tactual_gate="<<(v35_mode ? (std::string(v35_mode)=="A" ? "V35_A" : "V35_B") : "V34_UNCHANGED")<<"\n";
+        }
+        // V34 is strictly the default. A/B require explicit environment opt-in.
+        const bool accept= !v35_mode ? v34_accept
+                         : (std::string(v35_mode)=="A" ? v35a_accept : v35b_accept);
+        if(v35_mode){
+            std::cerr<<"HALIGN4_V35_GATE_DECISION"
+                     <<"\tmode="<<v35_mode
+                     <<"\taccept="<<accept
+                     <<"\tv34_accept="<<v34_accept
+                     <<"\tv35a_accept="<<v35a_accept
+                     <<"\tv35b_accept="<<v35b_accept
+                     <<"\tscore_gain="<<score_gain
+                     <<"\tretention90_pass="<<retention
+                     <<"\tretention80_pass="<<shadow_retention80
+                     <<"\n";
+        }
         std::cerr<<"HALIGN4_V34_STAR_REALIGN"
                  <<"\tstatus="<<(accept?"ACCEPTED_EXPERIMENTAL":"REJECTED_BY_GATE")
                  <<"\tcandidate_columns="<<candidate.columns
@@ -2514,6 +2597,79 @@ private:
                  <<"\tscore_gain="<<score_gain
                  <<"\talgorithm=EXACT_UNIQUE_ANCHORS_AFFINE_STAR"
                  <<"\tno_optimality_claim=1\n";
+        // V36 is permitted to modify only a V35-A accepted proposal.
+        // The V34 decision and V35 metrics above remain unchanged, and report
+        // the pre-repair gate, not the V36 post-repair alignment.
+        if(accept && v36_rc0){
+            std::vector<fs::path> v36Paths;
+            v36Paths.reserve(n);
+            for(std::size_t r=0;r<n;++r)
+                v36Paths.push_back(dir_/("read_"+std::to_string(r)+".v36candidate"));
+            std::optional<halign4_v36_rc0::Result> repaired;
+            try{
+                halign4_v36_rc0::Rows baseline(n);
+                for(std::size_t r=0;r<n;++r){
+                    std::ifstream original(currentPaths[r],std::ios::binary);
+                    if(!original || fs::file_size(currentPaths[r])!=width_)
+                        throw std::runtime_error("V36_CANNOT_READ_V34_SPOOL");
+                    baseline[r].resize(static_cast<std::size_t>(width_));
+                    original.read(baseline[r].data(),static_cast<std::streamsize>(width_));
+                    if(original.gcount()!=static_cast<std::streamsize>(width_))
+                        throw std::runtime_error("V36_TRUNCATED_V34_SPOOL");
+                }
+                repaired=halign4_v36_rc0::repair(dna,baseline,candidate.rows);
+                if(!repaired->steps.empty()){
+                    const auto newwidth=repaired->rows.front().size();
+                    for(std::size_t r=0;r<n;++r){
+                        std::ofstream tmp(v36Paths[r],std::ios::binary|std::ios::trunc);
+                        if(!tmp)throw std::runtime_error("V36_CANNOT_STAGE_SPOOL");
+                        tmp.write(repaired->rows[r].data(),
+                                  static_cast<std::streamsize>(repaired->rows[r].size()));
+                        tmp.flush();tmp.close();
+                        if(!tmp || fs::file_size(v36Paths[r])!=newwidth)
+                            throw std::runtime_error("V36_SPOOL_WRITE_MISMATCH");
+                    }
+                }
+            }catch(const std::exception& error){
+                for(const auto& path:v36Paths){
+                    std::error_code ec;fs::remove(path,ec);
+                }
+                // This catches only computation/staging failures. Publication
+                // renames below are fail-fast; partial publication is NEVER hidden.
+                std::cerr<<"HALIGN4_V36_RC0\tstatus=FALLBACK_V35_A"
+                         <<"\treason="<<error.what()<<"\n";
+                repaired.reset();
+            }
+            if(repaired){
+                if(!repaired->steps.empty()){
+                    for(std::size_t r=0;r<n;++r)
+                        fs::rename(v36Paths[r],candidatePaths[r]);
+                    candidate.columns=repaired->rows.front().size();
+                    for(const auto& s:repaired->steps){
+                        std::cerr<<"HALIGN4_V36_RC0_STEP"
+                                 <<"\tstep="<<s.index
+                                 <<"\treference="<<ids[s.reference]
+                                 <<"\tmoved="<<ids[s.move]
+                                 <<"\tlost_anchors="<<s.lost_anchors
+                                 <<"\traw_span="<<s.span
+                                 <<"\texact_gain_total="<<s.exact_gain
+                                 <<"\tpositive_pairs="<<s.positive_pairs
+                                 <<"\tnegative_pairs="<<s.negative_pairs
+                                 <<"\tmismatch_delta_total="<<s.mismatch_delta
+                                 <<"\tintervals_scored="<<s.scored_intervals
+                                 <<"\tcolumns="<<s.columns<<"\n";
+                    }
+                }
+                std::cerr<<"HALIGN4_V36_RC0"
+                         <<"\tstatus=REPAIRED"
+                         <<"\tsteps="<<repaired->steps.size()
+                         <<"\tcolumns="<<candidate.columns
+                         <<"\tpolicy=S1_max_total_exact"
+                         <<"\toracle_used=0\n";
+            }
+        }else if(v36_rc0){
+            std::cerr<<"HALIGN4_V36_RC0\tstatus=SKIPPED_V35_A_REJECTED\n";
+        }
         if(accept){
             for(std::size_t r=0;r<n;++r)
                 fs::rename(candidatePaths[r],currentPaths[r]);
