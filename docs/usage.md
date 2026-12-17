@@ -4,6 +4,51 @@ The same `halign4` executable supports **the original HAlign-4 workflow for larg
 
 Always consult the exact source build with `./build/halign4 --help` and `./build/halign4 --version`; some options differ from packaged upstream releases.
 
+<!-- V36-S1-RELEASE:BEGIN -->
+## Final V36-S1 configuration (opt-in)
+
+The final V36 implementation is the native S1 rethreading selector, bounded to
+five accepted changes and selected without biological-truth/oracle input.
+Default/legacy and V35-only execution are preserved when V36 is disabled.
+
+```bash
+mkdir -p results
+
+env -u HALIGN4_ULTRALONG_CONSERVATIVE_REFINE \
+  HALIGN4_V34_STAR_REALIGN=1 \
+  HALIGN4_V35_GATE_MODE=A \
+  HALIGN4_V36_RC0=1 \
+  ./build/halign4 \
+    --ultralong-stream \
+    --ultralong-stream-rescue \
+    -t 8 \
+    -i input.fasta \
+    -o results/v36_aligned.fasta
+```
+
+`HALIGN4_V36_RC0=1` is **not** the default; `HALIGN4_V35_GATE_MODE=A`
+selects the V35-A baseline, and `HALIGN4_V34_STAR_REALIGN=1` enables the
+V34 step used by the evaluated configuration. Keep the separate
+`HALIGN4_ULTRALONG_CONSERVATIVE_REFINE` opt-in unset for equivalence with the
+frozen V36 reference. Do not write over earlier benchmark output files.
+
+**Input policy:** the verified HAlign-4 biological pilot accepts `A/C/G/T/N`;
+unsupported IUPAC ambiguity symbols in the original *E. coli* file required an
+explicit IUPAC-to-`N` normalized input. Disclose the transformation and its
+SHA-256; do not describe the original and normalized inputs as identical.
+
+**What is scored:** a common post-hoc linear SP convention gives +1 for an
+exact residue match, -1 for a mismatch, -1 for a residue-gap pair and 0 for
+double gaps. This scorer is distinct from FMAlign2's native cost convention.
+Pairwise-link agreement calculated in ungapped sequence coordinates measures
+agreement **between aligners**, not true evolutionary homology.
+
+The tested binary and detailed commands are archived outside the source tree.
+A newly compiled release binary is not automatically bit-identical to the
+frozen benchmark binary: record its SHA-256 and run release acceptance checks
+before attributing the published benchmark results to it.
+<!-- V36-S1-RELEASE:END -->
+
 ## Choose your mode
 
 | Input / purpose | Command route | Notes |

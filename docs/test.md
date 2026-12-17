@@ -8,6 +8,93 @@ HAlign-4 must retain its **original capability to align many shorter nucleotide 
 
 Passing an ultralong smoke test does **not** establish that the original short-sequence route still works; the original route must be tested independently, especially after external-backend changes.
 
+<!-- V36-S1-RELEASE:BEGIN -->
+## V36-S1 final acceptance evidence (frozen implementation)
+
+**Scope.** The evidence below applies to the tested V36-S1 opt-in binary,
+not automatically to a rebuilt binary or to the original many-short-sequence
+workflow. Default V34 and V35 behavior are separate compatibility targets.
+
+- **Internal biological replicates:** 4 datasets x 2 modes (V35-A, V36-S1)
+  x 3 runs = **24/24 accepted** with intact ungapped input DNA and
+  identical output hashes within every mode/dataset.
+- **True external aligners:** FMAlign2 with MAFFT command-template backend
+  (`FMAlign2_source_mafft_4datasets_12runs`) and standalone MAFFT
+  (`MAFFT_standalone_4datasets_12runs`), 4 datasets x 3 runs each = **24/24**
+  integrity checks and deterministic within dataset.
+- **Uniform external scoring:** 16 distinct MSAs (4 datasets x 4 modes) and
+  96 pair-level SP scores; 16 dataset-level link-agreement comparisons and
+  96 pairwise agreement comparisons. All final corrected audits passed.
+- **Synthetic truth-based validation:** on independent ultralong cases,
+  homology F1 rose from 94.11377% to 94.36803% (4 x 1.25 Mb), 91.34791%
+  to 91.45178% (6 x 2.2 Mb), and 90.24271% to 90.32684% (8 x 2 Mb).
+  These are synthetic oracle measurements made **after** alignment selection.
+  They do not establish universal optimality.
+
+### Uniform linear SP on four real datasets
+
+All values maximize the same post-hoc score: exact match +1, mismatch -1,
+residue-gap -1, gap-gap 0. Larger scores indicate optimization of this
+particular criterion, not independently established true homology.
+
+| Dataset | V35-A | V36-S1 | FMAlign2 (verified) | MAFFT standalone |
+| --- | ---: | ---: | ---: | ---: |
+| VARV | 1,109,738 | 1,109,738 | 1,109,610 | 1,110,258 |
+| M. genitalium | 3,413,991 | 3,413,991 | 3,404,652 | 3,415,579 |
+| S. pneumoniae | 6,517,122 | 6,572,390 | 9,929,409 | 7,684,004 |
+| E. coli (IUPAC-to-N for HAlign-4) | 19,596,180 | 19,651,153 | 23,009,540 | 22,671,210 |
+
+**Corrected external provenance:** two older directories with `FMAlign2` in
+the name (`FMAlign2_ultralong_4datasets_12runs` and
+`FMAlign2_E_coli_IUPAC_to_N_3runs`) were in fact produced by the **older
+HAlign-4** executable; they must **not** be labeled FMAlign2 results.
+For the correct FMAlign2 comparison, consult
+`~/halign4_benchmarks/v36_corrected_external_l5ij5x11` on the validation host.
+
+### Biological FASTA provenance
+
+| Dataset | Effective HAlign-4 input SHA-256 |
+| --- | --- |
+| VARV | `0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303` |
+| M. genitalium | `8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc` |
+| S. pneumoniae | `5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69` |
+| E. coli, original | `c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9` |
+| E. coli, normalized IUPAC-to-N | `7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad` |
+
+**Benchmark caveats.** For normalized *E. coli*, the external audit checked
+original FASTA provenance, integrity, and equivalence under documented
+IUPAC-to-`N` scoring. It did not establish identical raw input bytes across
+all tools. Aligners used distinct options and, for FMAlign2, an MAFFT backend;
+resource results from historical runs are not an equivalent controlled
+hardware/process-tree benchmark. In particular, GNU Time's child-process RSS
+may not represent a whole pipeline's simultaneous peak memory. Agreement F1
+against another aligner is not biological accuracy. The frozen V36-S1
+configuration showed deterministic hashes in three repetitions, not a proof
+of determinism on all hardware or compilers.
+
+### Release acceptance checks
+
+```bash
+# On the exact Git worktree intended for release:
+git status --short --branch
+git submodule status
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHALIGN4_WITH_CURL=OFF
+cmake --build build --parallel 2 --target halign4
+./build/halign4 --help
+sha256sum ./build/halign4
+ctest --test-dir build -N  # inspect registration; do not treat zero tests as PASS
+```
+
+Rerun a read-only, output-isolated representative V36 native alignment and
+verify rectangular FASTA, identifiers, ungapped sequence preservation and
+reproducibility before publishing binaries. The legacy short-read `abpoa`
+external-backend regression remains a distinct acceptance check; do not claim
+it passed based on V36-native results. Historical RC1 results below are kept
+for provenance but do not replace these V36 acceptance checks.
+
+## Historical RC1 evidence (previous milestone)
+<!-- V36-S1-RELEASE:END -->
+
 ## 1. Original HAlign-4 test infrastructure (doctest / CTest)
 
 The original repository includes a `test/` directory, a doctest-based unit-test suite and a `run_tests.sh` helper. Preserve this as part of the combined project, rather than replacing it with only ultralong smoke tests.

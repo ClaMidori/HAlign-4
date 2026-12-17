@@ -2,6 +2,43 @@
 
 HAlign-4 provides **the original many-short-sequence alignment workflow** and, in the consolidated source branch, **a native C++ ultralong-DNA extension**. This guide covers the original installation route, a combined source build, the original workflow's optional external aligners, and the native extension's build dependencies.
 
+<!-- V36-S1-RELEASE:BEGIN -->
+## V36 release branch and reproducible build
+
+The V36-S1 release target is the **source branch** `release/ultralong`. Builds
+from a published upstream/Conda package are not substitutes for this branch.
+The source used for the frozen V36 tests was an independent Git worktree; the
+release branch must contain the corresponding implementation commit before
+its binaries are considered equivalent.
+
+```bash
+git clone --branch release/ultralong --recurse-submodules \
+  https://github.com/ClaMidori/HAlign-4.git
+cd HAlign-4
+
+git submodule sync --recursive
+git submodule update --init --recursive
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHALIGN4_WITH_CURL=OFF
+cmake --build build --parallel 2 --target halign4
+./build/halign4 --help
+sha256sum ./build/halign4
+```
+
+If the `release/ultralong` branch has not been pushed yet, use the existing
+local V36 worktree instead of this clone command and verify the source commit
+there. Keep the repository-pinned submodule revisions: updating abPOA or the
+compiler/build flags changes the release provenance and requires validation.
+
+**Runtime selection:** V36 is opt-in via `HALIGN4_V36_RC0=1`, together with
+`HALIGN4_V35_GATE_MODE=A` and `HALIGN4_V34_STAR_REALIGN=1` in the validated
+configuration; see [usage](usage.md). The original short-sequence workflow
+may require a separately installed external `abpoa` on `PATH`, while native
+ultralong uses the linked C++ library. The frozen validation binary was
+identified by SHA-256
+`f84d5665c7a24d33a62974f38d2ac32b6c4dcb37a44a0b41a4526fafcf2fc78e`;
+**this is provenance, not an expected hash for every new build**.
+<!-- V36-S1-RELEASE:END -->
+
 ## 1. Choose an installation
 
 | Goal | Recommended installation | Capabilities |
@@ -43,7 +80,7 @@ When enabling curl support, install the corresponding libcurl development packag
 ### Clone the consolidated branch
 
 ```bash
-git clone --branch feat/ultralong-consolidated --recurse-submodules \
+git clone --branch release/ultralong --recurse-submodules \
   https://github.com/ClaMidori/HAlign-4.git
 cd HAlign-4
 

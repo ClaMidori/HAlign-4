@@ -6,7 +6,48 @@
 
 **HAlign-4** is a C++ multiple sequence alignment (MSA) project. Its original workflow was developed to align **large collections of relatively short, similar nucleotide sequences**. This repository preserves that workflow and extends the same application with a **native ultralong-DNA workflow** for a smaller number of sequences of multi-megabase length, including optional mechanisms to investigate more divergent regions.
 
-**The objective of this fork is extension without regression:** retain the original HAlign-4 capability to align large numbers of shorter, similar nucleotide sequences, then add support for multiple ultralong sequences and, with separately selected rescue mechanisms, more divergent ultralong sequences. **Neither workflow replaces the other.** Both remain accessible through the same `halign4` executable and have different backend, resource, and parameter requirements. The source branch for the combined version is `feat/ultralong-consolidated`.
+**The objective of this fork is extension without regression:** retain the original HAlign-4 capability to align large numbers of shorter, similar nucleotide sequences, then add support for multiple ultralong sequences and, with separately selected rescue mechanisms, more divergent ultralong sequences. **Neither workflow replaces the other.** Both remain accessible through the same `halign4` executable and have different backend, resource, and parameter requirements. The release branch for the combined version is `release/ultralong`.
+
+<!-- V36-S1-RELEASE:BEGIN -->
+## V36-S1: validated native ultralong release configuration
+
+**Release target:** `release/ultralong`. The V36-S1 native refinement is the frozen
+implementation selected for this release. **It remains opt-in**: neither the
+original HAlign-4 workflow nor the pre-existing V34/V35 defaults are silently
+replaced. This source branch must be built from source; the upstream Conda
+package is a separate distribution.
+
+The frozen configuration enables V34 star realignment, V35 gate A, and the
+V36 RC0 selector with policy `S1_max_total_exact` (at most five accepted
+rethreading moves). Candidate selection is **oracle-blind**: synthetic ground
+truth is used only for independent post-hoc evaluation, never to choose edits.
+
+```bash
+# Run with a newly chosen output path and a local DNA multi-FASTA.
+env -u HALIGN4_ULTRALONG_CONSERVATIVE_REFINE \
+  HALIGN4_V34_STAR_REALIGN=1 \
+  HALIGN4_V35_GATE_MODE=A \
+  HALIGN4_V36_RC0=1 \
+  ./build/halign4 --ultralong-stream --ultralong-stream-rescue \
+    -t 8 -i input.fasta -o results/v36_aligned.fasta
+```
+
+**Validation summary.** The tested V36 binary was deterministic in all three
+replicates for each of four real-genome datasets; original ungapped sequences
+were preserved. Compared with V35-A, its uniform linear SP improved on
+*S. pneumoniae* and normalized *E. coli*, and was unchanged on VARV and
+*M. genitalium*. The synthetic truth-labeled ultralong tests also showed
+positive homology-F1 changes. Correctly identified FMAlign2-with-MAFFT-backend
+and standalone MAFFT results were scored with the same function; both have
+higher SP than V36 on some datasets. **Uniform SP is not biological accuracy,
+and aligner-to-aligner agreement is not ground truth.**
+
+See [usage](docs/usage.md) for the exact opt-ins, [installation](docs/install.md)
+for the pinned source build, and [tests](docs/test.md) for dataset hashes,
+benchmark provenance, limitations and results. Tests of the original short-read
+workflow must be reported independently; native V36 validation does not
+retroactively certify legacy behavior.
+<!-- V36-S1-RELEASE:END -->
 
 ## Fork date and upstream development
 
@@ -49,7 +90,7 @@ halign4 -h
 ### Build the combined source version (Linux / WSL2)
 
 ```bash
-git clone --branch feat/ultralong-consolidated --recurse-submodules \
+git clone --branch release/ultralong --recurse-submodules \
   https://github.com/ClaMidori/HAlign-4.git
 cd HAlign-4
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHALIGN4_WITH_CURL=OFF
