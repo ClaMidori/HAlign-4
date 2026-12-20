@@ -243,7 +243,18 @@ Window64Stats planWindows(const fs::path& input,const fs::path& output,Window64C
     journal<<"# PR3D.4D.2 candidate-only, NO_MSA, NO_ORACLE, NO_VERIFIED_HOMOLOGY\n";
     journal<<"window\tread_id\tref_start\tref_end\tquery_start_est\tquery_end_est\tanchors\tstatus\n";
     const char* offsets_flag=std::getenv("HALIGN4_GLOBAL_OFFSETS_OPT_IN");
-    const bool offsets_enabled=offsets_flag && std::string(offsets_flag)=="1";
+    // V37 experimental: promote the existing evidence-backed global 31-mer
+    // offset rescue to the native default ONLY in ultralong rescue mode.
+    // Explicit 0 allows controlled ablation; explicit 1 retains legacy opt-in.
+    if(offsets_flag && std::string(offsets_flag)!="0" &&
+       std::string(offsets_flag)!="1")
+        throw std::invalid_argument("HALIGN4_GLOBAL_OFFSETS_OPT_IN accepts only 0 or 1");
+    const bool offsets_enabled=offsets_flag ? std::string(offsets_flag)=="1" :
+        cfg.rescue_unresolved;
+    std::cerr<<"HALIGN4_GLOBAL_OFFSETS_NATIVE"
+             <<"\tmode="<<(offsets_enabled?"ENABLED":"DISABLED")
+             <<"\trescue="<<(cfg.rescue_unresolved?1:0)
+             <<"\toverride="<<(offsets_flag?offsets_flag:"NONE")<<'\n';
     std::optional<GlobalSeedOffsets> global_offsets;
     if(offsets_enabled)global_offsets.emplace(fasta);
     for(std::uint64_t r0=0;r0<ref_size;){
