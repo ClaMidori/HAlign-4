@@ -8,46 +8,42 @@
 
 **The objective of this fork is extension without regression:** retain the original HAlign-4 capability to align large numbers of shorter, similar nucleotide sequences, then add support for multiple ultralong sequences and, with separately selected rescue mechanisms, more divergent ultralong sequences. **Neither workflow replaces the other.** Both remain accessible through the same `halign4` executable and have different backend, resource, and parameter requirements. The release branch for the combined version is `release/ultralong`.
 
-<!-- V36-S1-RELEASE:BEGIN -->
-## V36-S1: validated native ultralong release configuration
+<!-- V37-RELEASE:BEGIN -->
+## V37: native global 31-mer offset candidates
 
-**Release target:** `release/ultralong`. The V36-S1 native refinement is the frozen
-implementation selected for this release. **It remains opt-in**: neither the
-original HAlign-4 workflow nor the pre-existing V34/V35 defaults are silently
-replaced. This source branch must be built from source; the upstream Conda
-package is a separate distribution.
+**Release target:** `release/ultralong`, commit
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`.
+V37 adds global exact 31-mer offset candidate generation to the native
+ultralong window planner. With `--ultralong-stream --ultralong-stream-rescue`,
+the feature is enabled by default; `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` disables
+it and `=1` explicitly enables it. Without the rescue flag, the prior native
+behavior is preserved. The original many-short-sequence workflow remains a
+separate route.
 
-The frozen configuration enables V34 star realignment, V35 gate A, and the
-V36 RC0 selector with policy `S1_max_total_exact` (at most five accepted
-rethreading moves). Candidate selection is **oracle-blind**: synthetic ground
-truth is used only for independent post-hoc evaluation, never to choose edits.
+The V36-S1 refinement profile remains available. It can be combined with V37
+GO31 by setting `HALIGN4_V34_STAR_REALIGN=1`,
+`HALIGN4_V35_GATE_MODE=A` and `HALIGN4_V36_RC0=1`.
 
-```bash
-# Run with a newly chosen output path and a local DNA multi-FASTA.
-env -u HALIGN4_ULTRALONG_CONSERVATIVE_REFINE \
-  HALIGN4_V34_STAR_REALIGN=1 \
-  HALIGN4_V35_GATE_MODE=A \
-  HALIGN4_V36_RC0=1 \
-  ./build/halign4 --ultralong-stream --ultralong-stream-rescue \
-    -t 8 -i input.fasta -o results/v36_aligned.fasta
-```
+**Native multiscale regression:** the corrected V2 harness completed **16/16
+scenarios and 52/52 runs**, covering synthetic inputs from 2 x 350 bases to
+8 x 90 kb and oracle-backed ultralong inputs from 2 x 2 Mb to 8 x 2 Mb.
+All runs preserved ungapped DNA; V37 with GO31 disabled matched the V36
+baseline outputs, and V37 default matched the previously validated GO31
+opt-in outputs. This validates the native stream path across the tested
+lengths, not the original legacy short-sequence pipeline.
 
-**Validation summary.** The tested V36 binary was deterministic in all three
-replicates for each of four real-genome datasets; original ungapped sequences
-were preserved. Compared with V35-A, its uniform linear SP improved on
-*S. pneumoniae* and normalized *E. coli*, and was unchanged on VARV and
-*M. genitalium*. The synthetic truth-labeled ultralong tests also showed
-positive homology-F1 changes. Correctly identified FMAlign2-with-MAFFT-backend
-and standalone MAFFT results were scored with the same function; both have
-higher SP than V36 on some datasets. **Uniform SP is not biological accuracy,
-and aligner-to-aligner agreement is not ground truth.**
+**E. coli low-similarity comparison:** across six sequence pairs, the refined
+GO31 output had **98.985% aggregate exact-link agreement** with Cactus forward
+links and recovered **78.563%** of those forward links. Cactus is an independent
+aligner comparator, not biological ground truth. On the five-genome Evolver
+mammals loci1 dataset, V37 default and explicit GO31-off produced identical
+MSAs because the run found almost no unique 31-mer anchors; this is a useful
+no-effect regression case, not evidence of biological accuracy.
 
-See [usage](docs/usage.md) for the exact opt-ins, [installation](docs/install.md)
-for the pinned source build, and [tests](docs/test.md) for dataset hashes,
-benchmark provenance, limitations and results. Tests of the original short-read
-workflow must be reported independently; native V36 validation does not
-retroactively certify legacy behavior.
-<!-- V36-S1-RELEASE:END -->
+See [usage](docs/usage.md) for configuration and ablations, [installation](docs/install.md)
+for the pinned source build, and [tests](docs/test.md) for the complete scenario
+matrix, per-pair Cactus results, performance samples and interpretation limits.
+<!-- V37-RELEASE:END -->
 
 ## Fork date and upstream development
 
@@ -61,7 +57,7 @@ This project was forked from the original HAlign-4 repository on **March 4, 2026
 | --- | --- | --- | --- |
 | **Original HAlign-4** | Many shorter nucleotide sequences, including the original reference/center workflows | `halign4 -i input.fasta -o aligned.fasta` | Original hierarchical pipeline; the default external consensus/insertion MSA backend in this branch is `abpoa` |
 | **Native ultralong DNA** | A small collection of long DNA sequences, including multi-megabase inputs | `halign4 --ultralong-stream -i input.fasta -o aligned.fasta` | Native, indexed/window-based C++ processing with the linked abPOA library |
-| **Native ultralong DNA with additional homology rescue** | Ultralong DNA with unresolved or divergent homologous regions | `--ultralong-stream --ultralong-stream-rescue` | The same native pipeline with conservative opt-in rescue; a separate divergence-rescue switch exists for further evaluation |
+| **Native ultralong DNA with additional homology rescue** | Ultralong DNA with unresolved or divergent homologous regions | `--ultralong-stream --ultralong-stream-rescue` | Conservative rescue plus V37 global 31-mer offset candidates by default; `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` disables GO31 |
 
 The original HAlign-4 method uses a center/star-alignment strategy, Burrows–Wheeler Transform (BWT) indexing and wavefront alignment (WFA). The ultralong extension adds sparse/index-backed FASTA access, local window planning, evidence-guided homologous blocks, bounded native local alignment and global MSA assembly. Optional context and rescue mechanisms can be enabled individually. These are **two different input regimes and execution strategies**, not interchangeable aliases.
 
@@ -98,7 +94,10 @@ cmake --build build --parallel 2 --target halign4
 ./build/halign4 --help
 ```
 
-Use the pinned submodules supplied by the branch. The default **original** workflow requires the external `abpoa` executable on `PATH`; the **native ultralong** workflow uses its linked C++ abPOA library and does not require that executable. See [installation](docs/install.md) for how to install optional MAFFT/Clustal Omega backends and how to check the original test suite.
+Use the pinned submodules supplied by the branch. The default **original** workflow requires the external `abpoa` executable on `PATH`; the **native ultralong** workflow uses its linked C++ abPOA library and does not require that executable.
+
+For the V37 GO31 implementation, verify `git rev-parse HEAD` reports
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`. See [installation](docs/install.md) for how to install optional MAFFT/Clustal Omega backends and how to check the original test suite.
 
 ## Quick start: original HAlign-4
 
@@ -144,7 +143,18 @@ mkdir -p results
   --ultralong-report results/blocks.tsv
 ```
 
-For optional conservative rescue:
+For conservative rescue, V37 also enables global 31-mer offset candidates by
+default. Set `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` to reproduce the previous
+native behavior while keeping rescue enabled:
+
+```bash
+env HALIGN4_GLOBAL_OFFSETS_OPT_IN=0 ./build/halign4 \
+  --ultralong-stream --ultralong-stream-rescue \
+  -i long_sequences.fasta \
+  -o results/ultralong_rescued_go31_off.fasta -t 8
+```
+
+For V37's default rescue-enabled mode (including global 31-mer offset candidates):
 
 ```bash
 ./build/halign4 \

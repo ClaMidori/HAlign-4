@@ -8,8 +8,136 @@ HAlign-4 must retain its **original capability to align many shorter nucleotide 
 
 Passing an ultralong smoke test does **not** establish that the original short-sequence route still works; the original route must be tested independently, especially after external-backend changes.
 
+<!-- V37-RELEASE:BEGIN -->
+## V37 native global 31-mer offset validation
+
+**Validated source:** `release/ultralong`, commit
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`.
+The code change is confined to `src/ultralong/window64_plan.cpp`.
+
+When `--ultralong-stream-rescue` is selected, V37 enables global exact 31-mer
+offset candidate generation by default. `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0`
+disables it; `=1` explicitly enables it. Without the rescue flag, the previous
+native path is retained. These offsets are candidate evidence for planning,
+not truth labels or proof of homology.
+
+### Full multiscale regression
+
+The corrected harness `v37_regressao_multiescala_v2.py` completed the full suite:
+
+- **16/16 scenarios passed; 52/52 runs passed.**
+- Every run passed DNA-integrity checks after gap removal.
+- With GO31 disabled, V37 outputs matched their V36 counterparts exactly.
+- With GO31 enabled by default, V37 outputs matched the previously validated
+  V36 GO31 opt-in outputs exactly.
+- Output row ordering was compared between V36 and V37, rather than requiring
+  every MSA to preserve the original FASTA record order. Some valid native
+  outputs reorder rows; the corrected harness treats matching IDs and matching
+  V36/V37 output order as the regression criterion.
+
+The initial V1 harness stopped at `FASTA_IDS_OR_ORDER_CHANGED` because it
+incorrectly assumed that the MSA row order must equal input FASTA order. The
+V2 comparator corrected that assumption and retained strict V36-versus-V37
+identity checks. The earlier V1 failure is therefore a harness-validation
+failure, not a reported V37 alignment failure.
+
+The 16 scenarios were:
+
+| Regime | Scenarios |
+| --- | --- |
+| Short synthetic | `synthetic_2x350`, `synthetic_4x1400`, `synthetic_6x3200`, `synthetic_8x5000` |
+| Intermediate synthetic | `synthetic_4x50000`, `synthetic_8x90000` |
+| Oracle-backed ultralong | `oracle_2x2Mb`, `oracle_4x1p25Mb`, `oracle_6x2p2Mb`, `oracle_8x2Mb` |
+
+The oracle-backed cases were evaluated under the applicable `baseline`, `v35A`
+and `v36S1` profiles. The full run recorded 52 executions across these
+scenarios and profiles.
+
+Validation artifacts on the test host:
+
+- Suite output: `~/halign4_benchmarks/v37_regressao_multiescala_full_20261220T082605`
+- Log: `~/v37_multiescala_full_v2.log`
+- Harness: `v37_regressao_multiescala_v2.py`
+
+### Representative performance samples
+
+The following are individual-run measurements from the full-suite log, not
+three-run means. They show that resource impact varies by workload even when
+the MSA output is identical.
+
+| Dataset / profile | Comparison | Wall time (s) | Peak RSS (MiB) |
+| --- | --- | ---: | ---: |
+| `oracle_4x1p25Mb`, V36S1 | previous GO31 opt-in vs V37 default | 31.87 vs 31.88 | 585.38 vs 586.36 |
+| `oracle_6x2p2Mb`, V36S1 | previous GO31 opt-in vs V37 default | 205.02 vs 209.58 | 1,237.52 vs 1,430.68 |
+| `oracle_8x2Mb`, V36S1 | previous GO31 opt-in vs V37 default | 313.90 vs 290.37 | 1,422.94 vs 1,420.39 |
+
+Do not interpret one-run differences as stable performance regressions or
+improvements. The `oracle_6x2p2Mb` V36S1 sample in particular showed higher
+peak RSS in the V37 run despite matching output; repeat controlled measurements
+before making a general resource claim.
+
+### Low-similarity E. coli: exact-link comparison with Cactus
+
+The Cactus v4.0.0 MAFs were compared in ungapped input-coordinate space.
+For each pair, **agreement** is shared exact links divided by HAlign-4 links;
+**forward recovery** is shared exact links divided by Cactus forward links.
+Inverted Cactus links are reported separately and are not represented as
+forward links by the current linear MSA.
+
+| Pair | GO31-refined agreement | Cactus forward recovery |
+| --- | ---: | ---: |
+| G1_G2 | 99.147% | 90.152% |
+| G1_G3 | 98.001% | 82.951% |
+| G1_G4 | 98.342% | 84.773% |
+| G2_G3 | 99.361% | 73.013% |
+| G2_G4 | 99.357% | 73.386% |
+| G3_G4 | 99.762% | 68.392% |
+| **Aggregate (6 pairs)** | **98.985%** | **78.563%** |
+
+Across the six pairs, the refined output contained 19,487,879 HAlign-4 links,
+of which 19,290,101 were exact Cactus forward-link matches; Cactus contributed
+24,553,676 forward links to the recovery denominator. The comparison passed
+the exact-link audit. These are **alignment-agreement** measurements against
+Cactus, not biological precision/recall against known evolutionary truth.
+
+For context, the earlier no-GO31 baseline recovered only 0.085%–2.782% of
+Cactus forward links per pair, while the GO31-refined output recovered
+68.392%–90.152%. The higher recovery came with slightly lower candidate-link
+agreement in some pairs; both quantities should be reported.
+
+### Evolver mammals loci1: no-effect case
+
+The official five-genome Evolver mammals `loci1` dataset was evaluated over
+ten sequence pairs. `native_default` and `explicit_off` produced the same MSA
+(SHA-256 `88174f330498aab832b095b5f4d45d0d6d2803536c34bb39e8764d1524ffd4c6`).
+The GO31 scan found only one unique match for G2 and none for G3, G4 or G5.
+Accordingly, the new candidate source did not change this dataset's output.
+
+The Cactus comparison found HAlign-4 links in only three pairs:
+
+| Pair | HAlign/Cactus exact-link agreement | Cactus forward recovery |
+| --- | ---: | ---: |
+| G1_G4 | 69.391% | 8.400% |
+| G1_G5 | 66.555% | 7.433% |
+| G4_G5 | 62.614% | 4.861% |
+
+The remaining seven pairs had no HAlign-4 exact-coordinate links in this
+comparison. The Evolver manifest records `truth_available=false`; Cactus is
+a comparator, **not ground truth**. These numbers therefore describe
+agreement/coverage against Cactus, not biological F1 or evolutionary accuracy.
+
+### Scope of this validation
+
+This suite validates the **native stream/window-planning path** from small
+synthetic sequences through multi-megabase cases. It does not replace the
+original doctest/CTest suite or the separate end-to-end regression of the
+original many-short-sequence workflow and its external `abpoa` backend. Do not
+claim that the 52-run native suite certifies the original workflow.
+
+<!-- V37-RELEASE:END -->
+
 <!-- V36-S1-RELEASE:BEGIN -->
-## V36-S1 final acceptance evidence (frozen implementation)
+## Historical V36-S1 acceptance evidence (frozen baseline)
 
 **Scope.** The evidence below applies to the tested V36-S1 opt-in binary,
 not automatically to a rebuilt binary or to the original many-short-sequence
@@ -85,12 +213,12 @@ sha256sum ./build/halign4
 ctest --test-dir build -N  # inspect registration; do not treat zero tests as PASS
 ```
 
-Rerun a read-only, output-isolated representative V36 native alignment and
-verify rectangular FASTA, identifiers, ungapped sequence preservation and
-reproducibility before publishing binaries. The legacy short-read `abpoa`
+These checks document the frozen V36 baseline. For the current V37 source,
+use the V37 multiscale evidence above and rerun the representative native
+alignment after any subsequent source change. The legacy short-read `abpoa`
 external-backend regression remains a distinct acceptance check; do not claim
-it passed based on V36-native results. Historical RC1 results below are kept
-for provenance but do not replace these V36 acceptance checks.
+it passed based on native ultralong results. Historical RC1 results below are kept
+for provenance and do not replace the V37-specific evidence above.
 
 ## Historical RC1 evidence (previous milestone)
 <!-- V36-S1-RELEASE:END -->
@@ -338,7 +466,7 @@ Populate this table only with measurements from real, valid, comparable runs. If
 
 ## 7. Interpretation and release checks
 
-Before releasing a revision that changes the original MSA backend or native code, validate **both** compatibility and the extension. The current post-cleanup native smoke passed, but the combined source's original pipeline has not yet been shown to pass all of these checks after the backend migration:
+Before releasing a revision that changes the original MSA backend or native code, validate **both** compatibility and the extension. The V37 native multiscale suite passed 16/16 scenarios and 52/52 runs, but the combined source's original pipeline has not yet been shown to pass all of these checks after the backend migration:
 
 1. Build the combined C++ executable with the pinned submodules.
 2. Run the original doctest/CTest suite and **check the discovered test count**.
@@ -347,6 +475,6 @@ Before releasing a revision that changes the original MSA backend or native code
 5. Run the native ultralong smoke test with all independent input sequences reconstructed correctly.
 6. Run both usual and divergent ultralong benchmarks when evaluating the claimed extension, with SP, coverage and reference agreement as available.
 
-A passing native smoke test and successful compilation **do not establish that the original HAlign-4 behavior was preserved**. Both capabilities are part of the final project and must be supported by their own evidence.
+A passing native multiscale suite and successful compilation **do not establish that the original HAlign-4 behavior was preserved**. Both capabilities are part of the final project and must be supported by their own evidence.
 
 See [usage.md](usage.md) for the command-line interface and [install.md](install.md) for installing the original and ultralong dependencies.

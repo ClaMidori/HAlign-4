@@ -1,15 +1,16 @@
 # Installing HAlign-4: original and ultralong workflows
 
-HAlign-4 provides **the original many-short-sequence alignment workflow** and, in the consolidated source branch, **a native C++ ultralong-DNA extension**. This guide covers the original installation route, a combined source build, the original workflow's optional external aligners, and the native extension's build dependencies.
+HAlign-4 provides **the original many-short-sequence alignment workflow** and, in the `release/ultralong` source branch, **a native C++ ultralong-DNA extension**. This guide covers the original installation route, a combined source build, the original workflow's optional external aligners, and the native extension's build dependencies.
 
-<!-- V36-S1-RELEASE:BEGIN -->
-## V36 release branch and reproducible build
+<!-- V37-RELEASE:BEGIN -->
+## V37 release branch and reproducible build
 
-The V36-S1 release target is the **source branch** `release/ultralong`. Builds
-from a published upstream/Conda package are not substitutes for this branch.
-The source used for the frozen V36 tests was an independent Git worktree; the
-release branch must contain the corresponding implementation commit before
-its binaries are considered equivalent.
+The current native-ultralong release target is the source branch
+`release/ultralong`, at commit
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`.
+Build from this exact source branch with its pinned submodules; the published
+Conda package is a separate distribution and does not include this fork's
+native ultralong additions.
 
 ```bash
 git clone --branch release/ultralong --recurse-submodules \
@@ -18,33 +19,39 @@ cd HAlign-4
 
 git submodule sync --recursive
 git submodule update --init --recursive
+git rev-parse HEAD
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHALIGN4_WITH_CURL=OFF
 cmake --build build --parallel 2 --target halign4
 ./build/halign4 --help
 sha256sum ./build/halign4
 ```
 
-If the `release/ultralong` branch has not been pushed yet, use the existing
-local V36 worktree instead of this clone command and verify the source commit
-there. Keep the repository-pinned submodule revisions: updating abPOA or the
-compiler/build flags changes the release provenance and requires validation.
+The V37 commit adds native global 31-mer offset candidate generation to the
+ultralong window planner. When both `--ultralong-stream` and
+`--ultralong-stream-rescue` are used, this feature is enabled by default.
+Set `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` to disable it, or `=1` to explicitly
+enable it. Without `--ultralong-stream-rescue`, the prior native behavior is
+preserved. The offsets are candidate evidence for window planning, not
+biological truth or a guarantee that a proposed region is homologous.
 
-**Runtime selection:** V36 is opt-in via `HALIGN4_V36_RC0=1`, together with
-`HALIGN4_V35_GATE_MODE=A` and `HALIGN4_V34_STAR_REALIGN=1` in the validated
-configuration; see [usage](usage.md). The original short-sequence workflow
-may require a separately installed external `abpoa` on `PATH`, while native
-ultralong uses the linked C++ library. The frozen validation binary was
-identified by SHA-256
-`f84d5665c7a24d33a62974f38d2ac32b6c4dcb37a44a0b41a4526fafcf2fc78e`;
-**this is provenance, not an expected hash for every new build**.
-<!-- V36-S1-RELEASE:END -->
+The V36-S1 refinement profile remains independently selectable with
+`HALIGN4_V34_STAR_REALIGN=1`, `HALIGN4_V35_GATE_MODE=A` and
+`HALIGN4_V36_RC0=1`; see [usage](usage.md). In V37, GO31 is on by default
+within the rescue-enabled native stream route unless explicitly disabled.
+
+The frozen V36-S1 binary SHA-256
+`f84d5665c7a24d33a62974f38d2ac32b6c4dcb37a44a0b41a4526fafcf2fc78e`
+is retained as a historical comparison reference, not as the expected hash
+of a V37 build. The V37 validation was performed against commit
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`.
+<!-- V37-RELEASE:END -->
 
 ## 1. Choose an installation
 
 | Goal | Recommended installation | Capabilities |
 | --- | --- | --- |
 | Run the published original HAlign-4 distribution | Conda package | Original HAlign-4 functionality; package version determines exact CLI/backend |
-| Run the original workflow **and** native ultralong DNA in one executable | Build `feat/ultralong-consolidated` from source | Both dispatch paths in this branch |
+| Run the original workflow **and** native ultralong DNA in one executable | Build `release/ultralong` from source | Both dispatch paths in this branch |
 
 ### Original HAlign-4 via Conda
 
@@ -54,7 +61,7 @@ halign4 --version
 halign4 -h
 ```
 
-This command installs the published packaged distribution; **do not assume it contains the additions from this fork**. In particular, the new `--ultralong-stream` route must be verified via `--help` and normally requires the branch build below. The packaged distribution may use a **different default external MSA backend** from the consolidated source.
+This command installs the published packaged distribution; **do not assume it contains the additions from this fork**. In particular, the new `--ultralong-stream` route must be verified via `--help` and normally requires the branch build below. The packaged distribution may use a **different default external MSA backend** from the `release/ultralong` source.
 
 ## 2. Build the combined C++ version (Linux / WSL2)
 
@@ -62,7 +69,7 @@ This command installs the published packaged distribution; **do not assume it co
 
 - Git and a build system (Make or Ninja).
 - A C++20 compiler (GCC or Clang).
-- **CMake 3.18+**, as declared in the archived `CMakeLists.txt` for the consolidated source. Use the version required by your exact checked-out revision if it differs.
+- **CMake 3.18+**, as declared in the archived `CMakeLists.txt` for the `release/ultralong` source. Use the version required by your exact checked-out revision if it differs.
 - OpenMP and the corresponding compiler runtime/development files.
 - Git submodules, including the branch-pinned **abPOA** native dependency and wavefront-alignment dependency.
 - Optional, depending on build flags: zlib for compressed FASTA and libcurl for network input. Local FASTA is recommended for reproducible ultralong comparisons.
@@ -77,7 +84,7 @@ sudo apt-get install -y \
 
 When enabling curl support, install the corresponding libcurl development package. Clang builds may need a separate OpenMP development package.
 
-### Clone the consolidated branch
+### Clone the release branch
 
 ```bash
 git clone --branch release/ultralong --recurse-submodules \
@@ -90,7 +97,7 @@ git submodule status
 If the repository is already cloned:
 
 ```bash
-cd ~/HAlign4_ultralong_consolidated
+cd /path/to/HAlign-4
 git branch --show-current
 git submodule sync --recursive
 git submodule update --init --recursive
@@ -120,7 +127,7 @@ The **original** HAlign-4 workflow uses an external aligner to construct alignme
 
 ### Default: external abPOA in this source branch
 
-The consolidated branch now maps its default legacy backend and `-p abpoa` to:
+The `release/ultralong` branch maps its default legacy backend and `-p abpoa` to:
 
 ```text
 abpoa {input} -r 1 > {output}
@@ -157,7 +164,7 @@ minipoa -h
 
 - Alternatively, obtain and compile minipoa from its own repository, then add its executable directory to `PATH`.
 
-**Important difference:** in **this consolidated branch**, `-p minipoa` is retained as a backward-compatible **keyword**, but it now resolves to the external **`abpoa`** command, not the `minipoa` executable. If you need the historical minipoa algorithm specifically, use an appropriate original HAlign-4 build or an explicitly verified external custom template. Historical minipoa timings and MSAs cannot automatically be attributed to the new abPOA backend.
+**Important difference:** in **this `release/ultralong` branch**, `-p minipoa` is retained as a backward-compatible **keyword**, but it now resolves to the external **`abpoa`** command, not the `minipoa` executable. If you need the historical minipoa algorithm specifically, use an appropriate original HAlign-4 build or an explicitly verified external custom template. Historical minipoa timings and MSAs cannot automatically be attributed to the new abPOA backend.
 
 ### Optional MAFFT
 
@@ -193,6 +200,12 @@ This distinction matters for reproducibility:
 | MAFFT / Clustal Omega | Optional, when selected via `-p` | Not used by the stream route |
 | External Python chunking script | Not used in this branch | Not used |
 
+The V37 native global 31-mer offset candidate generator is also compiled into
+the same executable. It adds no external dependency or launcher. It is active
+by default when `--ultralong-stream-rescue` is selected and can be disabled
+with `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0`. This candidate-generation mechanism is
+distinct from the separately opted-in divergence-rescue flag described below.
+
 The additional C++ divergence-rescue mechanism is compiled into the same native executable; it has no separate Bash launcher. Its environment flag is off by default and should only be used as a clearly labeled benchmark variant.
 
 ## 5. Original unit tests after installation
@@ -218,13 +231,25 @@ command -v abpoa
 
 This must be run **after the backend-template migration** to establish that the original end-to-end workflow remains operational. A standalone `abpoa` smoke test by itself does not prove that the complete original HAlign-4 route works.
 
-### Native ultralong smoke test
+### Native ultralong smoke tests
+
+Basic native route:
 
 ```bash
 ./build/halign4 --ultralong-stream \
   -i /path/to/small_multi_sequence_dna.fasta \
   -o native_smoke.fasta -t 8
 ```
+
+V37 rescue-enabled route with global 31-mer offsets active by default:
+
+```bash
+./build/halign4 --ultralong-stream --ultralong-stream-rescue \
+  -i /path/to/small_multi_sequence_dna.fasta \
+  -o native_v37_go31_smoke.fasta -t 8
+```
+
+For the ablation, set `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` on the second command.
 
 Use an actual FASTA path, a fresh output path, and validate the output. A successful build is not sufficient on its own. For the original doctest/CTest infrastructure and benchmark procedure, see [test.md](test.md).
 
@@ -236,7 +261,12 @@ Use an actual FASTA path, a fresh output path, and validate the output. A succes
 
 **External `msa_cmd template test failed` in original mode:** check `command -v abpoa` or the selected MAFFT/Clustal Omega command, required template placeholders, and permissions. The native stream path bypasses this external backend validation.
 
-**Conda-installed `halign4` does not recognize ultralong flags:** verify you are calling `./build/halign4` from the consolidated checkout, not the packaged upstream binary.
+**Conda-installed `halign4` does not recognize ultralong flags:** verify you are calling `./build/halign4` from the `release/ultralong` checkout, not the packaged upstream binary.
+
+**Global 31-mer offsets are not active:** they require the native
+`--ultralong-stream --ultralong-stream-rescue` route. Check that
+`HALIGN4_GLOBAL_OFFSETS_OPT_IN` is not set to `0`; use `=1` to explicitly
+enable the candidate generator in the rescue-enabled route.
 
 **Compressed example FASTA cannot be read:** verify zlib support in the build or decompress an input copy with `gzip -dc ... > input.fasta` and rerun with the decompressed file.
 

@@ -4,12 +4,57 @@ The same `halign4` executable supports **the original HAlign-4 workflow for larg
 
 Always consult the exact source build with `./build/halign4 --help` and `./build/halign4 --version`; some options differ from packaged upstream releases.
 
-<!-- V36-S1-RELEASE:BEGIN -->
-## Final V36-S1 configuration (opt-in)
+<!-- V37-RELEASE:BEGIN -->
+## V37 native global 31-mer offsets
 
-The final V36 implementation is the native S1 rethreading selector, bounded to
-five accepted changes and selected without biological-truth/oracle input.
-Default/legacy and V35-only execution are preserved when V36 is disabled.
+V37 adds global 31-mer offset candidate generation to the native ultralong
+window planner. The change is in the native `--ultralong-stream` path and does
+not replace the original many-short-sequence workflow.
+
+When both `--ultralong-stream` and `--ultralong-stream-rescue` are selected,
+global 31-mer offsets are **enabled by default**:
+
+```bash
+mkdir -p results
+
+./build/halign4 \
+  --ultralong-stream \
+  --ultralong-stream-rescue \
+  -t 8 \
+  -i input.fasta \
+  -o results/v37_aligned.fasta
+```
+
+The environment override is:
+
+```bash
+# Reproduce the V36 behavior with global offsets disabled
+env HALIGN4_GLOBAL_OFFSETS_OPT_IN=0 ./build/halign4 \
+  --ultralong-stream --ultralong-stream-rescue \
+  -t 8 -i input.fasta -o results/v37_go31_off.fasta
+
+# Explicitly enable global offsets in the rescue-enabled native route
+env HALIGN4_GLOBAL_OFFSETS_OPT_IN=1 ./build/halign4 \
+  --ultralong-stream --ultralong-stream-rescue \
+  -t 8 -i input.fasta -o results/v37_go31_on.fasta
+```
+
+Without `--ultralong-stream-rescue`, the previous native behavior is preserved.
+`HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` is useful for controlled V36-versus-V37
+comparisons; `=1` makes the intended setting explicit.
+
+**What the 31-mer offsets mean:** exact global 31-mer matches are used to
+propose candidate coordinate offsets for the window planner. They are
+candidate evidence only. A seed or offset is not proof of homology, and the
+downstream window/local-alignment checks remain necessary. Reverse-complement
+hits are diagnostic only; the current linear MSA does not directly represent
+inversions.
+
+### V36-S1 refinement profile (optional)
+
+The V36-S1 refinement remains available as a separately selected profile. In
+V37, the following command combines V34 star realignment, V35 gate A and the
+V36 S1 selector with the V37 GO31 default:
 
 ```bash
 mkdir -p results
@@ -23,14 +68,12 @@ env -u HALIGN4_ULTRALONG_CONSERVATIVE_REFINE \
     --ultralong-stream-rescue \
     -t 8 \
     -i input.fasta \
-    -o results/v36_aligned.fasta
+    -o results/v37_v36s1_go31.fasta
 ```
 
-`HALIGN4_V36_RC0=1` is **not** the default; `HALIGN4_V35_GATE_MODE=A`
-selects the V35-A baseline, and `HALIGN4_V34_STAR_REALIGN=1` enables the
-V34 step used by the evaluated configuration. Keep the separate
-`HALIGN4_ULTRALONG_CONSERVATIVE_REFINE` opt-in unset for equivalence with the
-frozen V36 reference. Do not write over earlier benchmark output files.
+To reproduce the same V34/V35/V36 profile **without** the new GO31 behavior,
+add `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` before the command. Do not overwrite
+earlier benchmark outputs.
 
 **Input policy:** the verified HAlign-4 biological pilot accepts `A/C/G/T/N`;
 unsupported IUPAC ambiguity symbols in the original *E. coli* file required an
@@ -43,11 +86,12 @@ double gaps. This scorer is distinct from FMAlign2's native cost convention.
 Pairwise-link agreement calculated in ungapped sequence coordinates measures
 agreement **between aligners**, not true evolutionary homology.
 
-The tested binary and detailed commands are archived outside the source tree.
-A newly compiled release binary is not automatically bit-identical to the
-frozen benchmark binary: record its SHA-256 and run release acceptance checks
-before attributing the published benchmark results to it.
-<!-- V36-S1-RELEASE:END -->
+The V37 release target is commit
+`e6cc44c9c1a08240782bd51a70436b96215f41ae`.
+A newly compiled binary is not automatically bit-identical to the frozen
+benchmark executable: record its SHA-256 and rerun the relevant acceptance
+checks before attributing archived results to it.
+<!-- V37-RELEASE:END -->
 
 ## Choose your mode
 
@@ -58,7 +102,7 @@ before attributing the published benchmark results to it.
 | Shorter sequences using a specific MSA backend | `-p abpoa`, `-p mafft`, `-p clustalo` or custom template | Backend applies to appropriate stages of the original workflow |
 | Short DNA fitting a separately bounded direct route | `--mode direct` (or `auto`, when eligible) | Optional routing; not the ultralong stream route |
 | A small set of multi-megabase DNA sequences | `--ultralong-stream` | Native 64-bit indexed/window-based alignment |
-| Ultralong sequences with locally unresolved homology | `--ultralong-stream --ultralong-stream-rescue` | Conservative, opt-in native rescue |
+| Ultralong sequences with locally unresolved homology | `--ultralong-stream --ultralong-stream-rescue` | Conservative rescue; V37 global 31-mer offset candidates are enabled by default and can be disabled with `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` |
 | Investigating additional divergent homology | `HALIGN4_5D4E_DIVERGENCE_RESCUE=1` plus both stream flags | Separate opt-in that requires independent biological validation |
 
 ## Original HAlign-4 workflow
@@ -75,7 +119,7 @@ This is the default route when `--ultralong-stream` and other standalone experim
 
 `-i, --input` requires an existing FASTA (including `.gz` when supported by the compiled build). `-o, --output` specifies the resulting aligned FASTA. The sample file is part of the original repository's `test/data/` directory; check it exists before running. `-w, --workdir` can specify an intermediate work directory; otherwise the program may create a temporary directory automatically.
 
-The **default external MSA backend** for the original/hierarchical pipeline in this consolidated source is now the executable `abpoa`. The command configured in `include/config.hpp` is:
+The **default external MSA backend** for the original/hierarchical pipeline in this `release/ultralong` source is the executable `abpoa`. The command configured in `include/config.hpp` is:
 
 ```text
 abpoa {input} -r 1 > {output}
@@ -180,7 +224,7 @@ This keeps the references free of inserted-gap columns but **removes one query b
   --save-workdir -t 8
 ```
 
-When `-w` is omitted, an automatically generated `./tmp-<random>` directory is typically used. The original workflow may create `data/`, `temp/`, or `result/` beneath its working directory. Use a **new or empty directory** for each run; some original configurations refuse to reuse non-empty directories. Without `--save-workdir`, the original path normally removes temporary files after successful completion. These original workdir flags are **not accepted** by `--ultralong-stream` in the consolidated dispatcher.
+When `-w` is omitted, an automatically generated `./tmp-<random>` directory is typically used. The original workflow may create `data/`, `temp/`, or `result/` beneath its working directory. Use a **new or empty directory** for each run; some original configurations refuse to reuse non-empty directories. Without `--save-workdir`, the original path normally removes temporary files after successful completion. These original workdir flags are **not accepted** by `--ultralong-stream` in the `release/ultralong` dispatcher.
 
 ### Original CLI parameter reference
 
@@ -209,6 +253,13 @@ Some separate opt-in diagnostics/routing features such as `--homology-plan`, `--
 
 `--ultralong-stream` explicitly selects native out-of-core/index-backed processing **before** the original workdir/preprocessing/external-backend dispatch. This route uses 64-bit FASTA access, reference/query window planning, local homology evidence, in-process alignment with the linked abPOA library and global MSA assembly. It targets **few, very long** DNA sequences rather than the original many-short-sequence regime.
 
+In V37, when `--ultralong-stream-rescue` is also selected, the planner
+automatically uses global exact 31-mer matches to generate candidate coordinate
+offsets. Set `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` to disable this addition or
+`=1` to explicitly enable it. Without the rescue flag, the previous native
+behavior is retained. These offsets guide candidate-window discovery; they do
+not establish biological homology.
+
 ### Basic native command
 
 ```bash
@@ -221,7 +272,7 @@ mkdir -p results
   --ultralong-report results/blocks.tsv
 ```
 
-Do not combine `--ultralong-stream` with original-workflow `-p`, `-c`, `--keep-length`, `-w`, `--mode direct/auto` or other mutually exclusive diagnostic paths. In the current consolidated dispatcher, such combinations are rejected rather than silently routed through the original aligner.
+Do not combine `--ultralong-stream` with original-workflow `-p`, `-c`, `--keep-length`, `-w`, `--mode direct/auto` or other mutually exclusive diagnostic paths. In the current `release/ultralong` dispatcher, such combinations are rejected rather than silently routed through the original aligner.
 
 ### Advanced native configuration
 
@@ -256,6 +307,8 @@ env \
 | --- | --- |
 | `--ultralong-stream` | Indexed/windowed native multiple-alignment route |
 | `--ultralong-stream-rescue` | Conservative opt-in recovery of unresolved local homology |
+| `HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` | Disable V37 global 31-mer offset candidates in the rescue-enabled native stream route |
+| `HALIGN4_GLOBAL_OFFSETS_OPT_IN=1` | Explicitly enable V37 global 31-mer offset candidates in the rescue-enabled native stream route |
 | `--ultralong-rescue-work-cells` | Estimated local computational-work budget, **not** a physical RAM cap |
 | `--ultralong-max-local-bases` | Local bases-per-sequence budget |
 | `--ultralong-min-identity` | Minimum observed local reference/query identity |
@@ -269,6 +322,15 @@ env \
 | `--ultralong-report` | Block-level TSV report path |
 
 The separate `--ultralong` option is a bounded, memory-resident native route, **not a synonym** for `--ultralong-stream`. Check the locally compiled `--help` for exact bounds and dependencies.
+
+### Global 31-mer offset candidates (V37)
+
+This mechanism is separate from `HALIGN4_5D4E_DIVERGENCE_RESCUE`. It uses
+global exact 31-mer matches to propose offsets for window planning; it does
+not itself certify a homologous block or perform an inversion-aware alignment.
+It is enabled by default only in the rescue-enabled native stream route.
+For a controlled ablation, compare otherwise identical runs with
+`HALIGN4_GLOBAL_OFFSETS_OPT_IN=0` and with the variable unset (default on).
 
 ### Divergent ultralong DNA and optional rescue
 
