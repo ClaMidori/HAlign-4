@@ -1,0 +1,76 @@
+[2026-12-22 11:20:24.178] [info] --workdir not provided, using default: ./tmp-1797949224178467369-d59a9b63
+[2026-12-22 11:20:24.178] [info] 
++-----------------------------------------------------------------------------+
+|                               Parsed options                                |
++-----------------------------------------------------------------------------+
+| input          : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/co...|
+| output         : /home/midori_torres/halign4_compat_ephemeral_scratch/hali...|
+| workdir        : ./tmp-1797949224178467369-d59a9b63                          |
+| center-path    : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wu...|
+| msa_cmd        : minipoa                                                     |
+| threads        : 8                                                           |
+| kmer-size      : 15                                                          |
+| kmer-window    : 10                                                          |
+| cons_n         : 1000                                                        |
+| sketch_size    : 2000                                                        |
+| keep-length    : false                                                       |
+| save-workdir   : false                                                       |
++-----------------------------------------------------------------------------+
+[2026-12-22 11:20:24.178] [info] Starting halign4 version 2.0.0...
+[2026-12-22 11:20:24.179] [info] Running: minipoa ./tmp-1797949224178467369-d59a9b63/temp/tiny.fasta -S -t 8 -r1 > ./tmp-1797949224178467369-d59a9b63/temp/aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:20:24.182] [info] cmd finished successfully, output: ./tmp-1797949224178467369-d59a9b63/temp/aligned.fasta
+[2026-12-22 11:20:24.182] [info] msa_cmd template test passed.
+[2026-12-22 11:20:24] [info] Preprocessing input FASTA file: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz
+[2026-12-22 11:20:24] [info] Working directory: ./tmp-1797949224178467369-d59a9b63
+[2026-12-22 11:20:24] [info] Ensured data directory exists: ./tmp-1797949224178467369-d59a9b63/data
+[2026-12-22 11:20:24] [info] Ensured raw data directory exists: ./tmp-1797949224178467369-d59a9b63/data/raw_data
+[2026-12-22 11:20:24] [info] Ensured clean data directory exists: ./tmp-1797949224178467369-d59a9b63/data/clean_data
+[2026-12-22 11:20:24] [info] Detected local file, reading directly from: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz
+[2026-12-22 11:20:24] [info] Local file verified, no copy needed (performance optimization)
+[2026-12-22 11:20:24] [info] Detected compressed input; using output name: covid-test.fasta
+[2026-12-22 11:20:24] [info] Clean output: ./tmp-1797949224178467369-d59a9b63/data/clean_data/covid-test.fasta ; Consensus output: ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_unaligned.fasta
+[32m[preprocess] processed=1000  elapsed=0.2s  rate=5958 seq/s[0m   [32m[preprocess] processed=2000  elapsed=0.3s  rate=6720 seq/s[0m   [32m[preprocess] processed=3000  elapsed=0.4s  rate=7430 seq/s[0m   [32m[preprocess] processed=3585  elapsed=0.5s  rate=7767 seq/s[0m   
+[2026-12-22 11:20:24] [info] Preprocessing completed. Total records processed: 3585. Selected top 1000 sequences: 1000. Elapsed: 0.51 s
+[2026-12-22 11:20:24] [info] Preprocessing produced 3585 records
+[2026-12-22 11:20:24] [info] Using user-specified center sequence: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz
+[2026-12-22 11:20:24] [info] Center sequence copied to: ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_unaligned.fasta
+[2026-12-22 11:20:24] [info] Starting consensus alignment
+[2026-12-22 11:20:24] [info]   input : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz
+[2026-12-22 11:20:24] [info]   output: ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_aligned.fasta
+[2026-12-22 11:20:24] [info]   tool  : minipoa {input} -S -t {thread} -r1 > {output}
+[2026-12-22 11:20:24] [info]   thrs  : 8
+[2026-12-22 11:20:24] [info] Input file size: 9642 bytes
+[2026-12-22 11:20:24] [info] Built MSA command (length 194): minipoa /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz -S -t 8 -r1 > ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:20:24] [info] MSA command (escaped): minipoa /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz -S -t 8 -r1 > ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:20:24] [info] MSA command exited with code 0 (success). Elapsed: 0.015 s
+[2026-12-22 11:20:24] [info] Aligned consensus output exists: ./tmp-1797949224178467369-d59a9b63/data/clean_data/consensus_aligned.fasta (29999 bytes)
+[2026-12-22 11:20:24] [info] Finished consensus alignment. Total elapsed: 0.015 s
+[2026-12-22 11:20:24] [info] Starting alignment: 8 threads, batch size 25600
+[32m[align] processed=3585  elapsed=8.7s  rate=414 seq/s[0m   [32m[align] processed=3585  elapsed=8.7s  rate=414 seq/s[0m   
+[2026-12-22 11:20:30] [info] Alignment completed
+[2026-12-22 11:20:30] [info] Writing final MSA FASTA: /home/midori_torres/halign4_compat_ephemeral_scratch/halign4_compat_wuhan-ref_swbc_p79/main.fasta
+[2026-12-22 11:20:30] [info] Collecting insertion SAM files: 8 files
+[2026-12-22 11:20:31] [info] Merged insertion sequences: 1027 records (including consensus)
+[2026-12-22 11:20:31] [info] Running MSA on insertion sequences
+[2026-12-22 11:20:31] [info] Starting consensus alignment
+[2026-12-22 11:20:31] [info]   input : ./tmp-1797949224178467369-d59a9b63/result/all_insertion.fasta
+[2026-12-22 11:20:31] [info]   output: ./tmp-1797949224178467369-d59a9b63/result/aligned_insertion.fasta
+[2026-12-22 11:20:31] [info]   tool  : minipoa {input} -S -t {thread} -r1 > {output}
+[2026-12-22 11:20:31] [info]   thrs  : 8
+[2026-12-22 11:20:31] [info] Input file size: 31029012 bytes
+[2026-12-22 11:20:31] [info] Built MSA command (length 173): minipoa ./tmp-1797949224178467369-d59a9b63/result/all_insertion.fasta -S -t 8 -r1 > ./tmp-1797949224178467369-d59a9b63/result/aligned_insertion.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:20:31] [info] MSA command (escaped): minipoa ./tmp-1797949224178467369-d59a9b63/result/all_insertion.fasta -S -t 8 -r1 > ./tmp-1797949224178467369-d59a9b63/result/aligned_insertion.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:21:00] [info] MSA command exited with code 0 (success). Elapsed: 31.451 s
+[2026-12-22 11:21:00] [info] Aligned consensus output exists: ./tmp-1797949224178467369-d59a9b63/result/aligned_insertion.fasta (30728854 bytes)
+[2026-12-22 11:21:00] [info] Finished consensus alignment. Total elapsed: 31.451 s
+[2026-12-22 11:21:00] [info] Parsed MSA alignment maps: ref_map=2, insertion_map=1027
+[2026-12-22 11:21:00] [info] Writing consensus and reference sequences
+[2026-12-22 11:21:00] [info] Consensus and reference sequences written: 1 records
+[2026-12-22 11:21:00] [info] Writing insertion sequences
+[32m[merge] processed=1000  elapsed=31.6s  rate=32 seq/s[0m   [2026-12-22 11:21:00] [info] Insertion sequences written: 1026 records total
+[2026-12-22 11:21:00] [info] Processing SAM files: 8 files, batch size 25600
+[32m[merge] processed=2000  elapsed=31.7s  rate=63 seq/s[0m   [32m[merge] processed=3000  elapsed=31.8s  rate=94 seq/s[0m   [32m[merge] processed=3586  elapsed=31.8s  rate=113 seq/s[0m   
+[2026-12-22 11:21:00] [info] Merge completed: 3586 sequences total, length 29913
+[2026-12-22 11:21:00] [info] Removing working directory: ./tmp-1797949224178467369-d59a9b63
+[2026-12-22 11:21:00] [info] Working directory removed successfully
+[2026-12-22 11:21:00] [info] halign4 End!

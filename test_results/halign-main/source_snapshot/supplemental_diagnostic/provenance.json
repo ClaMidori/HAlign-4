@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-21T20:46:21.676811+00:00",
+  "branch": "main",
+  "source_commit": "08155778e56a2de1f6efb7fbf591dd7c09b3787c",
+  "binary": "/home/midori_torres/HAlign4_build_main_short7/halign4",
+  "binary_sha256": "f1f64b33a77cb7f6729464bf7cb27dc144995856b3d1ce12772c6e69f340f586",
+  "minipoa": "/home/midori_torres/anaconda3/bin/minipoa",
+  "minipoa_sha256": "9b4f181e8190e9663d99e2e880749bf006b242b9ec92e8816021ac1cb9d0b6d7",
+  "backend_keyword": "minipoa",
+  "threads": 8,
+  "repeats": 1,
+  "max_tree_rss_mib": 3800.0,
+  "min_available_mib": 1300.0,
+  "timeout_seconds": 1800,
+  "datasets": [
+    {
+      "name": "wuhan-ref",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz",
+      "input_sha256": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+      "center": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz",
+      "center_sha256": "91029c6b1602d19be8fb0c170af36810e7303c8cedfcac7a03b794c1405878c5"
+    },
+    {
+      "name": "covid-test",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz",
+      "input_sha256": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+      "center": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz",
+      "center_sha256": "2367f89e917b8ea3759f83218775d6d9d9168450b8f230761ee5c3bfe9bf3247"
+    },
+    {
+      "name": "sarscov-2k",
+      "input": "/home/midori_torres/halign4_paper_inputs/sarscov-2k.fasta",
+      "input_sha256": "42f84d389a38b02252843e985597ae9f0052276016cd778c365cb889b8c60d82",
+      "center": null,
+      "center_sha256": null
+    },
+    {
+      "name": "sarscov-4k",
+      "input": "/home/midori_torres/halign4_paper_inputs/sarscov-4k.fasta",
+      "input_sha256": "602cdb707733c182de0997b683597c335e4bff7f21771df6135beae3de681c0b",
+      "center": null,
+      "center_sha256": null
+    }
+  ]
+}

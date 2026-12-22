@@ -1,0 +1,8 @@
+case,threads,n_pass,n_target,status,sequence_count,seconds_mean,seconds_sd,rss_tree_mib_mean,rss_tree_mib_max,sp_raw_mean,sp_raw_sd,scaled_sp_mean,scaled_sp_sd,expected_scaled_sp,delta_scaled_sp_expected,paper_scaled_sp,delta_scaled_sp_paper,paper_seconds,paper_memory_mb,time_ratio_paper,rss_ratio_paper,integrity_status
+wuhan-ref,8,0,3,PARTIAL_OR_FAILED,,,,,,,,,,,,,,,,,,
+covid-ref,8,3,3,COMPLETE,13,0.39566667,0.02691121,190.61,191.23,2309191.0,0.0,0.98977008,0.0,,,,,,,,,EXACT
+mt1x,8,3,3,COMPLETE,672,9.45236667,0.50720371,209.73666667,215.01,3716256545.0,0.0,0.99105878,0.0,,,0.991525,-0.00046622,0.2,19.8,47.261833333,11.107313333,NORMALIZED_UNSUPPORTED_TO_N
+sarscov-1k,8,3,3,COMPLETE,1000,46.65796667,0.40048651,1570.84,1572.0,13885046004.0,0.0,0.9272454,0.0,,,,,,,,,NORMALIZED_UNSUPPORTED_TO_N
+sarscov-2k,8,0,3,PARTIAL_OR_FAILED,,,,,,,,,,,,,,,,,,
+covid-test,8,0,3,PARTIAL_OR_FAILED,,,,,,,,,,,,,,,,,,
+sarscov-4k,8,0,3,PARTIAL_OR_FAILED,,,,,,,,,,,,,,,,,,

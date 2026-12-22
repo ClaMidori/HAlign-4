@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-12-22T14:28:28.969118+00:00",
+  "scope": "QUERY_ROWS_ONLY",
+  "method": "single fresh rerun per version and case; 128 sampled sequence-pairs for large datasets; every possible pair for covid-ref; compare co-aligned residue-coordinate links",
+  "seed": 20261222,
+  "sample_limit": 128,
+  "v37_binary": "/home/midori_torres/HAlign4_build_v37_original_minipoa_multiref/halign4",
+  "v37_binary_sha256": "3ca85c481e78c9cbb2fefcb822d2844766148f3f2887c1a0182cddbda6284173",
+  "main_binary": "/home/midori_torres/HAlign4_build_main_short7/halign4",
+  "main_binary_sha256": "f1f64b33a77cb7f6729464bf7cb27dc144995856b3d1ce12772c6e69f340f586",
+  "minipoa_sha256": "9b4f181e8190e9663d99e2e880749bf006b242b9ec92e8816021ac1cb9d0b6d7",
+  "main_full_msa_invalid_in_four_cases": true,
+  "notes": "F1/Jaccard are pair-link concordance between two aligners, not F1 against ground-truth; full reference/consensus rows excluded for both versions; new timing/RSS are supplemental compatibility reruns, not mixed with frozen historical results; FASTAs deleted."
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "case": "wuhan-ref",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 54.186067,
+    "sd_time_all_attempts_s": 1.281513,
+    "avg_peak_tree_rss_all_attempts_mib": 922.856667,
+    "sd_peak_tree_rss_all_attempts_mib": 2.469015,
+    "avg_time_valid_only_s": 54.186067,
+    "sd_time_valid_only_s": 1.281513,
+    "avg_peak_tree_rss_valid_only_mib": 922.856667,
+    "sd_peak_tree_rss_valid_only_mib": 2.469015,
+    "avg_scaled_sp_valid_only": 0.990714,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.990715,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "covid-ref",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 0.5705,
+    "sd_time_all_attempts_s": 0.001778,
+    "avg_peak_tree_rss_all_attempts_mib": 192.306667,
+    "sd_peak_tree_rss_all_attempts_mib": 1.26891,
+    "avg_time_valid_only_s": 0.5705,
+    "sd_time_valid_only_s": 0.001778,
+    "avg_peak_tree_rss_valid_only_mib": 192.306667,
+    "sd_peak_tree_rss_valid_only_mib": 1.26891,
+    "avg_scaled_sp_valid_only": 0.98977,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.98977,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "mt1x",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 20.663167,
+    "sd_time_all_attempts_s": 0.3351,
+    "avg_peak_tree_rss_all_attempts_mib": 237.26,
+    "sd_peak_tree_rss_all_attempts_mib": 3.02967,
+    "avg_time_valid_only_s": 20.663167,
+    "sd_time_valid_only_s": 0.3351,
+    "avg_peak_tree_rss_valid_only_mib": 237.26,
+    "sd_peak_tree_rss_valid_only_mib": 3.02967,
+    "avg_scaled_sp_valid_only": 0.991059,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.991059,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "sarscov-1k",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 56.954533,
+    "sd_time_all_attempts_s": 2.720851,
+    "avg_peak_tree_rss_all_attempts_mib": 1457.12,
+    "sd_peak_tree_rss_all_attempts_mib": 36.605373,
+    "avg_time_valid_only_s": 56.954533,
+    "sd_time_valid_only_s": 2.720851,
+    "avg_peak_tree_rss_valid_only_mib": 1457.12,
+    "sd_peak_tree_rss_valid_only_mib": 36.605373,
+    "avg_scaled_sp_valid_only": 0.927245,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.927245,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "sarscov-2k",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 60.2658,
+    "sd_time_all_attempts_s": 1.44058,
+    "avg_peak_tree_rss_all_attempts_mib": 1658.533333,
+    "sd_peak_tree_rss_all_attempts_mib": 26.120655,
+    "avg_time_valid_only_s": 60.2658,
+    "sd_time_valid_only_s": 1.44058,
+    "avg_peak_tree_rss_valid_only_mib": 1658.533333,
+    "sd_peak_tree_rss_valid_only_mib": 26.120655,
+    "avg_scaled_sp_valid_only": 0.885992,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.885947,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "covid-test",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 15.460667,
+    "sd_time_all_attempts_s": 0.131651,
+    "avg_peak_tree_rss_all_attempts_mib": 519.13,
+    "sd_peak_tree_rss_all_attempts_mib": 1.532938,
+    "avg_time_valid_only_s": 15.460667,
+    "sd_time_valid_only_s": 0.131651,
+    "avg_peak_tree_rss_valid_only_mib": 519.13,
+    "sd_peak_tree_rss_valid_only_mib": 1.532938,
+    "avg_scaled_sp_valid_only": 0.990839,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.990848,
+    "outcomes": {
+      "PASS": 3
+    }
+  },
+  {
+    "case": "sarscov-4k",
+    "attempts": 3,
+    "pass": 3,
+    "fail": 0,
+    "status": "COMPLETE",
+    "avg_time_all_attempts_s": 72.583167,
+    "sd_time_all_attempts_s": 5.192804,
+    "avg_peak_tree_rss_all_attempts_mib": 2107.846667,
+    "sd_peak_tree_rss_all_attempts_mib": 38.215827,
+    "avg_time_valid_only_s": 72.583167,
+    "sd_time_valid_only_s": 5.192804,
+    "avg_peak_tree_rss_valid_only_mib": 2107.846667,
+    "sd_peak_tree_rss_valid_only_mib": 38.215827,
+    "avg_scaled_sp_valid_only": 0.874773,
+    "sd_scaled_sp_valid_only": 0.0,
+    "avg_query_only_scaled_sp": 0.874749,
+    "outcomes": {
+      "PASS": 3
+    }
+  }
+]

@@ -1,0 +1,8 @@
+case,version,attempts,full_msa_pass,full_msa_fail,all_full_msa_valid,time_mean_s,time_sd_s,rss_mean_mib,rss_sd_mib,rss_max_mib,scaled_sp_full_valid_only,sp_raw_full_valid_only,scaled_sp_queries,query_sp_source,outcomes,source_runs_csv
+wuhan-ref,main,3,0,3,False,44.8478,9.115722,919.196667,22.120482,934.33,,,0.990681295,main_supplemental_1_rep,FAIL_EXCEPTION:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+covid-ref,main,3,3,0,True,0.395667,0.026911,190.61,0.572975,191.23,0.989770079,2309191.0,0.989770079,main_full_msa_3_reps,PASS:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+mt1x,main,3,3,0,True,9.452367,0.507204,209.736667,4.570791,215.01,0.99105878,3716256545.0,0.99105878,main_full_msa_3_reps,PASS:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+sarscov-1k,main,3,3,0,True,46.657967,0.400487,1570.84,1.690799,1572.0,0.927245402,13885046004.0,0.927245402,main_full_msa_3_reps,PASS:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+sarscov-2k,main,3,0,3,False,58.183667,0.845743,1763.693333,1.563117,1765.36,,,0.886100735,main_supplemental_1_rep,FAIL_EXCEPTION:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+covid-test,main,3,0,3,False,16.156133,0.614868,523.053333,4.634408,526.1,,,0.990846901,main_supplemental_1_rep,FAIL_EXCEPTION:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv
+sarscov-4k,main,3,0,3,False,68.749,0.705155,2229.3,37.41047,2251.61,,,0.874838652,main_supplemental_1_rep,FAIL_EXCEPTION:3,/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv

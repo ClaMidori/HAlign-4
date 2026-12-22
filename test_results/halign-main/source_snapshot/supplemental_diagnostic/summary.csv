@@ -1,0 +1,5 @@
+case,attempts,pass,fail,status,avg_time_all_attempts_s,avg_peak_tree_rss_all_attempts_mib,avg_scaled_sp_valid_only
+wuhan-ref,1,0,1,PARTIAL_OR_FAILED,35.9703,928.51,
+covid-test,1,0,1,PARTIAL_OR_FAILED,14.3106,522.45,
+sarscov-2k,1,0,1,PARTIAL_OR_FAILED,56.5682,1762.37,
+sarscov-4k,1,0,1,PARTIAL_OR_FAILED,64.8093,2249.84,

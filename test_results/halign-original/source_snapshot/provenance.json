@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-22T13:46:43.326467+00:00",
+  "branch": "fix/v37-original-multiref-anchor",
+  "source_commit": "318bd8a2074fe3a7afd42e4a15bb0abd4f7de1b0",
+  "source_dirty": true,
+  "binary": "/home/midori_torres/HAlign4_build_v37_original_minipoa_multiref/halign4",
+  "binary_sha256": "3ca85c481e78c9cbb2fefcb822d2844766148f3f2887c1a0182cddbda6284173",
+  "minipoa": "/home/midori_torres/anaconda3/bin/minipoa",
+  "minipoa_sha256": "9b4f181e8190e9663d99e2e880749bf006b242b9ec92e8816021ac1cb9d0b6d7",
+  "diagnostic_script_sha256": "5f5ff48d8d4d401457a258f4b64da247f835a228deb2e5b53c03989b05e0412b",
+  "backend_template": "minipoa {input} -S -t {thread} -r1 > {output}",
+  "change_scope": "only config.hpp, msa_validation.cpp, and profile_projection.cpp; ultralong sources untouched",
+  "source_patch_sha256": "e853264abf5d64e45adbb60993f077878f9ff483408456c10e8661482a76446d",
+  "threads": 8,
+  "repeats": 3,
+  "max_tree_rss_mib": 3800.0,
+  "min_available_mib": 1300.0,
+  "timeout_seconds": 1800,
+  "historical_provenance": "/home/midori_torres/test_results/HAlign4_original/short7_abpoa_seeded/provenance.json",
+  "datasets": [
+    {
+      "name": "wuhan-ref",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz",
+      "input_sha256": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+      "center": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz",
+      "center_sha256": "91029c6b1602d19be8fb0c170af36810e7303c8cedfcac7a03b794c1405878c5"
+    },
+    {
+      "name": "covid-ref",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz",
+      "input_sha256": "2367f89e917b8ea3759f83218775d6d9d9168450b8f230761ee5c3bfe9bf3247",
+      "center": null,
+      "center_sha256": null
+    },
+    {
+      "name": "mt1x",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/mt1x.fasta.gz",
+      "input_sha256": "73f50620198391ed346abfe6a2705a92928aa4b6eabe0223057516d7dd18cdc5",
+      "center": null,
+      "center_sha256": null
+    },
+    {
+      "name": "sarscov-1k",
+      "input": "/home/midori_torres/halign4_paper_inputs/sarscov-1k.fasta",
+      "input_sha256": "08db8b6e63a9eef23cb5a5e28250b4269006e07a9e395659247b864a6876b388",
+      "center": null,
+      "center_sha256": null
+    },
+    {
+      "name": "sarscov-2k",
+      "input": "/home/midori_torres/halign4_paper_inputs/sarscov-2k.fasta",
+      "input_sha256": "42f84d389a38b02252843e985597ae9f0052276016cd778c365cb889b8c60d82",
+      "center": null,
+      "center_sha256": null
+    },
+    {
+      "name": "covid-test",
+      "input": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz",
+      "input_sha256": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+      "center": "/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz",
+      "center_sha256": "2367f89e917b8ea3759f83218775d6d9d9168450b8f230761ee5c3bfe9bf3247"
+    },
+    {
+      "name": "sarscov-4k",
+      "input": "/home/midori_torres/halign4_paper_inputs/sarscov-4k.fasta",
+      "input_sha256": "602cdb707733c182de0997b683597c335e4bff7f21771df6135beae3de681c0b",
+      "center": null,
+      "center_sha256": null
+    }
+  ]
+}

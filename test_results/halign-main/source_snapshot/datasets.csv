@@ -1,0 +1,8 @@
+case,input,expected,center,source,notes
+wuhan-ref,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz,,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz,release test/data,verify input and expected FASTA paths; never assume reference MSA from name
+covid-ref,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz,,,release test/data,verify input and expected FASTA paths; never assume reference MSA from name
+mt1x,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/mt1x.fasta.gz,,,release test/data,verify input and expected FASTA paths; never assume reference MSA from name
+sarscov-1k,/home/midori_torres/halign4_paper_inputs/sarscov-1k.fasta,,,external / unspecified,verify input and expected FASTA paths; never assume reference MSA from name
+sarscov-2k,/home/midori_torres/halign4_paper_inputs/sarscov-2k.fasta,,,external / unspecified,verify input and expected FASTA paths; never assume reference MSA from name
+covid-test,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz,,/home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz,release test/data,reference-aware -c covid-ref; may include reference rows in output
+sarscov-4k,/home/midori_torres/halign4_paper_inputs/sarscov-4k.fasta,,,external / unspecified,verify input and expected FASTA paths; never assume reference MSA from name

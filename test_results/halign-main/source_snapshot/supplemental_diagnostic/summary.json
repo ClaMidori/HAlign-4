@@ -1,0 +1,54 @@
+[
+  {
+    "case": "wuhan-ref",
+    "attempts": 1,
+    "pass": 0,
+    "fail": 1,
+    "status": "PARTIAL_OR_FAILED",
+    "avg_time_all_attempts_s": 35.9703,
+    "avg_peak_tree_rss_all_attempts_mib": 928.51,
+    "avg_scaled_sp_valid_only": null,
+    "outcomes": {
+      "FAIL_NON_RECTANGULAR": 1
+    }
+  },
+  {
+    "case": "covid-test",
+    "attempts": 1,
+    "pass": 0,
+    "fail": 1,
+    "status": "PARTIAL_OR_FAILED",
+    "avg_time_all_attempts_s": 14.3106,
+    "avg_peak_tree_rss_all_attempts_mib": 522.45,
+    "avg_scaled_sp_valid_only": null,
+    "outcomes": {
+      "FAIL_NON_RECTANGULAR": 1
+    }
+  },
+  {
+    "case": "sarscov-2k",
+    "attempts": 1,
+    "pass": 0,
+    "fail": 1,
+    "status": "PARTIAL_OR_FAILED",
+    "avg_time_all_attempts_s": 56.5682,
+    "avg_peak_tree_rss_all_attempts_mib": 1762.37,
+    "avg_scaled_sp_valid_only": null,
+    "outcomes": {
+      "FAIL_NON_RECTANGULAR": 1
+    }
+  },
+  {
+    "case": "sarscov-4k",
+    "attempts": 1,
+    "pass": 0,
+    "fail": 1,
+    "status": "PARTIAL_OR_FAILED",
+    "avg_time_all_attempts_s": 64.8093,
+    "avg_peak_tree_rss_all_attempts_mib": 2249.84,
+    "avg_scaled_sp_valid_only": null,
+    "outcomes": {
+      "FAIL_NON_RECTANGULAR": 1
+    }
+  }
+]

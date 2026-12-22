@@ -1,0 +1,63 @@
+[2026-12-22 11:19:29.288] [info] --workdir not provided, using default: ./tmp-1797949169288406449-bebd0764
+[2026-12-22 11:19:29.288] [info] 
++-----------------------------------------------------------------------------+
+|                               Parsed options                                |
++-----------------------------------------------------------------------------+
+| input          : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/co...|
+| output         : /home/midori_torres/halign4_compat_ephemeral_scratch/hali...|
+| workdir        : ./tmp-1797949169288406449-bebd0764                          |
+| center-path    : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wu...|
+| msa_cmd        : (empty)                                                     |
+| mode           : legacy                                                      |
+| native-center  : false                                                       |
+| auto-hierarchical : false                                                       |
+| threads        : 8                                                           |
+| kmer-size      : 15                                                          |
+| kmer-window    : 10                                                          |
+| cons_n         : 1000                                                        |
+| sketch_size    : 2000                                                        |
+| keep-length    : false                                                       |
+| save-workdir   : false                                                       |
++-----------------------------------------------------------------------------+
+[2026-12-22 11:19:29.288] [info] Starting halign4 version 2.0.0...
+[2026-12-22 11:19:29.289] [info] Running: minipoa ./tmp-1797949169288406449-bebd0764/temp/tiny.fasta -S -t 8 -r1 > ./tmp-1797949169288406449-bebd0764/temp/aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:19:29.301] [info] cmd finished successfully and output validated: ./tmp-1797949169288406449-bebd0764/temp/aligned.fasta
+[2026-12-22 11:19:29.302] [info] msa_cmd template test passed.
+[2026-12-22 11:19:29] [info] Preprocessing input FASTA file: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz
+[2026-12-22 11:19:29] [info] Working directory: ./tmp-1797949169288406449-bebd0764
+[2026-12-22 11:19:29] [info] Ensured data directory exists: ./tmp-1797949169288406449-bebd0764/data
+[2026-12-22 11:19:29] [info] Ensured raw data directory exists: ./tmp-1797949169288406449-bebd0764/data/raw_data
+[2026-12-22 11:19:29] [info] Ensured clean data directory exists: ./tmp-1797949169288406449-bebd0764/data/clean_data
+[2026-12-22 11:19:29] [info] Detected local file, reading directly from: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-test.fasta.gz
+[2026-12-22 11:19:29] [info] Local file verified, no copy needed (performance optimization)
+[2026-12-22 11:19:29] [info] Detected compressed input; using output name: covid-test.fasta
+[2026-12-22 11:19:29] [info] Clean output: ./tmp-1797949169288406449-bebd0764/data/clean_data/covid-test.fasta ; Consensus output: ./tmp-1797949169288406449-bebd0764/data/clean_data/consensus_unaligned.fasta
+[32m[preprocess] processed=1000  elapsed=0.1s  rate=7111 seq/s[0m   [32m[preprocess] processed=2000  elapsed=0.3s  rate=7721 seq/s[0m   [32m[preprocess] processed=3000  elapsed=0.4s  rate=8106 seq/s[0m   [32m[preprocess] processed=3585  elapsed=0.4s  rate=8012 seq/s[0m   
+[2026-12-22 11:19:29] [info] Preprocessing completed. Total records processed: 3585. Selected top 1000 sequences: 1000. Elapsed: 0.50 s
+[2026-12-22 11:19:29] [info] Preprocessing produced 3585 records
+[2026-12-22 11:19:29] [info] Using user-specified center sequence: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz
+[2026-12-22 11:19:29] [info] Center sequence copied to: ./tmp-1797949169288406449-bebd0764/data/clean_data/consensus_unaligned.fasta
+[2026-12-22 11:19:29] [info] Starting MSA command: minipoa /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/wuhan-ref.fasta.gz -S -t 8 -r1 > ./tmp-1797949169288406449-bebd0764/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:19:29] [info] MSA verified: 1 sequences, 29903 columns, 29903 bases; elapsed 0.018s
+[2026-12-22 11:19:29] [info] Starting alignment: 8 threads, batch size 25600
+[32m[align] processed=3585  elapsed=10.3s  rate=349 seq/s[0m   [32m[align] processed=3585  elapsed=10.3s  rate=349 seq/s[0m   
+[2026-12-22 11:19:37] [info] Alignment completed
+[2026-12-22 11:19:37] [info] Writing final MSA FASTA: /home/midori_torres/halign4_compat_ephemeral_scratch/halign4_compat_wuhan-ref_swbc_p79/original.fasta
+[2026-12-22 11:19:37] [info] Collecting insertion SAM files: 8 files
+[2026-12-22 11:19:37] [info] Merged insertion sequences: 1027 records (including consensus)
+[2026-12-22 11:19:37] [info] Running MSA on insertion sequences
+[2026-12-22 11:19:37] [info] Starting MSA command: minipoa ./tmp-1797949169288406449-bebd0764/result/all_insertion.fasta -S -t 8 -r1 > ./tmp-1797949169288406449-bebd0764/result/aligned_insertion.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:20:11] [info] MSA verified: 1027 sequences, 29913 columns, 30639769 bases; elapsed 35.867s
+[2026-12-22 11:20:11] [info] Reconciled hierarchical MSA profiles into 29913 columns
+[2026-12-22 11:20:11] [info] Parsed MSA alignment maps: ref_map=2, insertion_map=1027
+[2026-12-22 11:20:11] [info] Writing consensus and reference sequences
+[2026-12-22 11:20:11] [info] Consensus and reference sequences written: 1 records
+[2026-12-22 11:20:11] [info] Writing insertion sequences
+[32m[merge] processed=1000  elapsed=36.1s  rate=28 seq/s[0m   [2026-12-22 11:20:11] [info] Insertion sequences written: 1026 records total
+[2026-12-22 11:20:11] [info] Processing SAM files: 8 files, batch size 25600
+[32m[merge] processed=2000  elapsed=36.2s  rate=55 seq/s[0m   [32m[merge] processed=3000  elapsed=36.3s  rate=83 seq/s[0m   [32m[merge] processed=3586  elapsed=36.6s  rate=98 seq/s[0m   [2026-12-22 11:20:11] [info] Validated hierarchical MSA: 3586 rows x 29913 columns
+
+[2026-12-22 11:20:11] [info] Merge completed: 3586 sequences total, length 29913
+[2026-12-22 11:20:11] [info] Removing working directory: ./tmp-1797949169288406449-bebd0764
+[2026-12-22 11:20:11] [info] Working directory removed successfully
+[2026-12-22 11:20:11] [info] halign4 End!

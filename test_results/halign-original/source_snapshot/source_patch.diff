@@ -1,0 +1,101 @@
+diff --git a/include/config.hpp b/include/config.hpp
+index 7de75ce..bedd31a 100644
+--- a/include/config.hpp
++++ b/include/config.hpp
+@@ -47,10 +47,11 @@
+ // Legacy external-abPOA command template; this is not the native ultralong stream path.
+ // Full input is aligned by the external abpoa CLI (no coordinate slicing).
+ const std::string ABPOA_CMD = "abpoa {input} -r 1 > {output}";
++const std::string MINIPOA_CMD = "minipoa {input} -S -t {thread} -r1 > {output}";
+ const std::string MAFFT_MSA_CMD = "mafft --thread {thread} --auto {input} > {output}"; // MAFFT multi-sequence alignment command template example
+ const std::string CLUSTALO_MSA_CMD = "clustalo -i {input} -o {output} --threads {thread}"; // Clustal Omega multi-sequence alignment command template example
+ 
+-const std::string DEFAULT_MSA_CMD = ABPOA_CMD; // Default multi-sequence alignment command template
++const std::string DEFAULT_MSA_CMD = MINIPOA_CMD; // Default multi-sequence alignment command template
+ 
+ // ------------------------------------------------------------------
+ // resolveMsaCmdTemplate: Parse the content entered by the user in -p/--msa-cmd into the "final command template".
+@@ -80,7 +81,8 @@ inline std::string resolveMsaCmdTemplate(const std::string& user_value) {
+ 
+     // Updated to catch 'abpoa' (or legacy 'minipoa' to not break existing user scripts)
+     if (v == "native") return "native";  // In-process libabpoa, no shell command.
+-    if (v == "abpoa" || v == "minipoa") return ABPOA_CMD;
++    if (v == "abpoa") return ABPOA_CMD;
++    if (v == "minipoa") return MINIPOA_CMD;
+     if (v == "mafft") return MAFFT_MSA_CMD;
+     if (v == "clustalo") return CLUSTALO_MSA_CMD;
+ 
+diff --git a/src/align/profile_projection.cpp b/src/align/profile_projection.cpp
+index 83c94e6..7477a77 100644
+--- a/src/align/profile_projection.cpp
++++ b/src/align/profile_projection.cpp
+@@ -137,13 +137,46 @@ std::size_t reconcileFastaProfiles(
+     seq_io::SeqRecord reference_first, insertion_first;
+     if (!reference_reader.next(reference_first) || !insertion_reader.next(insertion_first))
+         throw std::runtime_error("Cannot reconcile empty MSA profiles");
+-    // The reference FASTA can contain a user-named center. Its first row
+-    // need not be called 'consensus', but MUST match the ungapped consensus.
+-    // The insertion MSA always adds a synthetic 'consensus' as its first row.
++    // The reference FASTA can contain a user-named single center or a
++    // multi-reference MSA, whose first biological row need not equal the
++    // column-wise consensus. The insertion MSA starts with a synthetic
++    // 'consensus' row derived from that reference alignment.
+     if (insertion_first.id != "consensus")
+         throw std::runtime_error("Insertion profile must start with the 'consensus' record");
+ 
+-    const auto plan = makePlan(reference_first.seq, insertion_first.seq,
++    // For a user-supplied multi-reference MSA, the first row may contain
++    // substitutions relative to the COLUMN-WISE consensus generated from
++    // this same MSA (RefAligner::generateConsensusSequence). The first row
++    // is biological data, not a safe synthetic anchor.
++    std::string normalized_first_ungapped;
++    normalized_first_ungapped.reserve(reference_first.seq.size());
++    for (char c : reference_first.seq)
++        if (c != '-') normalized_first_ungapped.push_back(normalized(c));
++    std::string normalized_expected;
++    normalized_expected.reserve(expected_ungapped_consensus.size());
++    for (char c : expected_ungapped_consensus)
++        normalized_expected.push_back(normalized(c));
++
++    std::string reference_anchor;
++    if (normalized_first_ungapped == normalized_expected) {
++        // Preserve existing behavior and gap placement, including one-row centers.
++        reference_anchor = reference_first.seq;
++    } else {
++        seq_io::SeqRecord second_reference;
++        const bool has_multiple_references = reference_reader.next(second_reference);
++        // The calculated consensus has exactly one base per reference-MSA
++        // column. It defines the shared coordinate system but is NOT written
++        // over any real reference sequence.
++        if (!has_multiple_references || reference_first.id == "consensus" ||
++            normalized_expected.empty() ||
++            normalized_expected.size() != reference_first.seq.size() ||
++            normalized_expected.find('-') != std::string::npos)
++            throw std::runtime_error(
++                "Reference first row differs from expected consensus and no "
++                "column-wise multi-reference anchor is available");
++        reference_anchor = normalized_expected;
++    }
++    const auto plan = makePlan(reference_anchor, insertion_first.seq,
+                                expected_ungapped_consensus);
+     projectProfile(reference_fasta, projected_reference_fasta,
+                    plan.reference_to_common, plan.columns);
+diff --git a/src/utils/msa_validation.cpp b/src/utils/msa_validation.cpp
+index d152c44..cafc5c0 100644
+--- a/src/utils/msa_validation.cpp
++++ b/src/utils/msa_validation.cpp
+@@ -18,8 +18,12 @@ Signature signatureOf(const std::string& sequence) {
+     for (const unsigned char ch : sequence) {
+         if (ch == '-') continue;
+         ++sig.bases;
+-        sig.hash1 = (sig.hash1 ^ ch) * 1099511628211ULL;
+-        sig.hash2 = (sig.hash2 ^ ch) * 14029467366897019727ULL;
++        // Match the exact cleaning policy used by preprocess.cpp.
++        // E.g., the input IUPAC 'R' and the processed output 'N' are
++        // equivalent in the canonicalized representation; A/C/G/T remain strict.
++        const unsigned char canonical = seq_io::clean_table[ch];
++        sig.hash1 = (sig.hash1 ^ canonical) * 1099511628211ULL;
++        sig.hash2 = (sig.hash2 ^ canonical) * 14029467366897019727ULL;
+     }
+     return sig;
+ }

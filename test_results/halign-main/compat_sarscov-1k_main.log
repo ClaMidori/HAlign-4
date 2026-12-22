@@ -1,0 +1,48 @@
+[2026-12-22 11:22:23.677] [info] --workdir not provided, using default: ./tmp-1797949343677387400-fa5b1496
+[2026-12-22 11:22:23.677] [info] 
++-----------------------------------------------------------------------------+
+|                               Parsed options                                |
++-----------------------------------------------------------------------------+
+| input          : /home/midori_torres/halign4_paper_inputs/sarscov-1k.fasta   |
+| output         : /home/midori_torres/halign4_compat_ephemeral_scratch/hali...|
+| workdir        : ./tmp-1797949343677387400-fa5b1496                          |
+| center-path    : (empty)                                                     |
+| msa_cmd        : minipoa                                                     |
+| threads        : 8                                                           |
+| kmer-size      : 15                                                          |
+| kmer-window    : 10                                                          |
+| cons_n         : 1000                                                        |
+| sketch_size    : 2000                                                        |
+| keep-length    : false                                                       |
+| save-workdir   : false                                                       |
++-----------------------------------------------------------------------------+
+[2026-12-22 11:22:23.677] [info] Starting halign4 version 2.0.0...
+[2026-12-22 11:22:23.681] [info] Running: minipoa ./tmp-1797949343677387400-fa5b1496/temp/tiny.fasta -S -t 8 -r1 > ./tmp-1797949343677387400-fa5b1496/temp/aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:22:23.684] [info] cmd finished successfully, output: ./tmp-1797949343677387400-fa5b1496/temp/aligned.fasta
+[2026-12-22 11:22:23.684] [info] msa_cmd template test passed.
+[2026-12-22 11:22:23] [info] Preprocessing input FASTA file: /home/midori_torres/halign4_paper_inputs/sarscov-1k.fasta
+[2026-12-22 11:22:23] [info] Working directory: ./tmp-1797949343677387400-fa5b1496
+[2026-12-22 11:22:23] [info] Ensured data directory exists: ./tmp-1797949343677387400-fa5b1496/data
+[2026-12-22 11:22:23] [info] Ensured raw data directory exists: ./tmp-1797949343677387400-fa5b1496/data/raw_data
+[2026-12-22 11:22:23] [info] Ensured clean data directory exists: ./tmp-1797949343677387400-fa5b1496/data/clean_data
+[2026-12-22 11:22:23] [info] Detected local file, reading directly from: /home/midori_torres/halign4_paper_inputs/sarscov-1k.fasta
+[2026-12-22 11:22:23] [info] Local file verified, no copy needed (performance optimization)
+[2026-12-22 11:22:23] [info] Clean output: ./tmp-1797949343677387400-fa5b1496/data/clean_data/sarscov-1k.fasta ; Consensus output: ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_unaligned.fasta
+[32m[preprocess] processed=1000  elapsed=0.1s  rate=10491 seq/s[0m   [32m[preprocess] processed=1000  elapsed=0.1s  rate=10487 seq/s[0m   
+[2026-12-22 11:22:23] [info] Preprocessing completed. Total records processed: 1000. Selected top 1000 sequences: 1000. Elapsed: 0.13 s
+[2026-12-22 11:22:23] [info] Preprocessing produced 1000 records
+[2026-12-22 11:22:23] [info] Starting consensus alignment
+[2026-12-22 11:22:23] [info]   input : ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_unaligned.fasta
+[2026-12-22 11:22:23] [info]   output: ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_aligned.fasta
+[2026-12-22 11:22:23] [info]   tool  : minipoa {input} -S -t {thread} -r1 > {output}
+[2026-12-22 11:22:23] [info]   thrs  : 8
+[2026-12-22 11:22:23] [info] Input file size: 30203825 bytes
+[2026-12-22 11:22:23] [info] Built MSA command (length 197): minipoa ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_unaligned.fasta -S -t 8 -r1 > ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:22:23] [info] MSA command (escaped): minipoa ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_unaligned.fasta -S -t 8 -r1 > ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:23:05] [info] MSA command exited with code 0 (success). Elapsed: 47.122 s
+[2026-12-22 11:23:05] [info] Aligned consensus output exists: ./tmp-1797949343677387400-fa5b1496/data/clean_data/consensus_aligned.fasta (30016315 bytes)
+[2026-12-22 11:23:05] [info] Finished consensus alignment. Total elapsed: 47.122 s
+[2026-12-22 11:23:05] [info] All sequences processed; final output written to /home/midori_torres/halign4_compat_ephemeral_scratch/halign4_compat_sarscov-1k___eksoca/main.fasta
+[2026-12-22 11:23:05] [info] Removing working directory: ./tmp-1797949343677387400-fa5b1496
+[2026-12-22 11:23:06] [info] Working directory removed successfully
+[2026-12-22 11:23:06] [info] halign4 End!

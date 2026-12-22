@@ -1,0 +1,18 @@
+{
+  "source_branch": "main",
+  "source_head": "08155778e56a2de1f6efb7fbf591dd7c09b3787c",
+  "source_dirty": false,
+  "binary": "/home/midori_torres/HAlign4_build_main_short7/halign4",
+  "binary_sha256": "f1f64b33a77cb7f6729464bf7cb27dc144995856b3d1ce12772c6e69f340f586",
+  "external_minipoa": "/home/midori_torres/anaconda3/bin/minipoa",
+  "external_minipoa_sha256": "9b4f181e8190e9663d99e2e880749bf006b242b9ec92e8816021ac1cb9d0b6d7",
+  "submodule_status": "",
+  "backend_keyword": "minipoa",
+  "backend_template": "minipoa {input} -S -t {thread} -r1 > {output}",
+  "host": "Jarvis",
+  "os": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 8,
+  "created_utc": "2026-12-21T19:57:10.813781+00:00",
+  "comparison_suite": "seven cases, frozen V37 inputs, 8 threads, three replicates",
+  "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11646084/"
+}

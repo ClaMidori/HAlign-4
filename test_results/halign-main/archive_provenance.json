@@ -1,0 +1,77 @@
+{
+  "generated_utc": "2026-12-22T14:19:15.634050+00:00",
+  "repo": "/home/midori_torres/HAlign4_v36_rc0_worktree",
+  "dataset_order": [
+    "wuhan-ref",
+    "covid-ref",
+    "mt1x",
+    "sarscov-1k",
+    "sarscov-2k",
+    "covid-test",
+    "sarscov-4k"
+  ],
+  "reps": 3,
+  "threads": 8,
+  "fasta_alignments_stored": false,
+  "input_sha256_expected": {
+    "wuhan-ref": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+    "covid-ref": "2367f89e917b8ea3759f83218775d6d9d9168450b8f230761ee5c3bfe9bf3247",
+    "mt1x": "73f50620198391ed346abfe6a2705a92928aa4b6eabe0223057516d7dd18cdc5",
+    "sarscov-1k": "08db8b6e63a9eef23cb5a5e28250b4269006e07a9e395659247b864a6876b388",
+    "sarscov-2k": "42f84d389a38b02252843e985597ae9f0052276016cd778c365cb889b8c60d82",
+    "covid-test": "3a4d2027ff0fce22e6463d212eb3cd135d779a635cf393d96579335cca32acbe",
+    "sarscov-4k": "602cdb707733c182de0997b683597c335e4bff7f21771df6135beae3de681c0b"
+  },
+  "center_sha256_expected": {
+    "wuhan-ref": "91029c6b1602d19be8fb0c170af36810e7303c8cedfcac7a03b794c1405878c5",
+    "covid-test": "2367f89e917b8ea3759f83218775d6d9d9168450b8f230761ee5c3bfe9bf3247"
+  },
+  "main_diagnostics_directory": "/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621",
+  "warnings": [],
+  "compatibility_definition": "status/full-MSA validity; query and full Scaled-SP differences; pair-link F1/Jaccard NOT computed unless --measure-compat",
+  "method": "Scaled-SP full only for valid full MSA; main query score for four invalid datasets comes from one supplementary diagnostic, not historical 3 reps; runtimes of invalid main results are attempted costs only.",
+  "version": "main_minipoa",
+  "original_source": "/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default",
+  "files_sha256": {
+    "runs.csv": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/runs.csv",
+      "sha256": "fe8cdf41e1687db75954d33933b0f88560862d5248438e52e37ad33999aae896",
+      "destination": "source_snapshot/runs.csv"
+    },
+    "summary.csv": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/summary.csv",
+      "sha256": "16ae063f494706fdf29c441f6a094c621e21352c4f369e052e98137187c08219",
+      "destination": "source_snapshot/summary.csv"
+    },
+    "provenance.json": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/provenance.json",
+      "sha256": "bcd23859dfcc32852d408d5b91fa3a59625f55bb54455c0957952c9b2deb12b4",
+      "destination": "source_snapshot/provenance.json"
+    },
+    "datasets.csv": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/short7_minipoa_default/datasets.csv",
+      "sha256": "70d4fd33861375b82b6644ff0b8b4db45588ed9ced001f781586e1ccd13bd898",
+      "destination": "source_snapshot/datasets.csv"
+    },
+    "diagnostic/runs.csv": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/runs.csv",
+      "sha256": "f33566a91379d02ca648909fb6d71f2ea0be1675b0101ee21a6b92de3bcf57a0",
+      "destination": "source_snapshot/supplemental_diagnostic/runs.csv"
+    },
+    "diagnostic/summary.csv": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/summary.csv",
+      "sha256": "c5397a313bc7b8f37e3149f85aaa3c443b4a520925bea13a4aeaf84327654e50",
+      "destination": "source_snapshot/supplemental_diagnostic/summary.csv"
+    },
+    "diagnostic/summary.json": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/summary.json",
+      "sha256": "ffa74ef1896c1b8ca95fa3a8dbaf125def8016951cd6e11cb284fa1ce3a9920a",
+      "destination": "source_snapshot/supplemental_diagnostic/summary.json"
+    },
+    "diagnostic/provenance.json": {
+      "source": "/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/provenance.json",
+      "sha256": "2634e2a3bc3400b4ed8130cb9b48b51f951c2133362a96f022584bc2f8bf0fd8",
+      "destination": "source_snapshot/supplemental_diagnostic/provenance.json"
+    }
+  }
+}

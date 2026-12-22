@@ -1,0 +1,5 @@
+case,source_type,query_status,query_only_scaled_sp,query_only_sp_raw,query_only_columns,time_s_diagnostic,rss_mib_diagnostic,full_status,source
+wuhan-ref,main_supplemental_one_rep_diagnostic,PASS_QUERIES_ONLY_NOT_FULL_MSA,0.990681295,190386266644.0,29914.0,35.9703,928.51,FAIL_NON_RECTANGULAR,/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/runs.csv
+sarscov-2k,main_supplemental_one_rep_diagnostic,PASS_QUERIES_ONLY_NOT_FULL_MSA,0.886100735,53059751899.0,29955.0,56.5682,1762.37,FAIL_NON_RECTANGULAR,/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/runs.csv
+covid-test,main_supplemental_one_rep_diagnostic,PASS_QUERIES_ONLY_NOT_FULL_MSA,0.990846901,190411726867.0,29913.0,14.3106,522.45,FAIL_NON_RECTANGULAR,/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/runs.csv
+sarscov-4k,main_supplemental_one_rep_diagnostic,PASS_QUERIES_ONLY_NOT_FULL_MSA,0.874838652,209705874272.0,29971.0,64.8093,2249.84,FAIL_NON_RECTANGULAR,/home/midori_torres/test_results/HAlign4_main/main_failed4_diagnostic_20261221T174621/runs.csv

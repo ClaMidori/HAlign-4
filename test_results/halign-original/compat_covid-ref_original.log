@@ -1,0 +1,43 @@
+[2026-12-22 11:21:13.954] [info] --workdir not provided, using default: ./tmp-1797949273954176048-841e0080
+[2026-12-22 11:21:13.954] [info] 
++-----------------------------------------------------------------------------+
+|                               Parsed options                                |
++-----------------------------------------------------------------------------+
+| input          : /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/co...|
+| output         : /home/midori_torres/halign4_compat_ephemeral_scratch/hali...|
+| workdir        : ./tmp-1797949273954176048-841e0080                          |
+| center-path    : (empty)                                                     |
+| msa_cmd        : (empty)                                                     |
+| mode           : legacy                                                      |
+| native-center  : false                                                       |
+| auto-hierarchical : false                                                       |
+| threads        : 8                                                           |
+| kmer-size      : 15                                                          |
+| kmer-window    : 10                                                          |
+| cons_n         : 1000                                                        |
+| sketch_size    : 2000                                                        |
+| keep-length    : false                                                       |
+| save-workdir   : false                                                       |
++-----------------------------------------------------------------------------+
+[2026-12-22 11:21:13.954] [info] Starting halign4 version 2.0.0...
+[2026-12-22 11:21:13.956] [info] Running: minipoa ./tmp-1797949273954176048-841e0080/temp/tiny.fasta -S -t 8 -r1 > ./tmp-1797949273954176048-841e0080/temp/aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:21:13.958] [info] cmd finished successfully and output validated: ./tmp-1797949273954176048-841e0080/temp/aligned.fasta
+[2026-12-22 11:21:13.958] [info] msa_cmd template test passed.
+[2026-12-22 11:21:13] [info] Preprocessing input FASTA file: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz
+[2026-12-22 11:21:13] [info] Working directory: ./tmp-1797949273954176048-841e0080
+[2026-12-22 11:21:13] [info] Ensured data directory exists: ./tmp-1797949273954176048-841e0080/data
+[2026-12-22 11:21:13] [info] Ensured raw data directory exists: ./tmp-1797949273954176048-841e0080/data/raw_data
+[2026-12-22 11:21:13] [info] Ensured clean data directory exists: ./tmp-1797949273954176048-841e0080/data/clean_data
+[2026-12-22 11:21:13] [info] Detected local file, reading directly from: /home/midori_torres/HAlign4_v36_rc0_worktree/test/data/covid-ref.fasta.gz
+[2026-12-22 11:21:13] [info] Local file verified, no copy needed (performance optimization)
+[2026-12-22 11:21:13] [info] Detected compressed input; using output name: covid-ref.fasta
+[2026-12-22 11:21:13] [info] Clean output: ./tmp-1797949273954176048-841e0080/data/clean_data/covid-ref.fasta ; Consensus output: ./tmp-1797949273954176048-841e0080/data/clean_data/consensus_unaligned.fasta
+[32m[preprocess] processed=13  elapsed=0.0s  rate=6890 seq/s[0m   
+[2026-12-22 11:21:13] [info] Preprocessing completed. Total records processed: 13. Selected top 1000 sequences: 13. Elapsed: 0.00 s
+[2026-12-22 11:21:13] [info] Preprocessing produced 13 records
+[2026-12-22 11:21:13] [info] Starting MSA command: minipoa ./tmp-1797949273954176048-841e0080/data/clean_data/consensus_unaligned.fasta -S -t 8 -r1 > ./tmp-1797949273954176048-841e0080/data/clean_data/consensus_aligned.fasta 2>/dev/null < /dev/null
+[2026-12-22 11:21:14] [info] MSA verified: 13 sequences, 29911 columns, 388224 bases; elapsed 0.372s
+[2026-12-22 11:21:14] [info] All sequences processed; final output written to /home/midori_torres/halign4_compat_ephemeral_scratch/halign4_compat_covid-ref__tltg79m/original.fasta
+[2026-12-22 11:21:14] [info] Removing working directory: ./tmp-1797949273954176048-841e0080
+[2026-12-22 11:21:14] [info] Working directory removed successfully
+[2026-12-22 11:21:14] [info] halign4 End!
