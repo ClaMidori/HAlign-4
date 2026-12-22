@@ -18,8 +18,12 @@ Signature signatureOf(const std::string& sequence) {
     for (const unsigned char ch : sequence) {
         if (ch == '-') continue;
         ++sig.bases;
-        sig.hash1 = (sig.hash1 ^ ch) * 1099511628211ULL;
-        sig.hash2 = (sig.hash2 ^ ch) * 14029467366897019727ULL;
+        // Match the exact cleaning policy used by preprocess.cpp.
+        // E.g., the input IUPAC 'R' and the processed output 'N' are
+        // equivalent in the canonicalized representation; A/C/G/T remain strict.
+        const unsigned char canonical = seq_io::clean_table[ch];
+        sig.hash1 = (sig.hash1 ^ canonical) * 1099511628211ULL;
+        sig.hash2 = (sig.hash2 ^ canonical) * 14029467366897019727ULL;
     }
     return sig;
 }

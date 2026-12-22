@@ -47,10 +47,11 @@
 // Legacy external-abPOA command template; this is not the native ultralong stream path.
 // Full input is aligned by the external abpoa CLI (no coordinate slicing).
 const std::string ABPOA_CMD = "abpoa {input} -r 1 > {output}";
+const std::string MINIPOA_CMD = "minipoa {input} -S -t {thread} -r1 > {output}";
 const std::string MAFFT_MSA_CMD = "mafft --thread {thread} --auto {input} > {output}"; // MAFFT multi-sequence alignment command template example
 const std::string CLUSTALO_MSA_CMD = "clustalo -i {input} -o {output} --threads {thread}"; // Clustal Omega multi-sequence alignment command template example
 
-const std::string DEFAULT_MSA_CMD = ABPOA_CMD; // Default multi-sequence alignment command template
+const std::string DEFAULT_MSA_CMD = MINIPOA_CMD; // Default multi-sequence alignment command template
 
 // ------------------------------------------------------------------
 // resolveMsaCmdTemplate: Parse the content entered by the user in -p/--msa-cmd into the "final command template".
@@ -80,7 +81,8 @@ inline std::string resolveMsaCmdTemplate(const std::string& user_value) {
 
     // Updated to catch 'abpoa' (or legacy 'minipoa' to not break existing user scripts)
     if (v == "native") return "native";  // In-process libabpoa, no shell command.
-    if (v == "abpoa" || v == "minipoa") return ABPOA_CMD;
+    if (v == "abpoa") return ABPOA_CMD;
+    if (v == "minipoa") return MINIPOA_CMD;
     if (v == "mafft") return MAFFT_MSA_CMD;
     if (v == "clustalo") return CLUSTALO_MSA_CMD;
 

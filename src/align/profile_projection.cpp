@@ -137,13 +137,46 @@ std::size_t reconcileFastaProfiles(
     seq_io::SeqRecord reference_first, insertion_first;
     if (!reference_reader.next(reference_first) || !insertion_reader.next(insertion_first))
         throw std::runtime_error("Cannot reconcile empty MSA profiles");
-    // The reference FASTA can contain a user-named center. Its first row
-    // need not be called 'consensus', but MUST match the ungapped consensus.
-    // The insertion MSA always adds a synthetic 'consensus' as its first row.
+    // The reference FASTA can contain a user-named single center or a
+    // multi-reference MSA, whose first biological row need not equal the
+    // column-wise consensus. The insertion MSA starts with a synthetic
+    // 'consensus' row derived from that reference alignment.
     if (insertion_first.id != "consensus")
         throw std::runtime_error("Insertion profile must start with the 'consensus' record");
 
-    const auto plan = makePlan(reference_first.seq, insertion_first.seq,
+    // For a user-supplied multi-reference MSA, the first row may contain
+    // substitutions relative to the COLUMN-WISE consensus generated from
+    // this same MSA (RefAligner::generateConsensusSequence). The first row
+    // is biological data, not a safe synthetic anchor.
+    std::string normalized_first_ungapped;
+    normalized_first_ungapped.reserve(reference_first.seq.size());
+    for (char c : reference_first.seq)
+        if (c != '-') normalized_first_ungapped.push_back(normalized(c));
+    std::string normalized_expected;
+    normalized_expected.reserve(expected_ungapped_consensus.size());
+    for (char c : expected_ungapped_consensus)
+        normalized_expected.push_back(normalized(c));
+
+    std::string reference_anchor;
+    if (normalized_first_ungapped == normalized_expected) {
+        // Preserve existing behavior and gap placement, including one-row centers.
+        reference_anchor = reference_first.seq;
+    } else {
+        seq_io::SeqRecord second_reference;
+        const bool has_multiple_references = reference_reader.next(second_reference);
+        // The calculated consensus has exactly one base per reference-MSA
+        // column. It defines the shared coordinate system but is NOT written
+        // over any real reference sequence.
+        if (!has_multiple_references || reference_first.id == "consensus" ||
+            normalized_expected.empty() ||
+            normalized_expected.size() != reference_first.seq.size() ||
+            normalized_expected.find('-') != std::string::npos)
+            throw std::runtime_error(
+                "Reference first row differs from expected consensus and no "
+                "column-wise multi-reference anchor is available");
+        reference_anchor = normalized_expected;
+    }
+    const auto plan = makePlan(reference_anchor, insertion_first.seq,
                                expected_ungapped_consensus);
     projectProfile(reference_fasta, projected_reference_fasta,
                    plan.reference_to_common, plan.columns);
