@@ -1,0 +1,3 @@
+[2026-12-22 17:23:54.573] [info] PR3D.4D.3 out-of-core: bases=8642088 windows=33 local_blocks=166 anchored_reference_bp=769094 private_bp=6578863 msa_columns=7352501 elapsed_sec=52.627
+[2026-12-22 17:23:54.573] [info] PR3D.4D.5B rescue=true window_candidates=18 recovered_local_rows=125
+[2026-12-22 17:23:54.573] [warning] Homology quality NOT evaluated in-process; review sidecar and independent pairwise F1

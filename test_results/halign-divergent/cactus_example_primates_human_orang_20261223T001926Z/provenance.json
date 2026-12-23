@@ -1,0 +1,55 @@
+{
+  "created_utc": "20261223T001926Z",
+  "hal2maf_conversion_excluded_from_cactus_alignment_seconds": true,
+  "limitation": "Two-genome pair-only benchmark. Prefixes are not assured homologous or collinear.",
+  "max_tree_rss_mib": 4096.0,
+  "metrics": "FULL_MSA_SP vs COVERED_PORTION_ONLY_SP are NOT directly equivalent.",
+  "min_available_mib": 1024.0,
+  "mode": "native stream + stream rescue + HALIGN4_5D4E_DIVERGENCE_RESCUE=1",
+  "newick": "(A:0.00730,B:0.00993);",
+  "newick_provenance": "CACTUS_EXAMPLE_PRIMATES_PRUNED",
+  "repeats": 3,
+  "sources": {
+    "A": {
+      "bases": 597871,
+      "name": "simHuman.chr6",
+      "path": "/home/midori_torres/halign4_divergent_inputs/cactus_example_primates/simHuman.fasta",
+      "sha256": "d9d698bd2a6f575e755c9d82cc69ead5402db600e42b9b593cd39ccf53dba084"
+    },
+    "B": {
+      "bases": 591073,
+      "name": "simOrang.chr6",
+      "path": "/home/midori_torres/halign4_divergent_inputs/cactus_example_primates/simOrang.fasta",
+      "sha256": "eab14aab90763c94a7ec014fcacf5d49f4110d5536baf4ca2dd6af274ee2a945"
+    }
+  },
+  "stages": [
+    [
+      "prefix_100000",
+      100000
+    ]
+  ],
+  "threads": 4,
+  "tool_binaries": {
+    "cactus": {
+      "path": "/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus",
+      "sha256": "69c2609e88b1697976064de14df0e45907d34be7c899a71244f4ba8e1e65e2ec",
+      "version": "TimeoutExpired:Command '['/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus', '--version']' timed out after 5 seconds"
+    },
+    "hal2maf": {
+      "path": "/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf",
+      "sha256": "be91842ddea019e8ab1c5ac1e7f7fe1610c7fd92f9a735edb672081570ba8d23",
+      "version": "TimeoutExpired:Command '['/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf', '--version']' timed out after 5 seconds"
+    },
+    "halign": {
+      "path": "/home/midori_torres/HAlign4_build_release_ultralong_benchmark/halign4",
+      "sha256": "3ca85c481e78c9cbb2fefcb822d2844766148f3f2887c1a0182cddbda6284173",
+      "version": "halign4 version 2.0.0"
+    },
+    "minimap2": {
+      "path": "/home/midori_torres/tools/cactus-bin-v4.0.0/bin/minimap2",
+      "sha256": "a9772b8e9b63f1bf8549f44f8e7d862b1a6a126884e48ada4162286403f70cd7",
+      "version": "2.30-r1287"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "alignment_fastas_persisted": false,
+  "binary_provenance": {
+    "FMAlign2_backend": "mafft --thread {thread} {input} > {output}",
+    "MAFFT_args": "--auto --memsave --nuc --thread 8",
+    "binary_fmalign2": "/home/midori_torres/halign4_external_bench/FMAlign2/fmalign2",
+    "binary_halign": "/home/midori_torres/HAlign4_build_release_ultralong_benchmark/halign4",
+    "binary_mafft": "/usr/lib/mafft/bin/mafft",
+    "environment": {
+      "HALIGN4_5D4E_DIVERGENCE_RESCUE": "UNSET",
+      "HALIGN4_ULTRALONG_CONSERVATIVE_REFINE": "UNSET",
+      "HALIGN4_V34_STAR_REALIGN": "1",
+      "HALIGN4_V35_GATE_MODE": "A",
+      "HALIGN4_V36_RC0": "1"
+    },
+    "fmalign2_sha256": "d15d68de9e80128e4a7ffef78d5a8a355b9ef183b5f31a7ee6276d9b52c03677",
+    "halign_sha256": "3ca85c481e78c9cbb2fefcb822d2844766148f3f2887c1a0182cddbda6284173",
+    "mafft_sha256": "df4581495b95293a59a0ba99faaf1ce9fd89eacc97df9c7b960fdc2c2fcebac0",
+    "normal_mode": "--ultralong-stream --ultralong-stream-rescue; V36-S1 gate A; NOT divergent rescue",
+    "repo": "/home/midori_torres/HAlign4_v36_rc0_worktree",
+    "scorers": {
+      "agreement": "exact nongap residue-coordinate pair agreement, F1 and Jaccard, not biological homology truth",
+      "ambiguity": "all non-ACGTN DNA IUPAC -> N, U -> T, same for three tools",
+      "fmalign_cost": "match 0 mismatch 1 residue-gap 2, gap-gap 0; lower better",
+      "linear": "match +1, mismatch -1, residue-gap -1, gap-gap 0; higher better"
+    },
+    "source": {
+      "branch": "release/ultralong",
+      "commit": "c34b34036fca40eae1f1e633f282091cfa3718e1",
+      "dirty": false
+    },
+    "tool_sources": {
+      "FMAlign2": "https://github.com/pinglu-zhang/FMAlign2",
+      "datasets": "https://zenodo.org/records/10435770"
+    }
+  },
+  "created_utc": "2026-12-22T21:11:18.691998+00:00",
+  "memory_guard_change": {
+    "max_rss_mib": 8192.0,
+    "new_min_available_mib": 512.0,
+    "previous_min_available_mib": 1200.0
+  },
+  "method": "FMAlign2 three E_coli retries only; one HAlign4 and one MAFFT reference regenerated for pair concordance, with original output SHA verification",
+  "original_compat_sha256": "1af27e115d53377cbd00af44282e2e728b962e5509f922229df16575b16bb44e",
+  "original_manifest_sha256": "4b790497a468fa2d208cd93c6506d879db7e4de965232ef962410e18614fe46c",
+  "original_results": "/home/midori_torres/HAlign4_v36_rc0_worktree/test_results/halign-ultralong-3way/zenodo_3tools_20261222T125321",
+  "original_runs_sha256": "7aa7a4bcc4a4e7518e0c6735f9f23506df8495054096d18f2ed1582ba6d67443",
+  "reference_regeneration_runs_are_not_included_in_original_timing_or_memory_means": true,
+  "retries": 3
+}

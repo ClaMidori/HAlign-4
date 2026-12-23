@@ -1,0 +1,14 @@
+{
+  "ambiguous_converted_to_N_or_U_T": 2,
+  "effective_sha256": "7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad",
+  "id_order_sha256": "5d88ca24f173c0edb0ad8ff61c38fd8300281b8770618f3139b9fdf3294717ac",
+  "n_sequences": 4,
+  "raw_decompressed_sha256": "c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9",
+  "source": {
+    "kind": "file",
+    "member": "",
+    "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/E_coli.fasta",
+    "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+  },
+  "total_bases": 18533783
+}

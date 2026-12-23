@@ -1,0 +1,8 @@
+{
+  "completed_retry_attempts": 6,
+  "expected_retry_attempts": 6,
+  "merged_total_alignments": 36,
+  "merged_valid_alignments": 33,
+  "new_compat_rows": 6,
+  "updated_utc": "2026-12-22T20:48:29.498639+00:00"
+}

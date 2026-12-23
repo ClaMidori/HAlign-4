@@ -1,0 +1,14 @@
+{
+  "ambiguous_converted_to_N_or_U_T": 0,
+  "effective_sha256": "0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303",
+  "id_order_sha256": "fe02dff7fe1faf5c4c4122fced7b6b4f9a00dc105c833c5832a198908f841b43",
+  "n_sequences": 4,
+  "raw_decompressed_sha256": "0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303",
+  "source": {
+    "kind": "file",
+    "member": "",
+    "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/VARV.fasta",
+    "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+  },
+  "total_bases": 745574
+}

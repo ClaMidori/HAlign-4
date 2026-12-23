@@ -1,0 +1,150 @@
+dataset,replicate,tool,status,exit_code,seconds,peak_tree_rss_mib,peak_direct_rss_mib,input_sha256,effective_sha256,output_sha256,input_sequences,input_bases,alignment_sequences,columns,sp_linear_match1_mismatch_minus1_gap_minus1,sp_cost_match0_mismatch1_gap2,sp_linear_per_pair_column,sp_cost_per_pair_column,pair_exact,pair_mismatch,pair_base_gap,backend,threads,error,run_started_utc,log_stderr,log_stdout,original_status,retry_max_rss_mib,retry_min_available_mib
+VARV,1,HAlign4,PASS,0,3.6631,96.535,96.535,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,c2edf5a7a98a0831bfa967b02b638086ca1c5209c8496063366267dce0d8a638,4,745574,4,187203,1109106,10830,0.98743609878,0.009641939499,1114974,906,4962,native_ultralong_V36S1_no_divergence,8,,2026-12-22T15:53:21.591870+00:00,VARV_rep1_HAlign4.stderr.log,VARV_rep1_HAlign4.stdout.log,,,
+VARV,1,FMAlign2,PASS,0,1.2258,71.52,15.469,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,b9cceff9f0f19ff8b9783595e3480c54bbebcfcc8a5838dcf92f36a0d8390a10,4,745574,4,187370,1109610,10463,0.987004322997,0.009306897227,1115203,723,4870,FMAlign2_custom_MAFFT,8,,2026-12-22T15:53:25.262936+00:00,VARV_rep1_FMAlign2.stderr.log,VARV_rep1_FMAlign2.stdout.log,,,
+VARV,1,MAFFT,PASS,0,38.2399,141.223,4.582,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,e25a5b5147efc58f0faf7c075957161aee16f32cf8004325968358e84f7c7760,4,745574,4,187297,1110258,9599,0.987965637463,0.00854169225,1115419,723,4438,MAFFT_standalone,8,,2026-12-22T15:53:26.493471+00:00,VARV_rep1_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+VARV,2,HAlign4,PASS,0,3.0467,96.488,96.488,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,c2edf5a7a98a0831bfa967b02b638086ca1c5209c8496063366267dce0d8a638,4,745574,4,187203,1109106,10830,0.98743609878,0.009641939499,1114974,906,4962,native_ultralong_V36S1_no_divergence,8,,2026-12-22T15:54:02.398554+00:00,VARV_rep2_HAlign4.stderr.log,VARV_rep2_HAlign4.stdout.log,,,
+VARV,2,FMAlign2,PASS,0,1.4381,71.832,14.594,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,b9cceff9f0f19ff8b9783595e3480c54bbebcfcc8a5838dcf92f36a0d8390a10,4,745574,4,187370,1109610,10463,0.987004322997,0.009306897227,1115203,723,4870,FMAlign2_custom_MAFFT,8,,2026-12-22T15:54:02.956931+00:00,VARV_rep2_FMAlign2.stderr.log,VARV_rep2_FMAlign2.stdout.log,,,
+VARV,2,MAFFT,PASS,0,34.8524,158.266,4.52,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,e25a5b5147efc58f0faf7c075957161aee16f32cf8004325968358e84f7c7760,4,745574,4,187297,1110258,9599,0.987965637463,0.00854169225,1115419,723,4438,MAFFT_standalone,8,,2026-12-22T15:54:04.400437+00:00,VARV_rep2_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+VARV,3,HAlign4,PASS,0,2.8642,96.551,96.551,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,c2edf5a7a98a0831bfa967b02b638086ca1c5209c8496063366267dce0d8a638,4,745574,4,187203,1109106,10830,0.98743609878,0.009641939499,1114974,906,4962,native_ultralong_V36S1_no_divergence,8,,2026-12-22T15:54:36.914225+00:00,VARV_rep3_HAlign4.stderr.log,VARV_rep3_HAlign4.stdout.log,,,
+VARV,3,FMAlign2,PASS,0,1.0208,58.254,14.523,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,b9cceff9f0f19ff8b9783595e3480c54bbebcfcc8a5838dcf92f36a0d8390a10,4,745574,4,187370,1109610,10463,0.987004322997,0.009306897227,1115203,723,4870,FMAlign2_custom_MAFFT,8,,2026-12-22T15:54:39.787185+00:00,VARV_rep3_FMAlign2.stderr.log,VARV_rep3_FMAlign2.stdout.log,,,
+VARV,3,MAFFT,PASS,0,33.2993,141.664,4.586,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,0e79d1b46333b0a5a3803e3e7b494785c2f728f7056aa77ff9f1c833093dd303,e25a5b5147efc58f0faf7c075957161aee16f32cf8004325968358e84f7c7760,4,745574,4,187297,1110258,9599,0.987965637463,0.00854169225,1115419,723,4438,MAFFT_standalone,8,,2026-12-22T15:54:40.812326+00:00,VARV_rep3_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+M_genitalium,1,HAlign4,PASS,0,8.9582,277.18,277.18,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,4519fd995b96f1824d3772ca32aee8c08f3a9cfa7571756cb750af740aed8d79,4,2318835,4,581175,3413991,44137,0.979048479374,0.012657403823,3448523,24927,9605,native_ultralong_V36S1_no_divergence,8,,2026-12-22T15:55:11.888762+00:00,M_genitalium_rep1_HAlign4.stderr.log,M_genitalium_rep1_HAlign4.stdout.log,,,
+M_genitalium,1,FMAlign2,PASS,0,5.3453,137.57,37.871,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,f9c60d0724906a7f25d028faf1e8f2a6edd54c60714ce01aeaf8339a106537ad,4,2318835,4,581451,3404652,53619,0.975906826199,0.01536930885,3444816,26709,13455,FMAlign2_custom_MAFFT,8,,2026-12-22T15:55:20.866582+00:00,M_genitalium_rep1_FMAlign2.stderr.log,M_genitalium_rep1_FMAlign2.stdout.log,,,
+M_genitalium,1,MAFFT,PASS,0,290.1084,783.68,4.586,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,54ad4a47d88d575cff0c0e53d09ff4eedbfa55c105e007f102a3f2a7324afd46,4,2318835,4,580543,3415579,39068,0.980570201805,0.011215936345,3448462,26698,6185,MAFFT_standalone,8,,2026-12-22T15:55:26.225092+00:00,M_genitalium_rep1_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+M_genitalium,2,HAlign4,PASS,0,9.1846,279.219,279.219,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,4519fd995b96f1824d3772ca32aee8c08f3a9cfa7571756cb750af740aed8d79,4,2318835,4,581175,3413991,44137,0.979048479374,0.012657403823,3448523,24927,9605,native_ultralong_V36S1_no_divergence,8,,2026-12-22T15:59:54.618240+00:00,M_genitalium_rep2_HAlign4.stderr.log,M_genitalium_rep2_HAlign4.stdout.log,,,
+M_genitalium,2,FMAlign2,PASS,0,5.3498,135.57,35.77,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,f9c60d0724906a7f25d028faf1e8f2a6edd54c60714ce01aeaf8339a106537ad,4,2318835,4,581451,3404652,53619,0.975906826199,0.01536930885,3444816,26709,13455,FMAlign2_custom_MAFFT,8,,2026-12-22T16:00:01.348325+00:00,M_genitalium_rep2_FMAlign2.stderr.log,M_genitalium_rep2_FMAlign2.stdout.log,,,
+M_genitalium,2,MAFFT,PASS,0,277.837,781.648,4.461,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,54ad4a47d88d575cff0c0e53d09ff4eedbfa55c105e007f102a3f2a7324afd46,4,2318835,4,580543,3415579,39068,0.980570201805,0.011215936345,3448462,26698,6185,MAFFT_standalone,8,,2026-12-22T16:00:06.711218+00:00,M_genitalium_rep2_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+M_genitalium,3,HAlign4,PASS,0,9.2995,277.281,277.281,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,4519fd995b96f1824d3772ca32aee8c08f3a9cfa7571756cb750af740aed8d79,4,2318835,4,581175,3413991,44137,0.979048479374,0.012657403823,3448523,24927,9605,native_ultralong_V36S1_no_divergence,8,,2026-12-22T16:04:25.281561+00:00,M_genitalium_rep3_HAlign4.stderr.log,M_genitalium_rep3_HAlign4.stdout.log,,,
+M_genitalium,3,FMAlign2,PASS,0,5.3351,136.145,36.164,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,f9c60d0724906a7f25d028faf1e8f2a6edd54c60714ce01aeaf8339a106537ad,4,2318835,4,581451,3404652,53619,0.975906826199,0.01536930885,3444816,26709,13455,FMAlign2_custom_MAFFT,8,,2026-12-22T16:04:32.123697+00:00,M_genitalium_rep3_FMAlign2.stderr.log,M_genitalium_rep3_FMAlign2.stdout.log,,,
+M_genitalium,3,MAFFT,PASS,0,287.134,786.105,4.539,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc,54ad4a47d88d575cff0c0e53d09ff4eedbfa55c105e007f102a3f2a7324afd46,4,2318835,4,580543,3415579,39068,0.980570201805,0.011215936345,3448462,26698,6185,MAFFT_standalone,8,,2026-12-22T16:04:37.470374+00:00,M_genitalium_rep3_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+S_pneumoniae,1,HAlign4,PASS,0,54.9399,1008.293,1008.293,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,80586711087973ff5487e41ad9ec7ac0020c7ccaf20b8296396d28e310d86172,4,8642088,4,2878586,6576099,8347224,0.380748221523,0.483294228486,10800357,101292,4122966,native_ultralong_V36S1_no_divergence,8,,2026-12-22T16:09:03.376291+00:00,S_pneumoniae_rep1_HAlign4.stderr.log,S_pneumoniae_rep1_HAlign4.stdout.log,,,
+S_pneumoniae,1,FMAlign2,PASS,0,186.8164,2817.207,146.738,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:14:48.169658+00:00,S_pneumoniae_FMAlign2_rep1.stderr.log,S_pneumoniae_FMAlign2_rep1.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+S_pneumoniae,1,MAFFT,PASS,0,1372.2496,625.516,4.555,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,55dd2ac56657cdeaad99f4641095947cddd1251183791e5c666264ae7f56fce4,4,8642088,4,2748899,7684004,6654749,0.465883735027,0.403479659796,11126605,230453,3212148,MAFFT_standalone,8,,2026-12-22T16:10:32.875803+00:00,S_pneumoniae_rep1_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+S_pneumoniae,2,HAlign4,PASS,0,56.6812,1009.148,1009.148,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,80586711087973ff5487e41ad9ec7ac0020c7ccaf20b8296396d28e310d86172,4,8642088,4,2878586,6576099,8347224,0.380748221523,0.483294228486,10800357,101292,4122966,native_ultralong_V36S1_no_divergence,8,,2026-12-22T16:31:42.520942+00:00,S_pneumoniae_rep2_HAlign4.stderr.log,S_pneumoniae_rep2_HAlign4.stdout.log,,,
+S_pneumoniae,2,FMAlign2,PASS,0,178.0366,2428.434,136.094,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:17:40.203700+00:00,S_pneumoniae_FMAlign2_rep2.stderr.log,S_pneumoniae_FMAlign2_rep2.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+S_pneumoniae,2,MAFFT,PASS,0,1372.7916,616.594,4.434,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,55dd2ac56657cdeaad99f4641095947cddd1251183791e5c666264ae7f56fce4,4,8642088,4,2748899,7684004,6654749,0.465883735027,0.403479659796,11126605,230453,3212148,MAFFT_standalone,8,,2026-12-22T16:33:13.290585+00:00,S_pneumoniae_rep2_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+S_pneumoniae,3,HAlign4,PASS,0,58.1793,1009.078,1009.078,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,80586711087973ff5487e41ad9ec7ac0020c7ccaf20b8296396d28e310d86172,4,8642088,4,2878586,6576099,8347224,0.380748221523,0.483294228486,10800357,101292,4122966,native_ultralong_V36S1_no_divergence,8,,2026-12-22T16:54:20.981589+00:00,S_pneumoniae_rep3_HAlign4.stderr.log,S_pneumoniae_rep3_HAlign4.stdout.log,,,
+S_pneumoniae,3,FMAlign2,PASS,0,173.2785,2400.648,147.562,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:20:25.930798+00:00,S_pneumoniae_FMAlign2_rep3.stderr.log,S_pneumoniae_FMAlign2_rep3.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+S_pneumoniae,3,MAFFT,PASS,0,1361.1328,673.605,4.504,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,55dd2ac56657cdeaad99f4641095947cddd1251183791e5c666264ae7f56fce4,4,8642088,4,2748899,7684004,6654749,0.465883735027,0.403479659796,11126605,230453,3212148,MAFFT_standalone,8,,2026-12-22T16:55:54.007134+00:00,S_pneumoniae_rep3_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+E_coli,1,HAlign4,PASS,0,182.2877,2087.27,2087.27,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,7b225506c53081403212ad749c66c5101471877a6db51a004e82ec0d7a63f485,4,18533783,4,5644298,19673028,10664127,0.580911567745,0.314893809646,25056912,103641,5280243,native_ultralong_V36S1_no_divergence,8,,2026-12-22T17:16:53.528919+00:00,E_coli_rep1_HAlign4.stderr.log,E_coli_rep1_HAlign4.stdout.log,,,
+E_coli,1,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,60.332,2940.004,287.164,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"P     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+Making a distance matrix from msa.. 
+
+    0 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=1) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 2/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+disttbfast (nuc) Version 7.505
+alg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+",2026-12-22T20:45:43.703462+00:00,E_coli_FMAlign2_rep1.stderr.log,E_coli_FMAlign2_rep1.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+E_coli,1,MAFFT,PASS,0,3304.1173,1018.824,4.516,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,19995a4cf93313f3b5f35532c9486ddc527c0ec1554f73ee40970f40bd979fdf,4,18533783,4,5175005,22671210,6480296,0.730150985361,0.208704983538,26019055,215394,3132451,MAFFT_standalone,8,,2026-12-22T17:20:31.645804+00:00,E_coli_rep1_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+E_coli,2,HAlign4,PASS,0,186.6909,2087.75,2087.75,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,7b225506c53081403212ad749c66c5101471877a6db51a004e82ec0d7a63f485,4,18533783,4,5644298,19673028,10664127,0.580911567745,0.314893809646,25056912,103641,5280243,native_ultralong_V36S1_no_divergence,8,,2026-12-22T18:11:26.309167+00:00,E_coli_rep2_HAlign4.stderr.log,E_coli_rep2_HAlign4.stdout.log,,,
+E_coli,2,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,58.6922,2941.246,287.164,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"t, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+nthread = 1
+nthreadpair = 1
+nthreadtb = 1
+ppenalty_ex = 0
+stacksize: 8192 kb
+generating a scoring matrix for nucleotide (dist=200) ... done
+Gap Penalty = -1.53, +0.00, +0.00
+
+
+
+Making a distance matrix ..
+
+    1 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=0) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 1/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f",2026-12-22T20:46:39.138527+00:00,E_coli_FMAlign2_rep2.stderr.log,E_coli_FMAlign2_rep2.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+E_coli,2,MAFFT,PASS,0,3353.6988,1016.57,4.52,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,19995a4cf93313f3b5f35532c9486ddc527c0ec1554f73ee40970f40bd979fdf,4,18533783,4,5175005,22671210,6480296,0.730150985361,0.208704983538,26019055,215394,3132451,MAFFT_standalone,8,,2026-12-22T18:15:03.721969+00:00,E_coli_rep2_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,
+E_coli,3,HAlign4,PASS,0,190.8052,2086.715,2086.715,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,7b225506c53081403212ad749c66c5101471877a6db51a004e82ec0d7a63f485,4,18533783,4,5644298,19673028,10664127,0.580911567745,0.314893809646,25056912,103641,5280243,native_ultralong_V36S1_no_divergence,8,,2026-12-22T19:06:42.974467+00:00,E_coli_rep3_HAlign4.stderr.log,E_coli_rep3_HAlign4.stdout.log,,,
+E_coli,3,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,60.4661,2900.273,287.176,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"P     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+Making a distance matrix from msa.. 
+
+    0 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=1) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 2/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+disttbfast (nuc) Version 7.505
+alg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+",2026-12-22T20:47:32.968297+00:00,E_coli_FMAlign2_rep3.stderr.log,E_coli_FMAlign2_rep3.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,8192.0,512.0
+E_coli,3,MAFFT,PASS,0,3330.9276,1025.402,4.461,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,19995a4cf93313f3b5f35532c9486ddc527c0ec1554f73ee40970f40bd979fdf,4,18533783,4,5175005,22671210,6480296,0.730150985361,0.208704983538,26019055,215394,3132451,MAFFT_standalone,8,,2026-12-22T19:10:28.600947+00:00,E_coli_rep3_MAFFT.stderr.log,MAFFT_stdout_is_temporary_alignment_NOT_STORED,,,

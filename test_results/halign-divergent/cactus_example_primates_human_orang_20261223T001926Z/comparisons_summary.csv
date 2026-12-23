@@ -1,0 +1,4 @@
+stage,tool_a,tool_b,attempts,valid,f1_mean,f1_sd,jaccard_mean,jaccard_sd,links_a_mean,links_a_sd,links_b_mean,links_b_sd,shared_links_mean,shared_links_sd
+prefix_100000,Cactus,minimap2,3,0,,,,,,,,,,
+prefix_100000,HAlign4,Cactus,3,0,,,,,,,,,,
+prefix_100000,HAlign4,minimap2,3,3,0.95525705,0.0,0.914346491,0.0,95672.0,0.0,96917.0,0.0,91986.0,0.0

@@ -1,0 +1,14 @@
+{
+  "ambiguous_converted_to_N_or_U_T": 0,
+  "effective_sha256": "8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc",
+  "id_order_sha256": "62a764b20aa67f0cf39e5af4d8b7c7200b508e49af686a7089bc7df7aed07663",
+  "n_sequences": 4,
+  "raw_decompressed_sha256": "8fbcbdabd20da926a2e9ee52a32810e0cc59fda430e8a11142c2f7696ddb05bc",
+  "source": {
+    "kind": "file",
+    "member": "",
+    "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/M_genitalium.fasta",
+    "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+  },
+  "total_bases": 2318835
+}

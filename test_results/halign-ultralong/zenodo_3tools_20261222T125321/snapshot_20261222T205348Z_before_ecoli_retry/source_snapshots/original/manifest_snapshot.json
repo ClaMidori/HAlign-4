@@ -1,0 +1,35 @@
+{
+  "cases": {
+    "E_coli": {
+      "kind": "file",
+      "member": "",
+      "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/E_coli.fasta",
+      "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+    },
+    "M_genitalium": {
+      "kind": "file",
+      "member": "",
+      "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/M_genitalium.fasta",
+      "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+    },
+    "S_pneumoniae": {
+      "kind": "file",
+      "member": "",
+      "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/S_pneumoniae.fasta",
+      "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+    },
+    "VARV": {
+      "kind": "file",
+      "member": "",
+      "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/VARV.fasta",
+      "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+    }
+  },
+  "created_utc": "2026-12-22T15:48:40.755240+00:00",
+  "note": "Entradas locais dos benchmarks anteriores FAME/FMAlign2; nao presumir que vieram do ZIP Zenodo.",
+  "schema": "ultralong-3way-1.0",
+  "unresolved": {
+    "M_bovis": "NOT_FOUND_PENDING_LOCAL_SEARCH"
+  },
+  "zenodo_record": "https://zenodo.org/records/10435770"
+}

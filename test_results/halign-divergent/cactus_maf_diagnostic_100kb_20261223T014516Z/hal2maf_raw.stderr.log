@@ -1,0 +1,38 @@
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.statsAndLogging] Enabling realtime logging in Toil
+[2026-12-22T22:48:58-0300] [MainThread] [W] [toil.lib.humanize] Deprecated toil method.  Please use "toil.lib.conversions.human2bytes()" instead."
+[2026-12-22T22:48:58-0300] [MainThread] [W] [toil.lib.humanize] Deprecated toil method.  Please use "toil.lib.conversions.human2bytes()" instead."
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.statsAndLogging] Cactus Command: /home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf /home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw_maf_jobstore /home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/aligned.hal /home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw.maf.gz --refGenome A --noAncestors --outType raw --batchSystem single_machine --batchCores 2 --chunkSize 500000
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.statsAndLogging] Cactus Commit: 4c4d95b321d1c62fc9ad87207e2e8d2f8f3de065
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.statsAndLogging] Using default batch count of 1
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.lib.history] Recording workflow creation of 0f5b7556-7f0a-4a21-9865-5935893059be in file:/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw_maf_jobstore
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.lib.history] Workflow 0f5b7556-7f0a-4a21-9865-5935893059be is a run of /home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.common] Resolved Toil run paths: job store: file:/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw_maf_jobstore, work dir: /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63, coordination dir: /run/user/1000/toil/toilwf-8ae385b9cf7d595196c19369d0743c63
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.jobStores.abstractJobStore] Importing input file:///home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/aligned.hal...
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil] Running Toil version 9.6.0-6793fc7f112785e13a229691d6de23225e73339e on host Jarvis.
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.realtimeLogger] Starting real-time logging.
+[2026-12-22T22:48:58-0300] [MainThread] [I] [toil.leader] Issued job 'hal2maf_workflow' kind-hal2maf_workflow/instance-ulhyf_ol v1 with job batch system ID: 1 and disk: 2.0 Gi, memory: 2.0 Gi, cores: 1, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:00-0300] [MainThread] [I] [toil.leader] 1 jobs are running, 0 jobs are issued and waiting to run
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] Reading HAL file from job store to /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/c37f/f2c6/tmpf5ok9phw/aligned.hal
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] Computing range information
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:04.857720: Running the command: "halStats /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/c37f/f2c6/tmpf5ok9phw/aligned.hal --sequenceStats A"
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:04.863811: Successfully ran: "halStats /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/c37f/f2c6/tmpf5ok9phw/aligned.hal --sequenceStats A" in 0.0056 seconds and 12.7 Mi memory
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:04.863979: Running the command: "halStats /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/c37f/f2c6/tmpf5ok9phw/aligned.hal --tree"
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:04.868293: Successfully ran: "halStats /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/c37f/f2c6/tmpf5ok9phw/aligned.hal --tree" in 0.0039 seconds and 12.6 Mi memory
+[2026-12-22T22:49:04-0300] [MainThread] [I] [toil.leader] Issued job 'hal2maf_all' kind-hal2maf_all/instance-cpht4etm v1 with job batch system ID: 2 and disk: 2.0 Gi, memory: 2.0 Gi, cores: 1, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:05-0300] [Thread-4 (statsAndLoggingAggregator)] [W] [toil.statsAndLogging] Got message from job at time 12-22-2026 22:49:05: Job used more disk than requested. For CWL, consider increasing the outdirMin requirement, otherwise, consider increasing the disk requirement. Job 'hal2maf_ranges' kind-hal2maf_workflow/instance-ulhyf_ol v3 used 105.94% disk (172.0 KiB [176128B] used, 162.4 KiB [166259B] requested).
+[2026-12-22T22:49:11-0300] [MainThread] [I] [toil-rt] Setting batchSize to 1
+[2026-12-22T22:49:11-0300] [MainThread] [I] [toil.leader] Issued job 'hal2maf_batch' kind-hal2maf_batch/instance-6aqc9s92 v1 with job batch system ID: 3 and disk: 405.9 Ki, memory: 2.5 Gi, cores: 2, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil-rt] Reading HAL file from job store to /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/10fd/job/tmpnbhg4ko4/aligned.hal
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil-rt] First of 1 commands in parallel batch: set -eo pipefail && /usr/bin/time -vp hal2maf aligned.hal stdout --refGenome A --refSequence A --start 0 --length 100000 --maxBlockLen 10000 --noAncestors 2> 0.h2m.time | grep -v "^s	_MINIGRAPH_" | bgzip > raw_chunk_0.maf.gz
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:15.654419: Running the command: "bash -c set -eo pipefail && cat /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/10fd/job/tmpnbhg4ko4/hal2maf_cmds.txt | parallel -j 2 '{}'"
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil-rt] 2026-12-22 22:49:15.871762: Successfully ran: "bash -c 'set -eo pipefail && cat /tmp/toilwf-8ae385b9cf7d595196c19369d0743c63/10fd/job/tmpnbhg4ko4/hal2maf_cmds.txt | parallel -j 2 '"'"'{}'"'"''" in 0.2169 seconds and 20.2 Mi memory
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil-rt] Successfully ran hal2maf aligned.hal stdout --refGenome A --refSequence A --start 0 --length 100000 --maxBlockLen 10000 --noAncestors in time: 0.06 and memory: 14.8 Mi 
+[2026-12-22T22:49:15-0300] [MainThread] [I] [toil.leader] Issued job 'hal2maf_merge_all' kind-hal2maf_merge_all/instance-zjqpsito v1 with job batch system ID: 4 and disk: 162.4 Ki, memory: 2.0 Gi, cores: 1, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:22-0300] [MainThread] [I] [toil.leader] Issued job 'clean_jobstore_files' kind-clean_jobstore_files/instance-2osz4cfh v1 with job batch system ID: 5 and disk: 2.0 Gi, memory: 2.0 Gi, cores: 1, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:22-0300] [MainThread] [I] [toil.leader] Issued job 'export_file' kind-export_file/instance-psppk_r8 v1 with job batch system ID: 6 and disk: 2.0 Gi, memory: 2.0 Gi, cores: 1, accelerators: [], preemptible: False, walltime: 00-00:30:00
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.leader] Finished toil run successfully.
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.realtimeLogger] Stopping real-time logging server.
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.realtimeLogger] Joining real-time logging server thread.
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.lib.history] Workflow 0f5b7556-7f0a-4a21-9865-5935893059be stopped. Success: True
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.common] Successfully deleted the job store: FileJobStore(/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw_maf_jobstore)
+[2026-12-22T22:49:37-0300] [MainThread] [I] [toil.statsAndLogging] cactus-hal2maf has finished after 41.804600331990514 seconds

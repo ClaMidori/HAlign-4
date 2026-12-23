@@ -1,0 +1,37 @@
+Running: mafft --thread 1 ./temp_yujrarigsq/probe-vnjszvhghe/tiny.fasta > ./temp_yujrarigsq/probe-vnjszvhghe/aligned.fasta
+ 2> /dev/null
+cmd finished successfully.
+#############################################################
+#               FMAlign2 algorithm info                     #
+#-----------------------------------------------------------#
+# Mode: 32 bit                                              #
+# Thread: 8                                                 #
+# Minimum MEM length: 30                                    #
+# Sequence coverage: 1                                      #
+# Parallel align method: mafft --thread {thread} {input} > {output}
+#
+#############################################################
+#                   Reading Data...                         #
+#-----------------------------------------------------------#
+# /home/midori_torres/halign4_ultralong_scratch/VARV_20261222T125321_73123/input_canonical.fasta could be accessed#
+# Data Memory Usage: 0.71 MB                                #
+# Sequence Number: 4                                        #
+#-----------------------------------------------------------#
+#                    Finding MEM...                         #
+#-----------------------------------------------------------#
+# Minimal MEM length is set to 30                           #
+# Filter mode is set to accurate                            #
+# Minimal sequence coverage is set to 1.000000              #
+# Suffix construction time: 0.05 seconds                    #
+# Minimal cross sequence number: 4                          #
+# Sequence divide parts: 168                                #
+# MEM process time: 0.004 seconds.                          #
+#-----------------------------------------------------------#
+#                Parallel Aligning...                       #
+#-----------------------------------------------------------#
+# SW expand time: 0.01 seconds.                             #
+# Parallel align time: 1.10 seconds.                        #
+# Seq-profile time: 0.00 seconds.                           #
+#-----------------------------------------------------------#
+# FMAlign2 total time: 1.31 seconds.                        #
+#############################################################

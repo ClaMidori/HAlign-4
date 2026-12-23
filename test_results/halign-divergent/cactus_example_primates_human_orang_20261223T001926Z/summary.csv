@@ -1,0 +1,4 @@
+stage,tool,attempts,valid,seconds_mean,seconds_sd,peak_tree_rss_mib_mean,peak_tree_rss_mib_sd,sp_linear_raw_mean,sp_linear_raw_sd,sp_cost_raw_mean,sp_cost_raw_sd,sp_linear_per_observed_column_mean,sp_linear_per_observed_column_sd,sp_cost_per_observed_column_mean,sp_cost_per_observed_column_sd,reference_coverage_mean,reference_coverage_sd,query_coverage_mean,query_coverage_sd
+prefix_100000,Cactus,3,0,,,,,,,,,,,,,,,,
+prefix_100000,HAlign4,3,3,0.945633333,0.227211539,28.135333333,6.571135391,78538.0,0.0,21551.0,0.0,0.752798865,0.0,0.206569665,0.0,0.95672,0.0,0.95672,0.0
+prefix_100000,minimap2,3,3,0.540333333,0.234664448,122.704333333,207.954163364,85461.0,0.0,12682.0,0.0,0.84154087,0.0,0.124880604,0.0,0.96917,0.0,0.96917,0.0

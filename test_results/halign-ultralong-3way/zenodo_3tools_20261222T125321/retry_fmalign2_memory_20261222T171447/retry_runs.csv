@@ -1,0 +1,120 @@
+dataset,replicate,tool,status,exit_code,seconds,peak_tree_rss_mib,peak_direct_rss_mib,input_sha256,effective_sha256,output_sha256,input_sequences,input_bases,alignment_sequences,columns,sp_linear_match1_mismatch_minus1_gap_minus1,sp_cost_match0_mismatch1_gap2,sp_linear_per_pair_column,sp_cost_per_pair_column,pair_exact,pair_mismatch,pair_base_gap,backend,threads,error,run_started_utc,log_stderr,log_stdout,original_status,retry_min_available_mib,retry_max_rss_mib
+S_pneumoniae,1,FMAlign2,PASS,0,186.8164,2817.207,146.738,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:14:48.169658+00:00,S_pneumoniae_FMAlign2_rep1.stderr.log,S_pneumoniae_FMAlign2_rep1.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0
+S_pneumoniae,2,FMAlign2,PASS,0,178.0366,2428.434,136.094,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:17:40.203700+00:00,S_pneumoniae_FMAlign2_rep2.stderr.log,S_pneumoniae_FMAlign2_rep2.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0
+S_pneumoniae,3,FMAlign2,PASS,0,173.2785,2400.648,147.562,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69,38fc78fdc1bf6045a4a5c83deea0598c7dd8d7f28f7684bbb2fd78519fce18df,4,8642088,4,2443628,9929409,3641644,0.677231354363,0.248376866964,11871227,241992,1699826,FMAlign2_custom_MAFFT,8,,2026-12-22T20:20:25.930798+00:00,S_pneumoniae_FMAlign2_rep3.stderr.log,S_pneumoniae_FMAlign2_rep3.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0
+E_coli,1,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,60.332,2940.004,287.164,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"P     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+Making a distance matrix from msa.. 
+
+    0 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=1) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 2/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+disttbfast (nuc) Version 7.505
+alg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+",2026-12-22T20:45:43.703462+00:00,E_coli_FMAlign2_rep1.stderr.log,E_coli_FMAlign2_rep1.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0
+E_coli,2,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,58.6922,2941.246,287.164,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"t, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+nthread = 1
+nthreadpair = 1
+nthreadtb = 1
+ppenalty_ex = 0
+stacksize: 8192 kb
+generating a scoring matrix for nucleotide (dist=200) ... done
+Gap Penalty = -1.53, +0.00, +0.00
+
+
+
+Making a distance matrix ..
+
+    1 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=0) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 1/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f",2026-12-22T20:46:39.138527+00:00,E_coli_FMAlign2_rep2.stderr.log,E_coli_FMAlign2_rep2.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0
+E_coli,3,FMAlign2,FAIL_LOW_AVAILABLE_MEMORY,-9,60.4661,2900.273,287.176,c6e273fd401384dfc965edd4370575bbfaae8afa1d53b1829a547009e9f0b0a9,7d7f5dcc0af983a198c4c992b6633edb28cdb3477ac4e1aab3dba07840b137ad,,4,18533783,,,,,,,,,,FMAlign2_custom_MAFFT,8,"P     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+Making a distance matrix from msa.. 
+
+    0 / 4 (thread    0)
+done.
+
+Constructing a UPGMA tree (efffree=1) ... 
+
+    0 / 4
+done.
+
+Progressive alignment 2/2... 
+
+STEP     1 / 3 (thread    0) f
+STEP     2 / 3 (thread    0) f
+STEP     3 / 3 (thread    0) f
+done.
+
+disttbfast (nuc) Version 7.505
+alg=A, model=DNA200 (2), 1.53 (4.59), -0.00 (-0.00), noshift, amax=0.0
+1 thread(s)
+
+
+Strategy:
+ FFT-NS-2 (Fast but rough)
+ Progressive method (guide trees were built 2 times.)
+
+If unsure which option to use, try 'mafft --auto input > output'.
+For more information, see 'mafft --help', 'mafft --man' and the mafft page.
+
+The default gap scoring scheme has been changed in version 7.110 (2013 Oct).
+It tends to insert more gaps into gap-rich regions than previous versions.
+To disable this change, add the --leavegappyregion option.
+
+",2026-12-22T20:47:32.968297+00:00,E_coli_FMAlign2_rep3.stderr.log,E_coli_FMAlign2_rep3.stdout.log,FAIL_LOW_AVAILABLE_MEMORY,512.0,8192.0

@@ -1,0 +1,680 @@
+HALIGN4_GLOBAL_OFFSETS_NATIVE	mode=ENABLED	rescue=1	override=NONE
+HALIGN4_GLOBAL_OFFSETS	read=VARV_02	unique_matches=705	mode=CANDIDATE_ONLY
+HALIGN4_GLOBAL_OFFSETS	read=VARV_03	unique_matches=723	mode=CANDIDATE_ONLY
+HALIGN4_GLOBAL_OFFSETS	read=VARV_04	unique_matches=707	mode=CANDIDATE_ONLY
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=1	ref_local_from=0	ref_local_to=5000	ref_local_mid=2500	rows=4	cap=100000000	cells=141790741
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=0	query_local_to=4793	anchors_in_block=4146	quarters=821,1123,1108,1094	nearest_ref_local=2500	nearest_query_local=2294	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=0	query_local_to=4793	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=0	query_local_to=4861	anchors_in_block=4213	quarters=856,1134,1110,1113	nearest_ref_local=2500	nearest_query_local=2362	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=0	query_local_to=4861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=0	query_local_to=4792	anchors_in_block=4205	quarters=856,1134,1110,1105	nearest_ref_local=2500	nearest_query_local=2293	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=0	query_local_to=4792	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_02	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=-206	delta_right=-206	query_cut_local=2294	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_03	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=-138	delta_right=-138	query_cut_local=2362	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_04	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=-207	delta_right=-207	query_cut_local=2293	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=1	ref_cut_local=2500	left_estimated_cells=33467136	right_estimated_cells=37477503	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=1	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=1	ref_cut_local=2566	ref_cut_global=2566	left_cells=35364174	right_cells=35524233	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_02	query_cut_local=2360	query_cut_global=2360
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_03	query_cut_local=2428	query_cut_global=2428
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=1	read_id=VARV_04	query_cut_local=2359	query_cut_global=2359
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=1	cap=100000000	rows=4	bases=19446	max_row=5000	cells=141790741
+PR3D4D5C_WORK_CAP	window=1	block=1	decision=PRIVATE	estimated_cells=141790741
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=2	ref_local_from=5000	ref_local_to=10000	ref_local_mid=7500	rows=4	cap=100000000	cells=149970001
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=4793	query_local_to=9792	anchors_in_block=4446	quarters=1160,1125,1026,1135	nearest_ref_local=7501	nearest_query_local=7293	nearest_mid_distance=1
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=4793	query_local_to=9792	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=4861	query_local_to=9861	anchors_in_block=4511	quarters=1162,1136,1057,1156	nearest_ref_local=7501	nearest_query_local=7362	nearest_mid_distance=1
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=4861	query_local_to=9861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=4792	query_local_to=9791	anchors_in_block=4447	quarters=1149,1125,1057,1116	nearest_ref_local=7501	nearest_query_local=7292	nearest_mid_distance=1
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=4792	query_local_to=9791	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_02	lane=primary	ref_cut_local=7500	left_ref=7498	right_ref=7501	left_distance=2	right_distance=1	delta_left=-208	delta_right=-208	query_cut_local=7292	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_03	lane=primary	ref_cut_local=7500	left_ref=7498	right_ref=7501	left_distance=2	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=7361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_04	lane=primary	ref_cut_local=7500	left_ref=7498	right_ref=7501	left_distance=2	right_distance=1	delta_left=-209	delta_right=-209	query_cut_local=7291	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=2	ref_cut_local=7500	left_estimated_cells=37485001	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=2	candidates=256	geometry_ok=254	budget_ok=254	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=2	ref_cut_local=7500	ref_cut_global=7500	left_cells=37485001	right_cells=37500000	bracket_sum=9
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_02	query_cut_local=7292	query_cut_global=7292
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_03	query_cut_local=7361	query_cut_global=7361
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=2	read_id=VARV_04	query_cut_local=7291	query_cut_global=7291
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=2	cap=100000000	rows=4	bases=19998	max_row=5000	cells=149970001
+PR3D4D5C_WORK_CAP	window=1	block=2	decision=PRIVATE	estimated_cells=149970001
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=3	ref_local_from=10000	ref_local_to=15000	ref_local_mid=12500	rows=4	cap=100000000	cells=149730045
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=9792	query_local_to=14777	anchors_in_block=4502	quarters=1139,1136,1137,1090	nearest_ref_local=12500	nearest_query_local=12292	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=9792	query_local_to=14777	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=9861	query_local_to=14861	anchors_in_block=4580	quarters=1156,1140,1178,1106	nearest_ref_local=12500	nearest_query_local=12361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=9861	query_local_to=14861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=9791	query_local_to=14788	anchors_in_block=4544	quarters=1143,1127,1168,1106	nearest_ref_local=12500	nearest_query_local=12291	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=9791	query_local_to=14788	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_02	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=-208	delta_right=-208	query_cut_local=12292	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_03	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=12361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_04	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=-209	delta_right=-209	query_cut_local=12291	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=3	ref_cut_local=12500	left_estimated_cells=37500000	right_estimated_cells=37365045	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=3	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=3	ref_cut_local=12495	ref_cut_global=12495	left_cells=37350150	right_cells=37514925	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_02	query_cut_local=12287	query_cut_global=12287
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_03	query_cut_local=12356	query_cut_global=12356
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=3	read_id=VARV_04	query_cut_local=12286	query_cut_global=12286
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=3	cap=100000000	rows=4	bases=19982	max_row=5000	cells=149730045
+PR3D4D5C_WORK_CAP	window=1	block=3	decision=PRIVATE	estimated_cells=149730045
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=4	ref_local_from=15000	ref_local_to=20000	ref_local_mid=17500	rows=4	cap=100000000	cells=150075000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=14777	query_local_to=19782	anchors_in_block=4476	quarters=1122,1130,1096,1128	nearest_ref_local=17500	nearest_query_local=17282	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=14777	query_local_to=19782	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=14861	query_local_to=19861	anchors_in_block=4508	quarters=1123,1141,1107,1137	nearest_ref_local=17500	nearest_query_local=17361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=14861	query_local_to=19861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=14788	query_local_to=19788	anchors_in_block=4479	quarters=1112,1130,1107,1130	nearest_ref_local=17500	nearest_query_local=17288	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=14788	query_local_to=19788	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_02	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=-218	delta_right=-218	query_cut_local=17282	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_03	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=17361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_04	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=-212	delta_right=-212	query_cut_local=17288	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=4	ref_cut_local=17500	left_estimated_cells=37537500	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=4	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=4	ref_cut_local=17495	ref_cut_global=17495	left_cells=37387575	right_cells=37650150	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_02	query_cut_local=17277	query_cut_global=17277
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_03	query_cut_local=17356	query_cut_global=17356
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=4	read_id=VARV_04	query_cut_local=17283	query_cut_global=17283
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=4	cap=100000000	rows=4	bases=20005	max_row=5005	cells=150075000
+PR3D4D5C_WORK_CAP	window=1	block=4	decision=PRIVATE	estimated_cells=150075000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=5	ref_local_from=20000	ref_local_to=24999	ref_local_mid=22499	rows=4	cap=100000000	cells=152376000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=19782	query_local_to=24871	anchors_in_block=4504	quarters=1062,1140,1156,1146	nearest_ref_local=22499	nearest_query_local=22371	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=19782	query_local_to=24871	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=19861	query_local_to=24860	anchors_in_block=4550	quarters=1083,1151,1163,1153	nearest_ref_local=22499	nearest_query_local=22360	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=19861	query_local_to=24860	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=19788	query_local_to=24859	anchors_in_block=4528	quarters=1072,1151,1152,1153	nearest_ref_local=22499	nearest_query_local=22359	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=19788	query_local_to=24859	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_02	lane=primary	ref_cut_local=22499	left_ref=22499	right_ref=22500	left_distance=0	right_distance=1	delta_left=-128	delta_right=-128	query_cut_local=22371	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_03	lane=primary	ref_cut_local=22499	left_ref=22499	right_ref=22500	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=22360	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_04	lane=primary	ref_cut_local=22499	left_ref=22499	right_ref=22500	left_distance=0	right_distance=1	delta_left=-140	delta_right=-140	query_cut_local=22359	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=5	ref_cut_local=22499	left_estimated_cells=38691000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=5	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=5	ref_cut_local=22482	ref_cut_global=22482	left_cells=38174676	right_cells=38011734	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_02	query_cut_local=22354	query_cut_global=22354
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_03	query_cut_local=22343	query_cut_global=22343
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=5	read_id=VARV_04	query_cut_local=22342	query_cut_global=22342
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=5	cap=100000000	rows=4	bases=20158	max_row=5089	cells=152376000
+PR3D4D5C_WORK_CAP	window=1	block=5	decision=PRIVATE	estimated_cells=152376000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=6	ref_local_from=24999	ref_local_to=30000	ref_local_mid=27499	rows=4	cap=100000000	cells=150060006
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=24871	query_local_to=29872	anchors_in_block=4559	quarters=1127,1109,1148,1175	nearest_ref_local=27499	nearest_query_local=27371	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=24871	query_local_to=29872	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=24860	query_local_to=29861	anchors_in_block=4618	quarters=1138,1144,1160,1176	nearest_ref_local=27499	nearest_query_local=27360	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=24860	query_local_to=29861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=24859	query_local_to=29860	anchors_in_block=4574	quarters=1138,1111,1149,1176	nearest_ref_local=27499	nearest_query_local=27359	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=24859	query_local_to=29860	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_02	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=-128	delta_right=-128	query_cut_local=27371	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_03	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=27360	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_04	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=-140	delta_right=-140	query_cut_local=27359	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=6	ref_cut_local=27499	left_estimated_cells=37500000	right_estimated_cells=37530006	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=6	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=6	ref_cut_local=27502	ref_cut_global=27502	left_cells=37590054	right_cells=37440024	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_02	query_cut_local=27374	query_cut_global=27374
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_03	query_cut_local=27363	query_cut_global=27363
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=6	read_id=VARV_04	query_cut_local=27362	query_cut_global=27362
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=6	cap=100000000	rows=4	bases=20004	max_row=5001	cells=150060006
+PR3D4D5C_WORK_CAP	window=1	block=6	decision=PRIVATE	estimated_cells=150060006
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=7	ref_local_from=30000	ref_local_to=35000	ref_local_mid=32500	rows=4	cap=100000000	cells=150030001
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=29872	query_local_to=34873	anchors_in_block=4590	quarters=1126,1149,1184,1131	nearest_ref_local=32500	nearest_query_local=32373	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=29872	query_local_to=34873	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=29861	query_local_to=34861	anchors_in_block=4622	quarters=1148,1149,1184,1141	nearest_ref_local=32500	nearest_query_local=32361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=29861	query_local_to=34861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=29860	query_local_to=34861	anchors_in_block=4579	quarters=1127,1137,1184,1131	nearest_ref_local=32500	nearest_query_local=32361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=29860	query_local_to=34861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_02	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=-127	delta_right=-127	query_cut_local=32373	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_03	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=32361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_04	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=32361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=7	ref_cut_local=32500	left_estimated_cells=37515001	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=7	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=7	ref_cut_local=32503	ref_cut_global=32503	left_cells=37605073	right_cells=37410054	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_02	query_cut_local=32376	query_cut_global=32376
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_03	query_cut_local=32364	query_cut_global=32364
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=7	read_id=VARV_04	query_cut_local=32364	query_cut_global=32364
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=7	cap=100000000	rows=4	bases=20002	max_row=5001	cells=150030001
+PR3D4D5C_WORK_CAP	window=1	block=7	decision=PRIVATE	estimated_cells=150030001
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=8	ref_local_from=35000	ref_local_to=40000	ref_local_mid=37500	rows=4	cap=100000000	cells=150105006
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=34873	query_local_to=39874	anchors_in_block=4540	quarters=1142,1134,1144,1120	nearest_ref_local=37500	nearest_query_local=37373	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=34873	query_local_to=39874	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=34861	query_local_to=39861	anchors_in_block=4562	quarters=1142,1134,1145,1141	nearest_ref_local=37500	nearest_query_local=37361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=34861	query_local_to=39861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=34861	query_local_to=39867	anchors_in_block=4546	quarters=1142,1134,1145,1125	nearest_ref_local=37500	nearest_query_local=37361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=34861	query_local_to=39867	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_02	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=-127	delta_right=-127	query_cut_local=37373	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_03	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=37361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_04	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=37361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=8	ref_cut_local=37500	left_estimated_cells=37500000	right_estimated_cells=37552506	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=8	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=8	ref_cut_local=37501	ref_cut_global=37501	left_cells=37530006	right_cells=37522491	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_02	query_cut_local=37374	query_cut_global=37374
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_03	query_cut_local=37362	query_cut_global=37362
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=8	read_id=VARV_04	query_cut_local=37362	query_cut_global=37362
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=8	cap=100000000	rows=4	bases=20007	max_row=5006	cells=150105006
+PR3D4D5C_WORK_CAP	window=1	block=8	decision=PRIVATE	estimated_cells=150105006
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=9	ref_local_from=40000	ref_local_to=45000	ref_local_mid=42500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=39874	query_local_to=44874	anchors_in_block=4636	quarters=1164,1178,1134,1160	nearest_ref_local=42500	nearest_query_local=42374	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=39874	query_local_to=44874	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=39861	query_local_to=44861	anchors_in_block=4636	quarters=1164,1178,1134,1160	nearest_ref_local=42500	nearest_query_local=42361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=39861	query_local_to=44861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=39867	query_local_to=44867	anchors_in_block=4625	quarters=1164,1178,1123,1160	nearest_ref_local=42500	nearest_query_local=42367	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=39867	query_local_to=44867	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_02	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=-126	delta_right=-126	query_cut_local=42374	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_03	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=42361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_04	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=-133	delta_right=-133	query_cut_local=42367	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=9	ref_cut_local=42500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=9	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=9	ref_cut_local=42500	ref_cut_global=42500	left_cells=37500000	right_cells=37500000	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_02	query_cut_local=42374	query_cut_global=42374
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_03	query_cut_local=42361	query_cut_global=42361
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=9	read_id=VARV_04	query_cut_local=42367	query_cut_global=42367
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=9	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=1	block=9	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=10	ref_local_from=45000	ref_local_to=50000	ref_local_mid=47500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=44874	query_local_to=49874	anchors_in_block=4637	quarters=1159,1163,1147,1168	nearest_ref_local=47500	nearest_query_local=47374	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=44874	query_local_to=49874	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=44861	query_local_to=49861	anchors_in_block=4659	quarters=1159,1174,1158,1168	nearest_ref_local=47500	nearest_query_local=47361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=44861	query_local_to=49861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=44867	query_local_to=49867	anchors_in_block=4647	quarters=1159,1162,1158,1168	nearest_ref_local=47500	nearest_query_local=47367	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=44867	query_local_to=49867	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_02	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47502	left_distance=0	right_distance=2	delta_left=-126	delta_right=-126	query_cut_local=47374	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_03	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47502	left_distance=0	right_distance=2	delta_left=-139	delta_right=-139	query_cut_local=47361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_04	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47502	left_distance=0	right_distance=2	delta_left=-133	delta_right=-133	query_cut_local=47367	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=10	ref_cut_local=47500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=10	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=10	ref_cut_local=47496	ref_cut_global=47496	left_cells=37380096	right_cells=37620096	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_02	query_cut_local=47370	query_cut_global=47370
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_03	query_cut_local=47357	query_cut_global=47357
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=10	read_id=VARV_04	query_cut_local=47363	query_cut_global=47363
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=10	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=1	block=10	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=11	ref_local_from=50000	ref_local_to=55000	ref_local_mid=52500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=49874	query_local_to=54874	anchors_in_block=4558	quarters=1111,1128,1165,1154	nearest_ref_local=52500	nearest_query_local=52374	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=49874	query_local_to=54874	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=49861	query_local_to=54861	anchors_in_block=4614	quarters=1134,1140,1165,1175	nearest_ref_local=52500	nearest_query_local=52361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=49861	query_local_to=54861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=49867	query_local_to=54867	anchors_in_block=4559	quarters=1122,1129,1154,1154	nearest_ref_local=52500	nearest_query_local=52367	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=49867	query_local_to=54867	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_02	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=-126	delta_right=-126	query_cut_local=52374	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_03	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=52361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_04	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=-133	delta_right=-133	query_cut_local=52367	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=11	ref_cut_local=52500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=11	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=11	ref_cut_local=52498	ref_cut_global=52498	left_cells=37440024	right_cells=37560024	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_02	query_cut_local=52372	query_cut_global=52372
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_03	query_cut_local=52359	query_cut_global=52359
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=11	read_id=VARV_04	query_cut_local=52365	query_cut_global=52365
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=11	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=1	block=11	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=12	ref_local_from=55000	ref_local_to=60000	ref_local_mid=57500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=54874	query_local_to=59874	anchors_in_block=4592	quarters=1158,1137,1162,1135	nearest_ref_local=57500	nearest_query_local=57374	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=54874	query_local_to=59874	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=54861	query_local_to=59861	anchors_in_block=4608	quarters=1158,1150,1162,1138	nearest_ref_local=57500	nearest_query_local=57361	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=54861	query_local_to=59861	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=54867	query_local_to=59867	anchors_in_block=4594	quarters=1158,1139,1162,1135	nearest_ref_local=57500	nearest_query_local=57367	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=12	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=54867	query_local_to=59867	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_02	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=-126	delta_right=-126	query_cut_local=57374	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_03	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=57361	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_04	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=-133	delta_right=-133	query_cut_local=57367	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=12	ref_cut_local=57500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=12	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=12	ref_cut_local=57501	ref_cut_global=57501	left_cells=37530006	right_cells=37470006	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_02	query_cut_local=57375	query_cut_global=57375
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_03	query_cut_local=57362	query_cut_global=57362
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=12	read_id=VARV_04	query_cut_local=57368	query_cut_global=57368
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=12	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=1	block=12	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=1	block=13	ref_local_from=60000	ref_local_to=65536	ref_local_mid=62768	rows=4	cap=100000000	cells=183883776
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=59874	query_local_to=65410	anchors_in_block=4992	quarters=1263,1243,1261,1225	nearest_ref_local=62768	nearest_query_local=62642	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=59874	query_local_to=65410	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=59861	query_local_to=65397	anchors_in_block=5018	quarters=1264,1243,1275,1236	nearest_ref_local=62768	nearest_query_local=62629	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=59861	query_local_to=65397	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=59867	query_local_to=65403	anchors_in_block=4996	quarters=1263,1243,1263,1227	nearest_ref_local=62768	nearest_query_local=62635	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=1	block=13	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=59867	query_local_to=65403	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_02	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=-126	delta_right=-126	query_cut_local=62642	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_03	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=-139	delta_right=-139	query_cut_local=62629	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_04	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=-133	delta_right=-133	query_cut_local=62635	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=1	block=13	ref_cut_local=62768	left_estimated_cells=45970944	right_estimated_cells=45970944	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=1	block=13	candidates=256	geometry_ok=256	budget_ok=241	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=1	block=13	ref_cut_local=62769	ref_cut_global=62769	left_cells=46004166	right_cells=45937734	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_02	query_cut_local=62643	query_cut_global=62643
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_03	query_cut_local=62630	query_cut_global=62630
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=1	block=13	read_id=VARV_04	query_cut_local=62636	query_cut_global=62636
+PR3D4D5D_TRACE	phase=BEFORE	window=1	block=13	cap=100000000	rows=4	bases=22144	max_row=5536	cells=183883776
+PR3D4D5C_WORK_CAP	window=1	block=13	decision=PRIVATE	estimated_cells=183883776
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=1	ref_local_from=0	ref_local_to=5000	ref_local_mid=2500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=0	query_local_to=5000	anchors_in_block=4688	quarters=1160,1165,1177,1186	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=0	query_local_to=5000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=0	query_local_to=5000	anchors_in_block=4720	quarters=1169,1186,1178,1187	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=0	query_local_to=5000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=0	query_local_to=5000	anchors_in_block=4678	quarters=1169,1165,1167,1177	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=0	query_local_to=5000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_02	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_03	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_04	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=1	ref_cut_local=2500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=1	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=1	ref_cut_local=2500	ref_cut_global=68036	left_cells=37500000	right_cells=37500000	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_02	query_cut_local=2500	query_cut_global=67910
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_03	query_cut_local=2500	query_cut_global=67897
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=1	read_id=VARV_04	query_cut_local=2500	query_cut_global=67903
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=1	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=1	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=2	ref_local_from=5000	ref_local_to=10000	ref_local_mid=7500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=5000	query_local_to=10000	anchors_in_block=4621	quarters=1154,1137,1185,1145	nearest_ref_local=7500	nearest_query_local=7500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=5000	query_local_to=10000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=5000	query_local_to=10000	anchors_in_block=4656	quarters=1166,1148,1185,1157	nearest_ref_local=7500	nearest_query_local=7500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=5000	query_local_to=10000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=5000	query_local_to=10000	anchors_in_block=4623	quarters=1166,1137,1185,1135	nearest_ref_local=7500	nearest_query_local=7500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=5000	query_local_to=10000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_02	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=7500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_03	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=7500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_04	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=7500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=2	ref_cut_local=7500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=2	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=2	ref_cut_local=7495	ref_cut_global=73031	left_cells=37350150	right_cells=37650150	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_02	query_cut_local=7495	query_cut_global=72905
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_03	query_cut_local=7495	query_cut_global=72892
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=2	read_id=VARV_04	query_cut_local=7495	query_cut_global=72898
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=2	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=2	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=3	ref_local_from=10000	ref_local_to=15000	ref_local_mid=12500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=10000	query_local_to=15000	anchors_in_block=4702	quarters=1153,1196,1174,1179	nearest_ref_local=12500	nearest_query_local=12500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=10000	query_local_to=15000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=10000	query_local_to=15000	anchors_in_block=4746	quarters=1174,1197,1175,1200	nearest_ref_local=12500	nearest_query_local=12500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=10000	query_local_to=15000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=10000	query_local_to=15000	anchors_in_block=4711	quarters=1163,1185,1174,1189	nearest_ref_local=12500	nearest_query_local=12500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=10000	query_local_to=15000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_02	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=12500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_03	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=12500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_04	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=12500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=3	ref_cut_local=12500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=3	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=3	ref_cut_local=12502	ref_cut_global=78038	left_cells=37560024	right_cells=37440024	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_02	query_cut_local=12502	query_cut_global=77912
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_03	query_cut_local=12502	query_cut_global=77899
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=3	read_id=VARV_04	query_cut_local=12502	query_cut_global=77905
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=3	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=3	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=4	ref_local_from=15000	ref_local_to=20000	ref_local_mid=17500	rows=4	cap=100000000	cells=150090000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=15000	query_local_to=20000	anchors_in_block=4595	quarters=1175,1155,1124,1141	nearest_ref_local=17500	nearest_query_local=17500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=15000	query_local_to=20000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=15000	query_local_to=20000	anchors_in_block=4644	quarters=1186,1158,1147,1153	nearest_ref_local=17500	nearest_query_local=17500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=15000	query_local_to=20000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=15000	query_local_to=20006	anchors_in_block=4621	quarters=1175,1158,1136,1152	nearest_ref_local=17500	nearest_query_local=17500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=15000	query_local_to=20006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_02	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=17500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_03	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=17500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_04	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=17500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=4	ref_cut_local=17500	left_estimated_cells=37500000	right_estimated_cells=37545000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=4	candidates=256	geometry_ok=255	budget_ok=255	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=4	ref_cut_local=17500	ref_cut_global=83036	left_cells=37500000	right_cells=37545000	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_02	query_cut_local=17500	query_cut_global=82910
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_03	query_cut_local=17500	query_cut_global=82897
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=4	read_id=VARV_04	query_cut_local=17500	query_cut_global=82903
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=4	cap=100000000	rows=4	bases=20006	max_row=5006	cells=150090000
+PR3D4D5C_WORK_CAP	window=2	block=4	decision=PRIVATE	estimated_cells=150090000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=5	ref_local_from=20000	ref_local_to=25000	ref_local_mid=22500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=20000	query_local_to=25000	anchors_in_block=4607	quarters=1134,1182,1130,1161	nearest_ref_local=22500	nearest_query_local=22500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=20000	query_local_to=25000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=20000	query_local_to=25000	anchors_in_block=4640	quarters=1156,1182,1141,1161	nearest_ref_local=22500	nearest_query_local=22500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=20000	query_local_to=25000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=20006	query_local_to=25006	anchors_in_block=4618	quarters=1145,1182,1141,1150	nearest_ref_local=22500	nearest_query_local=22506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=20006	query_local_to=25006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_02	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=22500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_03	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=22500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_04	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=22506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=5	ref_cut_local=22500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=5	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=5	ref_cut_local=22502	ref_cut_global=88038	left_cells=37560024	right_cells=37440024	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_02	query_cut_local=22502	query_cut_global=87912
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_03	query_cut_local=22502	query_cut_global=87899
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=5	read_id=VARV_04	query_cut_local=22508	query_cut_global=87911
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=5	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=5	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=6	ref_local_from=25000	ref_local_to=29999	ref_local_mid=27499	rows=4	cap=100000000	cells=149940006
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=25000	query_local_to=29999	anchors_in_block=4643	quarters=1169,1166,1127,1181	nearest_ref_local=27499	nearest_query_local=27499	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=25000	query_local_to=29999	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=25000	query_local_to=29999	anchors_in_block=4675	quarters=1170,1166,1147,1192	nearest_ref_local=27499	nearest_query_local=27499	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=25000	query_local_to=29999	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=25006	query_local_to=30005	anchors_in_block=4663	quarters=1170,1166,1146,1181	nearest_ref_local=27499	nearest_query_local=27505	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=25006	query_local_to=30005	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_02	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=27499	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_03	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=27499	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_04	lane=primary	ref_cut_local=27499	left_ref=27499	right_ref=27500	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=27505	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=6	ref_cut_local=27499	left_estimated_cells=37470006	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=6	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=6	ref_cut_local=27503	ref_cut_global=93039	left_cells=37590054	right_cells=37380096	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_02	query_cut_local=27503	query_cut_global=92913
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_03	query_cut_local=27503	query_cut_global=92900
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=6	read_id=VARV_04	query_cut_local=27509	query_cut_global=92912
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=6	cap=100000000	rows=4	bases=19996	max_row=4999	cells=149940006
+PR3D4D5C_WORK_CAP	window=2	block=6	decision=PRIVATE	estimated_cells=149940006
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=7	ref_local_from=29999	ref_local_to=35000	ref_local_mid=32499	rows=4	cap=100000000	cells=150060006
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=29999	query_local_to=35000	anchors_in_block=4625	quarters=1134,1160,1153,1178	nearest_ref_local=32499	nearest_query_local=32499	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=29999	query_local_to=35000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=29999	query_local_to=35000	anchors_in_block=4668	quarters=1156,1170,1164,1178	nearest_ref_local=32499	nearest_query_local=32499	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=29999	query_local_to=35000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=30005	query_local_to=35006	anchors_in_block=4647	quarters=1156,1160,1153,1178	nearest_ref_local=32499	nearest_query_local=32505	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=30005	query_local_to=35006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_02	lane=primary	ref_cut_local=32499	left_ref=32499	right_ref=32500	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=32499	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_03	lane=primary	ref_cut_local=32499	left_ref=32499	right_ref=32500	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=32499	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_04	lane=primary	ref_cut_local=32499	left_ref=32499	right_ref=32500	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=32505	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=7	ref_cut_local=32499	left_estimated_cells=37500000	right_estimated_cells=37530006	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=7	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=7	ref_cut_local=32500	ref_cut_global=98036	left_cells=37530006	right_cells=37500000	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_02	query_cut_local=32500	query_cut_global=97910
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_03	query_cut_local=32500	query_cut_global=97897
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=7	read_id=VARV_04	query_cut_local=32506	query_cut_global=97909
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=7	cap=100000000	rows=4	bases=20004	max_row=5001	cells=150060006
+PR3D4D5C_WORK_CAP	window=2	block=7	decision=PRIVATE	estimated_cells=150060006
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=8	ref_local_from=35000	ref_local_to=40000	ref_local_mid=37500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=35000	query_local_to=40000	anchors_in_block=4692	quarters=1186,1134,1204,1168	nearest_ref_local=37500	nearest_query_local=37500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=35000	query_local_to=40000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=35000	query_local_to=40000	anchors_in_block=4713	quarters=1186,1155,1204,1168	nearest_ref_local=37500	nearest_query_local=37500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=35000	query_local_to=40000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=35006	query_local_to=40006	anchors_in_block=4691	quarters=1186,1144,1193,1168	nearest_ref_local=37500	nearest_query_local=37506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=35006	query_local_to=40006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_02	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=37500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_03	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=37500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_04	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=37506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=8	ref_cut_local=37500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=8	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=8	ref_cut_local=37501	ref_cut_global=103037	left_cells=37530006	right_cells=37470006	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_02	query_cut_local=37501	query_cut_global=102911
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_03	query_cut_local=37501	query_cut_global=102898
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=8	read_id=VARV_04	query_cut_local=37507	query_cut_global=102910
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=8	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=8	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=9	ref_local_from=40000	ref_local_to=45000	ref_local_mid=42500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=40000	query_local_to=45000	anchors_in_block=4598	quarters=1155,1117,1156,1170	nearest_ref_local=42500	nearest_query_local=42500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=40000	query_local_to=45000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=40000	query_local_to=45000	anchors_in_block=4632	quarters=1166,1140,1156,1170	nearest_ref_local=42500	nearest_query_local=42500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=40000	query_local_to=45000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=40006	query_local_to=45006	anchors_in_block=4621	quarters=1166,1129,1156,1170	nearest_ref_local=42500	nearest_query_local=42506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=40006	query_local_to=45006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_02	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=42500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_03	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=42500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_04	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=42506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=9	ref_cut_local=42500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=9	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=9	ref_cut_local=42502	ref_cut_global=108038	left_cells=37560024	right_cells=37440024	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_02	query_cut_local=42502	query_cut_global=107912
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_03	query_cut_local=42502	query_cut_global=107899
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=9	read_id=VARV_04	query_cut_local=42508	query_cut_global=107911
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=9	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=9	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=10	ref_local_from=45000	ref_local_to=50000	ref_local_mid=47500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=45000	query_local_to=50000	anchors_in_block=4655	quarters=1171,1188,1160,1136	nearest_ref_local=47500	nearest_query_local=47500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=45000	query_local_to=50000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=45000	query_local_to=50000	anchors_in_block=4684	quarters=1171,1196,1169,1148	nearest_ref_local=47500	nearest_query_local=47500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=45000	query_local_to=50000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=45006	query_local_to=50006	anchors_in_block=4675	quarters=1171,1188,1168,1148	nearest_ref_local=47500	nearest_query_local=47506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=45006	query_local_to=50006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_02	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=47500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_03	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=47500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_04	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=47506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=10	ref_cut_local=47500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=10	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=10	ref_cut_local=47499	ref_cut_global=113035	left_cells=37470006	right_cells=37530006	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_02	query_cut_local=47499	query_cut_global=112909
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_03	query_cut_local=47499	query_cut_global=112896
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=10	read_id=VARV_04	query_cut_local=47505	query_cut_global=112908
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=10	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=10	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=11	ref_local_from=50000	ref_local_to=55000	ref_local_mid=52500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=50000	query_local_to=55000	anchors_in_block=4637	quarters=1142,1162,1179,1154	nearest_ref_local=52500	nearest_query_local=52500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=50000	query_local_to=55000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=50000	query_local_to=55000	anchors_in_block=4667	quarters=1152,1169,1180,1166	nearest_ref_local=52500	nearest_query_local=52500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=50000	query_local_to=55000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=50006	query_local_to=55006	anchors_in_block=4659	quarters=1152,1162,1179,1166	nearest_ref_local=52500	nearest_query_local=52506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=50006	query_local_to=55006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_02	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=52500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_03	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=52500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_04	lane=primary	ref_cut_local=52500	left_ref=52500	right_ref=52501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=52506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=11	ref_cut_local=52500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=11	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=11	ref_cut_local=52500	ref_cut_global=118036	left_cells=37500000	right_cells=37500000	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_02	query_cut_local=52500	query_cut_global=117910
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_03	query_cut_local=52500	query_cut_global=117897
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=11	read_id=VARV_04	query_cut_local=52506	query_cut_global=117909
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=11	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=11	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=12	ref_local_from=55000	ref_local_to=60000	ref_local_mid=57500	rows=4	cap=100000000	cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=55000	query_local_to=60000	anchors_in_block=4726	quarters=1173,1165,1190,1198	nearest_ref_local=57500	nearest_query_local=57500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=55000	query_local_to=60000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=55000	query_local_to=60000	anchors_in_block=4736	quarters=1173,1165,1200,1198	nearest_ref_local=57500	nearest_query_local=57500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=55000	query_local_to=60000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=55006	query_local_to=60006	anchors_in_block=4725	quarters=1173,1165,1189,1198	nearest_ref_local=57500	nearest_query_local=57506	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=12	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=55006	query_local_to=60006	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_02	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=57500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_03	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=57500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_04	lane=primary	ref_cut_local=57500	left_ref=57500	right_ref=57501	left_distance=0	right_distance=1	delta_left=6	delta_right=6	query_cut_local=57506	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=12	ref_cut_local=57500	left_estimated_cells=37500000	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=12	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=12	ref_cut_local=57503	ref_cut_global=123039	left_cells=37590054	right_cells=37410054	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_02	query_cut_local=57503	query_cut_global=122913
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_03	query_cut_local=57503	query_cut_global=122900
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=12	read_id=VARV_04	query_cut_local=57509	query_cut_global=122912
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=12	cap=100000000	rows=4	bases=20000	max_row=5000	cells=150000000
+PR3D4D5C_WORK_CAP	window=2	block=12	decision=PRIVATE	estimated_cells=150000000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=2	block=13	ref_local_from=60000	ref_local_to=65536	ref_local_mid=62768	rows=4	cap=100000000	cells=183950212
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=60000	query_local_to=65538	anchors_in_block=5113	quarters=1310,1272,1290,1241	nearest_ref_local=62768	nearest_query_local=62770	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=60000	query_local_to=65538	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=60000	query_local_to=65536	anchors_in_block=5178	quarters=1311,1312,1302,1253	nearest_ref_local=62768	nearest_query_local=62768	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=60000	query_local_to=65536	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=60006	query_local_to=65544	anchors_in_block=5147	quarters=1311,1292,1302,1242	nearest_ref_local=62768	nearest_query_local=62776	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=2	block=13	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=60006	query_local_to=65544	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_02	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=2	delta_right=2	query_cut_local=62770	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_03	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=62768	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_04	lane=primary	ref_cut_local=62768	left_ref=62768	right_ref=62769	left_distance=0	right_distance=1	delta_left=8	delta_right=8	query_cut_local=62776	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=2	block=13	ref_cut_local=62768	left_estimated_cells=46004164	right_estimated_cells=45970944	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=2	block=13	candidates=256	geometry_ok=255	budget_ok=241	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=2	block=13	ref_cut_local=62768	ref_cut_global=128304	left_cells=46004164	right_cells=45970944	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_02	query_cut_local=62770	query_cut_global=128180
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_03	query_cut_local=62768	query_cut_global=128165
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=2	block=13	read_id=VARV_04	query_cut_local=62776	query_cut_global=128179
+PR3D4D5D_TRACE	phase=BEFORE	window=2	block=13	cap=100000000	rows=4	bases=22148	max_row=5538	cells=183950212
+PR3D4D5C_WORK_CAP	window=2	block=13	decision=PRIVATE	estimated_cells=183950212
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=1	ref_local_from=0	ref_local_to=5000	ref_local_mid=2500	rows=4	cap=100000000	cells=149730081
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=0	query_local_to=4991	anchors_in_block=4627	quarters=1207,1147,1109,1164	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=0	query_local_to=4991	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=0	query_local_to=5000	anchors_in_block=4628	quarters=1207,1148,1109,1164	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=0	query_local_to=5000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=0	query_local_to=4991	anchors_in_block=4628	quarters=1207,1148,1109,1164	nearest_ref_local=2500	nearest_query_local=2500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=1	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=0	query_local_to=4991	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_02	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_03	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_04	lane=primary	ref_cut_local=2500	left_ref=2500	right_ref=2501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=2500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=1	ref_cut_local=2500	left_estimated_cells=37500000	right_estimated_cells=37365081	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=1	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=1	ref_cut_local=2493	ref_cut_global=133565	left_cells=37290294	right_cells=37574997	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_02	query_cut_local=2493	query_cut_global=133441
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_03	query_cut_local=2493	query_cut_global=133426
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=1	read_id=VARV_04	query_cut_local=2493	query_cut_global=133440
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=1	cap=100000000	rows=4	bases=19982	max_row=5000	cells=149730081
+PR3D4D5C_WORK_CAP	window=3	block=1	decision=PRIVATE	estimated_cells=149730081
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=2	ref_local_from=5000	ref_local_to=10000	ref_local_mid=7500	rows=4	cap=100000000	cells=150135008
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=4991	query_local_to=9999	anchors_in_block=4568	quarters=1124,1138,1167,1139	nearest_ref_local=7500	nearest_query_local=7497	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=4991	query_local_to=9999	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=5000	query_local_to=10000	anchors_in_block=4640	quarters=1135,1170,1178,1157	nearest_ref_local=7500	nearest_query_local=7500	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=5000	query_local_to=10000	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=4991	query_local_to=9992	anchors_in_block=4616	quarters=1134,1163,1178,1141	nearest_ref_local=7500	nearest_query_local=7491	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=2	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=4991	query_local_to=9992	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_02	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=-3	delta_right=-3	query_cut_local=7497	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_03	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=0	delta_right=0	query_cut_local=7500	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_04	lane=primary	ref_cut_local=7500	left_ref=7500	right_ref=7501	left_distance=0	right_distance=1	delta_left=-9	delta_right=-9	query_cut_local=7491	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=2	ref_cut_local=7500	left_estimated_cells=37545000	right_estimated_cells=37522502	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=2	candidates=256	geometry_ok=255	budget_ok=255	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=2	ref_cut_local=7499	ref_cut_global=138571	left_cells=37514988	right_cells=37552517	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_02	query_cut_local=7496	query_cut_global=138444
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_03	query_cut_local=7499	query_cut_global=138432
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=2	read_id=VARV_04	query_cut_local=7490	query_cut_global=138437
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=2	cap=100000000	rows=4	bases=20009	max_row=5008	cells=150135008
+PR3D4D5C_WORK_CAP	window=3	block=2	decision=PRIVATE	estimated_cells=150135008
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=3	ref_local_from=10000	ref_local_to=15000	ref_local_mid=12500	rows=4	cap=100000000	cells=149984999
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=9999	query_local_to=14998	anchors_in_block=4562	quarters=1075,1143,1173,1171	nearest_ref_local=12500	nearest_query_local=12498	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=9999	query_local_to=14998	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=10000	query_local_to=15001	anchors_in_block=4621	quarters=1112,1143,1184,1182	nearest_ref_local=12500	nearest_query_local=12501	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=10000	query_local_to=15001	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=9992	query_local_to=14991	anchors_in_block=4602	quarters=1115,1132,1173,1182	nearest_ref_local=12500	nearest_query_local=12491	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=3	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=9992	query_local_to=14991	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_02	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=-2	delta_right=-2	query_cut_local=12498	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_03	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=1	delta_right=1	query_cut_local=12501	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_04	lane=primary	ref_cut_local=12500	left_ref=12500	right_ref=12501	left_distance=0	right_distance=1	delta_left=-9	delta_right=-9	query_cut_local=12491	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=3	ref_cut_local=12500	left_estimated_cells=37492499	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=3	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=3	ref_cut_local=12497	ref_cut_global=143569	left_cells=37402562	right_cells=37590054	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_02	query_cut_local=12495	query_cut_global=143443
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_03	query_cut_local=12498	query_cut_global=143431
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=3	read_id=VARV_04	query_cut_local=12488	query_cut_global=143435
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=3	cap=100000000	rows=4	bases=19999	max_row=5001	cells=149984999
+PR3D4D5C_WORK_CAP	window=3	block=3	decision=PRIVATE	estimated_cells=149984999
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=4	ref_local_from=15000	ref_local_to=20000	ref_local_mid=17500	rows=4	cap=100000000	cells=150450000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=14998	query_local_to=20028	anchors_in_block=4560	quarters=1138,1142,1155,1125	nearest_ref_local=17500	nearest_query_local=17498	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=14998	query_local_to=20028	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=15001	query_local_to=20001	anchors_in_block=4605	quarters=1138,1143,1155,1169	nearest_ref_local=17500	nearest_query_local=17501	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=15001	query_local_to=20001	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=14991	query_local_to=19991	anchors_in_block=4595	quarters=1138,1143,1155,1159	nearest_ref_local=17500	nearest_query_local=17491	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=4	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=14991	query_local_to=19991	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_02	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=-2	delta_right=-2	query_cut_local=17498	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_03	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=1	delta_right=1	query_cut_local=17501	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_04	lane=primary	ref_cut_local=17500	left_ref=17500	right_ref=17501	left_distance=0	right_distance=1	delta_left=-9	delta_right=-9	query_cut_local=17491	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=4	ref_cut_local=17500	left_estimated_cells=37500000	right_estimated_cells=37725000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=4	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=4	ref_cut_local=17501	ref_cut_global=148573	left_cells=37530006	right_cells=37694916	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_02	query_cut_local=17499	query_cut_global=148447
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_03	query_cut_local=17502	query_cut_global=148435
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=4	read_id=VARV_04	query_cut_local=17492	query_cut_global=148439
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=4	cap=100000000	rows=4	bases=20030	max_row=5030	cells=150450000
+PR3D4D5C_WORK_CAP	window=3	block=4	decision=PRIVATE	estimated_cells=150450000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=5	ref_local_from=20000	ref_local_to=25000	ref_local_mid=22500	rows=4	cap=100000000	cells=150030001
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=20028	query_local_to=25029	anchors_in_block=4571	quarters=1085,1160,1168,1158	nearest_ref_local=22500	nearest_query_local=22528	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=20028	query_local_to=25029	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=20001	query_local_to=25001	anchors_in_block=4660	quarters=1107,1182,1201,1170	nearest_ref_local=22500	nearest_query_local=22501	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=20001	query_local_to=25001	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=19991	query_local_to=24992	anchors_in_block=4635	quarters=1105,1171,1190,1169	nearest_ref_local=22500	nearest_query_local=22491	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=5	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=19991	query_local_to=24992	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_02	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=28	delta_right=28	query_cut_local=22528	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_03	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=1	delta_right=1	query_cut_local=22501	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_04	lane=primary	ref_cut_local=22500	left_ref=22500	right_ref=22501	left_distance=0	right_distance=1	delta_left=-9	delta_right=-9	query_cut_local=22491	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=5	ref_cut_local=22500	left_estimated_cells=37500000	right_estimated_cells=37515001	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=5	candidates=256	geometry_ok=254	budget_ok=254	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=5	ref_cut_local=22505	ref_cut_global=153577	left_cells=37650150	right_cells=37365121	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_02	query_cut_local=22533	query_cut_global=153481
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_03	query_cut_local=22506	query_cut_global=153439
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=5	read_id=VARV_04	query_cut_local=22496	query_cut_global=153443
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=5	cap=100000000	rows=4	bases=20002	max_row=5001	cells=150030001
+PR3D4D5C_WORK_CAP	window=3	block=5	decision=PRIVATE	estimated_cells=150030001
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=6	ref_local_from=25000	ref_local_to=30000	ref_local_mid=27500	rows=4	cap=100000000	cells=149955000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=25029	query_local_to=30026	anchors_in_block=4529	quarters=1104,1164,1128,1133	nearest_ref_local=27500	nearest_query_local=27526	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=25029	query_local_to=30026	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=25001	query_local_to=30001	anchors_in_block=4577	quarters=1110,1164,1149,1154	nearest_ref_local=27500	nearest_query_local=27501	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=25001	query_local_to=30001	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=24992	query_local_to=29992	anchors_in_block=4557	quarters=1110,1164,1139,1144	nearest_ref_local=27500	nearest_query_local=27492	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=6	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=24992	query_local_to=29992	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_02	lane=primary	ref_cut_local=27500	left_ref=27500	right_ref=27501	left_distance=0	right_distance=1	delta_left=26	delta_right=26	query_cut_local=27526	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_03	lane=primary	ref_cut_local=27500	left_ref=27500	right_ref=27501	left_distance=0	right_distance=1	delta_left=1	delta_right=1	query_cut_local=27501	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_04	lane=primary	ref_cut_local=27500	left_ref=27500	right_ref=27501	left_distance=0	right_distance=1	delta_left=-8	delta_right=-8	query_cut_local=27492	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=6	ref_cut_local=27500	left_estimated_cells=37477500	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=6	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=6	ref_cut_local=27497	ref_cut_global=158569	left_cells=37387581	right_cells=37590054	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_02	query_cut_local=27523	query_cut_global=158471
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_03	query_cut_local=27498	query_cut_global=158431
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=6	read_id=VARV_04	query_cut_local=27489	query_cut_global=158436
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=6	cap=100000000	rows=4	bases=19997	max_row=5000	cells=149955000
+PR3D4D5C_WORK_CAP	window=3	block=6	decision=PRIVATE	estimated_cells=149955000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=7	ref_local_from=30000	ref_local_to=35000	ref_local_mid=32500	rows=4	cap=100000000	cells=151111339
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=30026	query_local_to=35045	anchors_in_block=4563	quarters=1144,1168,1117,1134	nearest_ref_local=32500	nearest_query_local=32538	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=30026	query_local_to=35045	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=30001	query_local_to=35007	anchors_in_block=4660	quarters=1153,1190,1174,1143	nearest_ref_local=32500	nearest_query_local=32501	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=30001	query_local_to=35007	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=29992	query_local_to=35041	anchors_in_block=4531	quarters=1133,1169,1106,1123	nearest_ref_local=32500	nearest_query_local=32534	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=7	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=29992	query_local_to=35041	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_02	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=38	delta_right=38	query_cut_local=32538	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_03	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=1	delta_right=1	query_cut_local=32501	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_04	lane=primary	ref_cut_local=32500	left_ref=32500	right_ref=32501	left_distance=0	right_distance=1	delta_left=34	delta_right=34	query_cut_local=32534	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=7	ref_cut_local=32500	left_estimated_cells=37905504	right_estimated_cells=37650133	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=7	candidates=256	geometry_ok=250	budget_ok=250	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=7	ref_cut_local=32496	ref_cut_global=163568	left_cells=37784952	right_cells=37770469	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_02	query_cut_local=32534	query_cut_global=163482
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_03	query_cut_local=32497	query_cut_global=163430
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=7	read_id=VARV_04	query_cut_local=32530	query_cut_global=163477
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=7	cap=100000000	rows=4	bases=20074	max_row=5049	cells=151111339
+PR3D4D5C_WORK_CAP	window=3	block=7	decision=PRIVATE	estimated_cells=151111339
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=8	ref_local_from=35000	ref_local_to=40000	ref_local_mid=37500	rows=4	cap=100000000	cells=150015000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=35045	query_local_to=40045	anchors_in_block=4591	quarters=1149,1150,1159,1133	nearest_ref_local=37500	nearest_query_local=37545	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=35045	query_local_to=40045	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=35007	query_local_to=40008	anchors_in_block=4611	quarters=1149,1145,1160,1157	nearest_ref_local=37500	nearest_query_local=37508	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=35007	query_local_to=40008	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=35041	query_local_to=40041	anchors_in_block=4593	quarters=1138,1150,1160,1145	nearest_ref_local=37500	nearest_query_local=37541	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=8	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=35041	query_local_to=40041	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_02	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=45	delta_right=45	query_cut_local=37545	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_03	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=8	delta_right=8	query_cut_local=37508	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_04	lane=primary	ref_cut_local=37500	left_ref=37500	right_ref=37501	left_distance=0	right_distance=1	delta_left=41	delta_right=41	query_cut_local=37541	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=8	ref_cut_local=37500	left_estimated_cells=37507500	right_estimated_cells=37500000	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=8	candidates=256	geometry_ok=255	budget_ok=255	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=8	ref_cut_local=37499	ref_cut_global=168571	left_cells=37477503	right_cells=37530006	bracket_sum=6
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_02	query_cut_local=37544	query_cut_global=168492
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_03	query_cut_local=37507	query_cut_global=168440
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=8	read_id=VARV_04	query_cut_local=37540	query_cut_global=168487
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=8	cap=100000000	rows=4	bases=20001	max_row=5001	cells=150015000
+PR3D4D5C_WORK_CAP	window=3	block=8	decision=PRIVATE	estimated_cells=150015000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=9	ref_local_from=40000	ref_local_to=45000	ref_local_mid=42500	rows=4	cap=100000000	cells=150090008
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=40045	query_local_to=45049	anchors_in_block=4533	quarters=1122,1137,1127,1147	nearest_ref_local=42500	nearest_query_local=42546	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=40045	query_local_to=45049	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=40008	query_local_to=45008	anchors_in_block=4601	quarters=1148,1138,1146,1169	nearest_ref_local=42500	nearest_query_local=42508	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=40008	query_local_to=45008	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=40041	query_local_to=45043	anchors_in_block=4585	quarters=1144,1138,1145,1158	nearest_ref_local=42500	nearest_query_local=42542	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=9	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=40041	query_local_to=45043	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_02	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=46	delta_right=46	query_cut_local=42546	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_03	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=8	delta_right=8	query_cut_local=42508	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_04	lane=primary	ref_cut_local=42500	left_ref=42500	right_ref=42501	left_distance=0	right_distance=1	delta_left=42	delta_right=42	query_cut_local=42542	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=9	ref_cut_local=42500	left_estimated_cells=37515001	right_estimated_cells=37530003	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=9	candidates=256	geometry_ok=254	budget_ok=254	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=9	ref_cut_local=42499	ref_cut_global=173571	left_cells=37485001	right_cells=37560021	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_02	query_cut_local=42545	query_cut_global=173493
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_03	query_cut_local=42507	query_cut_global=173440
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=9	read_id=VARV_04	query_cut_local=42541	query_cut_global=173488
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=9	cap=100000000	rows=4	bases=20006	max_row=5004	cells=150090008
+PR3D4D5C_WORK_CAP	window=3	block=9	decision=PRIVATE	estimated_cells=150090008
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=10	ref_local_from=45000	ref_local_to=50000	ref_local_mid=47500	rows=4	cap=100000000	cells=149985000
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=45049	query_local_to=50048	anchors_in_block=4620	quarters=1090,1191,1198,1141	nearest_ref_local=47500	nearest_query_local=47549	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=45049	query_local_to=50048	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=45008	query_local_to=50008	anchors_in_block=4657	quarters=1113,1192,1198,1154	nearest_ref_local=47500	nearest_query_local=47508	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=45008	query_local_to=50008	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=45043	query_local_to=50043	anchors_in_block=4624	quarters=1091,1192,1198,1143	nearest_ref_local=47500	nearest_query_local=47543	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=10	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=45043	query_local_to=50043	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_02	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=49	delta_right=49	query_cut_local=47549	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_03	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=8	delta_right=8	query_cut_local=47508	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_04	lane=primary	ref_cut_local=47500	left_ref=47500	right_ref=47501	left_distance=0	right_distance=1	delta_left=43	delta_right=43	query_cut_local=47543	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=10	ref_cut_local=47500	left_estimated_cells=37500000	right_estimated_cells=37492500	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=10	candidates=256	geometry_ok=256	budget_ok=256	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=10	ref_cut_local=47498	ref_cut_global=178570	left_cells=37440024	right_cells=37552518	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_02	query_cut_local=47547	query_cut_global=178495
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_03	query_cut_local=47506	query_cut_global=178439
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=10	read_id=VARV_04	query_cut_local=47541	query_cut_global=178488
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=10	cap=100000000	rows=4	bases=19999	max_row=5000	cells=149985000
+PR3D4D5C_WORK_CAP	window=3	block=10	decision=PRIVATE	estimated_cells=149985000
+PR3D4D5D_ANCHOR_AUDIT	phase=BLOCK	window=3	block=11	ref_local_from=50000	ref_local_to=55605	ref_local_mid=52802	rows=4	cap=100000000	cells=174436262
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=primary	query_local_from=50048	query_local_to=55714	anchors_in_block=4283	quarters=1295,1306,1304,378	nearest_ref_local=52802	nearest_query_local=52847	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=1	read_id=VARV_02	rescued=0	lane=alternate	query_local_from=50048	query_local_to=55714	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=primary	query_local_from=50008	query_local_to=55194	anchors_in_block=4356	quarters=1330,1317,1306,403	nearest_ref_local=52802	nearest_query_local=52810	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=2	read_id=VARV_03	rescued=0	lane=alternate	query_local_from=50008	query_local_to=55194	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=primary	query_local_from=50043	query_local_to=55161	anchors_in_block=4334	quarters=1319,1306,1306,403	nearest_ref_local=52802	nearest_query_local=52842	nearest_mid_distance=0
+PR3D4D5D_ANCHOR_AUDIT	phase=LANE	window=3	block=11	read_index=3	read_id=VARV_04	rescued=0	lane=alternate	query_local_from=50043	query_local_to=55161	anchors_in_block=0	quarters=0,0,0,0	nearest_ref_local=NA	nearest_query_local=NA	nearest_mid_distance=NA
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_02	lane=primary	ref_cut_local=52802	left_ref=52802	right_ref=52803	left_distance=0	right_distance=1	delta_left=45	delta_right=45	query_cut_local=52847	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_03	lane=primary	ref_cut_local=52802	left_ref=52802	right_ref=52803	left_distance=0	right_distance=1	delta_left=8	delta_right=8	query_cut_local=52810	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_04	lane=primary	ref_cut_local=52802	left_ref=52802	right_ref=52803	left_distance=0	right_distance=1	delta_left=40	delta_right=40	query_cut_local=52842	decision=PROVISIONAL	reason=NONE
+PR3D4D5D_SPLIT_AUDIT	phase=BLOCK	window=3	block=11	ref_cut_local=52802	left_estimated_cells=47056797	right_estimated_cells=40230707	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=SUMMARY	window=3	block=11	candidates=256	geometry_ok=247	budget_ok=246	decision=GEOMETRY_CANDIDATE_ONLY	reason=NONE
+PR3D4D5D_SEARCH_AUDIT	phase=BEST	window=3	block=11	ref_cut_local=52699	ref_cut_global=183771	left_cells=43659033	right_cells=43499618	bracket_sum=3
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_02	query_cut_local=52744	query_cut_global=183692
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_03	query_cut_local=52707	query_cut_global=183640
+PR3D4D5D_SEARCH_AUDIT	phase=ROW	window=3	block=11	read_id=VARV_04	query_cut_local=52739	query_cut_global=183686
+PR3D4D5D_TRACE	phase=BEFORE	window=3	block=11	cap=100000000	rows=4	bases=21575	max_row=5666	cells=174436262
+PR3D4D5C_WORK_CAP	window=3	block=11	decision=PRIVATE	estimated_cells=174436262
+HALIGN4_V34_PAIR_RETENTION	a=VARV_01	b=VARV_02	old=0	shared=0
+HALIGN4_V34_PAIR_RETENTION	a=VARV_01	b=VARV_03	old=0	shared=0
+HALIGN4_V34_PAIR_RETENTION	a=VARV_01	b=VARV_04	old=0	shared=0
+HALIGN4_V34_PAIR_RETENTION	a=VARV_02	b=VARV_03	old=0	shared=0
+HALIGN4_V34_PAIR_RETENTION	a=VARV_02	b=VARV_04	old=0	shared=0
+HALIGN4_V34_PAIR_RETENTION	a=VARV_03	b=VARV_04	old=0	shared=0
+HALIGN4_V35_GATE_SHADOW	status=EVALUATED	v34_accept=1	v35a_accept=1	v35b_accept=1	score_gain=1	dna_exact=1	retention90_pass=1	retention80_pass=1	material_pairs=0	baseline_fm_sp_sum=8946888	candidate_fm_sp_sum=15753	baseline_linear_sp_sum=4473444	candidate_linear_sp_sum=10830	baseline_columns=745574	candidate_columns=187203	actual_gate=V35_A
+HALIGN4_V35_GATE_DECISION	mode=A	accept=1	v34_accept=1	v35a_accept=1	v35b_accept=1	score_gain=1	retention90_pass=1	retention80_pass=1
+HALIGN4_V34_STAR_REALIGN	status=ACCEPTED_EXPERIMENTAL	candidate_columns=187203	baseline_columns=745574	baseline_fm_sp_sum=8946888	candidate_fm_sp_sum=15753	baseline_linear_sp_sum=4473444	candidate_linear_sp_sum=10830	old_links=0	shared_old_links=0	retention_pass=1	score_gain=1	algorithm=EXACT_UNIQUE_ANCHORS_AFFINE_STAR	no_optimality_claim=1
+HALIGN4_V36_RC0	status=REPAIRED	steps=0	columns=187203	policy=S1_max_total_exact	oracle_used=0

@@ -1,0 +1,14 @@
+{
+  "ambiguous_converted_to_N_or_U_T": 0,
+  "effective_sha256": "5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69",
+  "id_order_sha256": "e0c65e6497c8e05ef1a6b5d9ba8251bc7e8c113bd986a714fa34130b410960eb",
+  "n_sequences": 4,
+  "raw_decompressed_sha256": "5afae0121acedc94611b2f7936b37e92475d3e4bb8ac013280f3c4ee151caf69",
+  "source": {
+    "kind": "file",
+    "member": "",
+    "path": "/home/midori_torres/halign4_benchmarks/FMAlign2_ultralong_4datasets_12runs/inputs/S_pneumoniae.fasta",
+    "source": "LOCAL_PREVIOUS_FMALIGN2_BENCHMARK"
+  },
+  "total_bases": 8642088
+}

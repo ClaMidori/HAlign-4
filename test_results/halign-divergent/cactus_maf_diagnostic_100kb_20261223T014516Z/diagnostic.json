@@ -1,0 +1,145 @@
+{
+  "created_utc": "20261223T014516Z",
+  "newick": "(A:0.00730,B:0.00993);",
+  "source_sha256": {
+    "simHuman": "d9d698bd2a6f575e755c9d82cc69ead5402db600e42b9b593cd39ccf53dba084",
+    "simOrang": "eab14aab90763c94a7ec014fcacf5d49f4110d5536baf4ca2dd6af274ee2a945"
+  },
+  "cactus_only": true,
+  "persistent_aligned_files": false,
+  "work_root": "temporary",
+  "runs": {
+    "cactus": {
+      "cmd": [
+        "/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/cactus_jobstore",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/seqfile.txt",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/aligned.hal",
+        "--batchSystem",
+        "single_machine",
+        "--maxCores",
+        "4",
+        "--validate"
+      ],
+      "exit_code": 0,
+      "stop_reason": "",
+      "seconds": 235.288,
+      "peak_tree_rss_mib": 347.648,
+      "memory_available_before_mib": 4537.7,
+      "stderr_log": "cactus.stderr.log"
+    },
+    "hal2maf_raw": {
+      "cmd": [
+        "/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw_maf_jobstore",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/aligned.hal",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/raw.maf.gz",
+        "--refGenome",
+        "A",
+        "--noAncestors",
+        "--outType",
+        "raw",
+        "--batchSystem",
+        "single_machine",
+        "--batchCores",
+        "2",
+        "--chunkSize",
+        "500000"
+      ],
+      "exit_code": 0,
+      "stop_reason": "",
+      "seconds": 48.868,
+      "peak_tree_rss_mib": 219.18,
+      "memory_available_before_mib": 4495.0,
+      "stderr_log": "hal2maf_raw.stderr.log"
+    },
+    "hal2maf_single": {
+      "cmd": [
+        "/home/midori_torres/tools/cactus-bin-v4.0.0/venv-cactus-v4.0.0/bin/cactus-hal2maf",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/single_maf_jobstore",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/aligned.hal",
+        "/home/midori_torres/halign4_divergent_scratch/cactus_forensic_vn88anhr/single.maf.gz",
+        "--refGenome",
+        "A",
+        "--noAncestors",
+        "--outType",
+        "single",
+        "--batchSystem",
+        "single_machine",
+        "--batchCores",
+        "2",
+        "--chunkSize",
+        "500000"
+      ],
+      "exit_code": 0,
+      "stop_reason": "",
+      "seconds": 48.932,
+      "peak_tree_rss_mib": 217.234,
+      "memory_available_before_mib": 4498.6,
+      "stderr_log": "hal2maf_single.stderr.log"
+    }
+  },
+  "maf": {
+    "raw": [
+      {
+        "file_name": "raw.maf.gz",
+        "compressed_bytes": 50242,
+        "sha256": "5bc4d418dd58698548c8e59e7cb5352257866b380b90960a835d982a93cbb7c3",
+        "blocks_total": 0,
+        "blocks_with_A_and_B": 0,
+        "blocks_A_only": 0,
+        "blocks_B_only": 0,
+        "blocks_neither": 0,
+        "sequence_rows": 0,
+        "species_counts": {},
+        "sample_sources": [],
+        "first_paired_block_sources": [],
+        "header_sample": [
+          "##maf version=1 scoring=N/A",
+          "# hal (A:0.0073,B:0.00993)Anc0;",
+          "a",
+          "s\tA.A\t0\t67\t+\t100000\tTCTTTCTGGTGCAATACCCAATCTGCAGATAGTTTCAACATGAGCACACCTTATGTGACTATATCAA",
+          "s\tB.B\t0\t67\t+\t100000\tTCTTTCTGGTGCAAGACCCAATCTGCAGACAGTTTCAACATGAGCACACCCTATGTGACTATATCAA",
+          "a"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "file_name": "single.maf.gz",
+        "compressed_bytes": 49694,
+        "sha256": "ed9e4286433534f3dfd3f0ef33c6b08b795ab366de4187ef201a646c5197068f",
+        "blocks_total": 0,
+        "blocks_with_A_and_B": 0,
+        "blocks_A_only": 0,
+        "blocks_B_only": 0,
+        "blocks_neither": 0,
+        "sequence_rows": 0,
+        "species_counts": {},
+        "sample_sources": [],
+        "first_paired_block_sources": [],
+        "header_sample": [
+          "##maf version=1",
+          "a",
+          "s\tA.A\t0\t327\t+\t100000\tTCTTTCTGGTGCAATACCCAATCTGCAGATAGTTTCAACATGAGCACACCTTATGTGACTATATCAA--ACATGGTCTTGCATAGATTGTGCAATGACTCTATTCAAGAGTCAGAGACCAGAGGACTTACTACATGGTTCATCGAGTATCCTGGAGTAT",
+          "s\tB.B\t0\t320\t+\t100000\tTCTTTCTGGTGCAAGACCCAATCTGCAGACAGTTTCAACATGAGCACACCCTATGTGACTATATCAAGCACATGGTCTTGCATAGATTGTGCAATGACTCTATCCAAGAGTCAGAGACCAGAGAACTAACTACATGGTTCATCGAGTATCCTGGAGTAT",
+          "a",
+          "s\tA.A\t327\t759\t+\t100000\tAAGCATAAAGTACAGATAGTGCATTTTACCCTTGTGATATGAACCAGTATATAATGTTGCCACTGCCCTTGTAACATTTATTTGACTGTGAGATAATTGATGAGCTAAAGTTGCTAGAACACATAAGTAAGAGCCCCTAAGCAGCCTTAAGGCAGTT"
+        ]
+      }
+    ]
+  },
+  "A_prefix_lowercase_fraction": 0.07936,
+  "A_prefix_N_fraction": 0.0,
+  "A_effective_sha256": "a4f886aadc229837f7fdc4529f97e012f01c03ea1236c842fcfa21b22075c165",
+  "B_prefix_lowercase_fraction": 0.07373,
+  "B_prefix_N_fraction": 0.0,
+  "B_effective_sha256": "f8c39b29aac87dde6b523bb40b4615e59ed32440990d842871013172196b9903",
+  "hal_sha256": "b28092933b72a8d6edf16568a1f608a17b04e95f09b1a7d7fcf7cdad16b3e2a2",
+  "hal_size_bytes": 166259,
+  "hal_genomes": {
+    "exit_code": 0,
+    "stdout": "Anc0 A B\n",
+    "stderr": ""
+  }
+}

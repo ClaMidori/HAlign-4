@@ -1,0 +1,45 @@
+{
+  "FMAlign2_backend": "mafft --thread {thread} {input} > {output}",
+  "MAFFT_args": "--auto --memsave --nuc --thread 8",
+  "alignment_files_stored_in_results": false,
+  "binary_fmalign2": "/home/midori_torres/halign4_external_bench/FMAlign2/fmalign2",
+  "binary_halign": "/home/midori_torres/HAlign4_build_release_ultralong_benchmark/halign4",
+  "binary_mafft": "/usr/lib/mafft/bin/mafft",
+  "date_started_utc": "2026-12-22T15:53:21.541230+00:00",
+  "environment": {
+    "HALIGN4_5D4E_DIVERGENCE_RESCUE": "UNSET",
+    "HALIGN4_ULTRALONG_CONSERVATIVE_REFINE": "UNSET",
+    "HALIGN4_V34_STAR_REALIGN": "1",
+    "HALIGN4_V35_GATE_MODE": "A",
+    "HALIGN4_V36_RC0": "1"
+  },
+  "fmalign2_sha256": "d15d68de9e80128e4a7ffef78d5a8a355b9ef183b5f31a7ee6276d9b52c03677",
+  "halign_sha256": "3ca85c481e78c9cbb2fefcb822d2844766148f3f2887c1a0182cddbda6284173",
+  "mafft_sha256": "df4581495b95293a59a0ba99faaf1ce9fd89eacc97df9c7b960fdc2c2fcebac0",
+  "manifest_sha256": "2f88d5847457664b52f3c39b2dc317f7fb99d7bfb0005c2efa3f450a65f62621",
+  "max_rss_mib": 8192.0,
+  "min_available_mib": 1200.0,
+  "normal_mode": "--ultralong-stream --ultralong-stream-rescue; V36-S1 gate A; NOT divergent rescue",
+  "pairs_cap": 128,
+  "repeats": 3,
+  "repo": "/home/midori_torres/HAlign4_v36_rc0_worktree",
+  "scorers": {
+    "agreement": "exact nongap residue-coordinate pair agreement, F1 and Jaccard, not biological homology truth",
+    "ambiguity": "all non-ACGTN DNA IUPAC -> N, U -> T, same for three tools",
+    "fmalign_cost": "match 0 mismatch 1 residue-gap 2, gap-gap 0; lower better",
+    "linear": "match +1, mismatch -1, residue-gap -1, gap-gap 0; higher better"
+  },
+  "scratch_root": "/home/midori_torres/halign4_ultralong_scratch",
+  "source": {
+    "branch": "release/ultralong",
+    "commit": "c34b34036fca40eae1f1e633f282091cfa3718e1",
+    "dirty": false
+  },
+  "threads": 8,
+  "timeout_external_seconds": 14400,
+  "timeout_halign_seconds": 10800,
+  "tool_sources": {
+    "FMAlign2": "https://github.com/pinglu-zhang/FMAlign2",
+    "datasets": "https://zenodo.org/records/10435770"
+  }
+}
