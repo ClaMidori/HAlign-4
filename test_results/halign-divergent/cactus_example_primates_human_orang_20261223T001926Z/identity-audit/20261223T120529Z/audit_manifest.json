@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-23T12:05:29.701343+00:00",
+  "root": "/home/midori_torres/HAlign4_v36_rc0_worktree/test_results/halign-divergent/cactus_example_primates_human_orang_20261223T001926Z",
+  "raw_files_unmodified": true,
+  "sources": [
+    {
+      "path": "/home/midori_torres/HAlign4_v36_rc0_worktree/test_results/halign-divergent/cactus_example_primates_human_orang_20261223T001926Z/runs.csv",
+      "sha256": "0d1633abf5236034f537ef5dbcf8ebb7279b81a3145310b4df006ddc048b5d06",
+      "total_rows": 9,
+      "with_identity": 6,
+      "score_mismatches": 0
+    }
+  ],
+  "identity_definition": "pair_exact / (pair_exact + pair_mismatch) for every nongap residue-pair; N==N may count as exact.",
+  "strict_acgt_definition": "Only A/C/G/T aligned pairs, excluding any pair with N. Blank if source counters unavailable.",
+  "historical_missing_policy": "Never reconstruct identity from aggregate SP or F1/Jaccard; blank with explicit reason.",
+  "sp_caveat": "Original short7 gap penalty -2, ultralong normal and divergent gap penalty -1; scores not across-profile comparable.",
+  "alignments_stored": false
+}

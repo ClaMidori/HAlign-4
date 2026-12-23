@@ -1,0 +1,13 @@
+dataset,tool_a,tool_b,replicates,links_a_mean,links_b_mean,shared_pairs_mean,only_a_pairs_mean,only_b_pairs_mean,share_of_a_found_in_b_pct,share_of_b_found_in_a_pct,f1_pct,jaccard_pct,note
+VARV,HAlign4,FMAlign2,3,1115880,1115926,1112797,3083,3129,99.7237158117,99.7196050634,99.7216603952,99.4448659484,pair-link-set agreement; does not certify evolutionary homology
+VARV,HAlign4,MAFFT,3,1115880,1116142,1113136,2744,3006,99.7540954224,99.7306794297,99.7423860518,99.4860959919,pair-link-set agreement; does not certify evolutionary homology
+VARV,FMAlign2,MAFFT,3,1115926,1116142,1113682,2244,2460,99.7989113974,99.7795979365,99.7892537324,99.5793938765,pair-link-set agreement; does not certify evolutionary homology
+M_genitalium,HAlign4,FMAlign2,3,3473450,3471525,3461576,11874,9949,99.6581496783,99.713411253,99.685772807,99.3735142027,pair-link-set agreement; does not certify evolutionary homology
+M_genitalium,HAlign4,MAFFT,3,3473450,3475160,3468158,5292,7002,99.847644273,99.7985128742,99.8230725282,99.6467700172,pair-link-set agreement; does not certify evolutionary homology
+M_genitalium,FMAlign2,MAFFT,3,3471525,3475160,3466183,5342,8977,99.8461195008,99.7416809586,99.7938729048,99.5885938293,pair-link-set agreement; does not certify evolutionary homology
+S_pneumoniae,HAlign4,FMAlign2,3,10901649,12113219,10856414,45235,1256805,99.5850627735,89.6245168192,94.3426136531,89.2910726972,pair-link-set agreement; does not certify evolutionary homology
+S_pneumoniae,HAlign4,MAFFT,3,10901649,11357058,10148616,753033,1208442,93.0924853662,89.3595506865,91.1878304521,83.802970597,pair-link-set agreement; does not certify evolutionary homology
+S_pneumoniae,FMAlign2,MAFFT,3,12113219,11357058,11258198,855021,98860,92.9414220943,99.1295280873,95.9357914694,92.1890367725,pair-link-set agreement; does not certify evolutionary homology
+E_coli,HAlign4,FMAlign2,3,25160553,26352649,24819447,341106,1533202,98.64428258,94.1819814775,96.3614997181,92.9784775503,pair-link-set agreement; does not certify evolutionary homology
+E_coli,HAlign4,MAFFT,3,25160553,26234449,24716850,443703,1517599,98.2365133231,94.2152434762,96.1838662833,92.6482838841,pair-link-set agreement; does not certify evolutionary homology
+E_coli,FMAlign2,MAFFT,3,26352649,26234449,26138922,213727,95527,99.1889733742,99.6358719026,99.4119203916,98.8307170975,pair-link-set agreement; does not certify evolutionary homology

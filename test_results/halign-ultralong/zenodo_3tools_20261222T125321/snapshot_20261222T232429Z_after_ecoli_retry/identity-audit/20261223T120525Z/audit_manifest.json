@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-23T12:05:25.089770+00:00",
+  "root": "/home/midori_torres/HAlign4_v36_rc0_worktree/test_results/halign-ultralong/zenodo_3tools_20261222T125321/snapshot_20261222T232429Z_after_ecoli_retry",
+  "raw_files_unmodified": true,
+  "sources": [
+    {
+      "path": "/home/midori_torres/HAlign4_v36_rc0_worktree/test_results/halign-ultralong/zenodo_3tools_20261222T125321/snapshot_20261222T232429Z_after_ecoli_retry/runs.csv",
+      "sha256": "27ef56aa0e0bf37eaca0a60248c0aee1b064f700c32dc8dc56aa34d11963b16e",
+      "total_rows": 36,
+      "with_identity": 36,
+      "score_mismatches": 0
+    }
+  ],
+  "identity_definition": "pair_exact / (pair_exact + pair_mismatch) for every nongap residue-pair; N==N may count as exact.",
+  "strict_acgt_definition": "Only A/C/G/T aligned pairs, excluding any pair with N. Blank if source counters unavailable.",
+  "historical_missing_policy": "Never reconstruct identity from aggregate SP or F1/Jaccard; blank with explicit reason.",
+  "sp_caveat": "Original short7 gap penalty -2, ultralong normal and divergent gap penalty -1; scores not across-profile comparable.",
+  "alignments_stored": false
+}

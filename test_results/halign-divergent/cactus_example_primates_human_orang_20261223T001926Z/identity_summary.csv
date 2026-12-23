@@ -1,0 +1,4 @@
+case_or_stage,tool,runs,with_identity,identity_mean,identity_pct_mean,identity_sd,identity_weighted
+prefix_100000,Cactus,3,0,,,,
+prefix_100000,HAlign4,3,3,0.955692365582,95.5692365582,0,0.955692365582
+prefix_100000,minimap2,3,3,0.96481525429,96.481525429,0,0.96481525429

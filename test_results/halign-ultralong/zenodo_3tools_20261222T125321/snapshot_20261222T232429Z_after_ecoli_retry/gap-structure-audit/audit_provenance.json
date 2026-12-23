@@ -1,0 +1,25 @@
+{
+  "aligned_outputs_included": false,
+  "authoring_snapshot": "snapshot_20261222T232429Z_after_ecoli_retry",
+  "inspected_repository_export_commit": "a57cc73324366aa39bb2458863bd97c8e0b1cc54",
+  "original_benchmark_branch": "release/ultralong",
+  "original_benchmark_commit": "c34b34036fca40eae1f1e633f282091cfa3718e1",
+  "report_type": "HAlign4_ultralong_gap_identity_SP_pairwise_interpretation",
+  "scoring": "match+1; mismatch-1; base-gap-1; double-gap0; divided_by_number_of_sequence_pairs_times_MSA_columns",
+  "source_files": {
+    "compatibility_runs.csv": "c8a616b9dccd17764d8dd4c97d89ae853dc1b43e82468711bf207b891e646d08",
+    "runs_with_identity.csv": "47941522510c86cf7df69c1bebe1d5c32f8935874d521173b2877be8199252f1"
+  },
+  "summary_counts": {
+    "dataset_tool_groups": 12,
+    "dataset_tool_pair_groups": 12,
+    "pairwise_comparisons": 36,
+    "runs": 36
+  },
+  "warnings": [
+    "Pair base-gap counts are over sequence-pair x alignment-column combinations, not unique gap characters or biological indel events.",
+    "Identity among nongap paired bases may count ambiguous bases N-N; strict ACGT-only identity is unknown.",
+    "F1 and Jaccard measure agreement between positional pairing sets, not truth accuracy.",
+    "A lower SP score with more gaps does not alone establish biological misalignment."
+  ]
+}
