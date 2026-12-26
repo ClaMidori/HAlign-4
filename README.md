@@ -209,3 +209,12 @@ The legacy default MSA command is now `abpoa {input} -r 1 > {output}`. It direct
 For the published HAlign-4 method, cite: *HAlign 4: a new strategy for rapidly aligning millions of sequences*, *Bioinformatics*, 40(12), btae718 (2024). https://doi.org/10.1093/bioinformatics/btae718
 
 When reporting native ultralong results, also identify this fork/branch, source revision, execution flags, dataset and evaluation methodology. The original paper does not describe or validate the later ultralong additions.
+
+<!-- DIVERGENT-BENCHMARK-2026-12-23 -->
+## Divergent-DNA benchmarking (December 2026)
+
+The native ultralong pipeline has been compared with cached Cactus and minimap2 coordinate links on simulated primate and mammal data. In a one-replicate, four-thread rebenchmark, HAlign4's **experimental, opt-in 5D4E rescue** increased F1 agreement versus Cactus from **85.33% to 94.90%** for two primates and **85.78% to 95.75%** for four primates. For five more divergent mammals, agreement increased only from **4.47% to 5.35%**. The five-mammal minimap2 comparison remains incomplete.
+
+A separately materialized **Python multireference diagnostic** reached **12.14% F1** against direct Cactus links on five mammals, preserving the original coordinate links and input DNA. **This is not a feature of the release C++ executable.** The suggested connection between sparse alignments, gaps, reference choice and failed homology recovery is a **working hypothesis**, not a demonstrated gap-scoring defect. F1 here is agreement between aligners, **not** a ground-truth homology accuracy score.
+
+For methods, per-variant data, checksums and caveats, see [divergent alignment benchmarks](docs/benchmarks/halign4_divergent_benchmarks_2026-12-23.md).

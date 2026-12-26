@@ -478,3 +478,12 @@ Before releasing a revision that changes the original MSA backend or native code
 A passing native multiscale suite and successful compilation **do not establish that the original HAlign-4 behavior was preserved**. Both capabilities are part of the final project and must be supported by their own evidence.
 
 See [usage.md](usage.md) for the command-line interface and [install.md](install.md) for installing the original and ultralong dependencies.
+
+<!-- DIVERGENT-BENCHMARK-2026-12-23 -->
+## Divergent simulated-genome benchmark record (2026-12-23)
+
+The [archived benchmark report](benchmarks/halign4_divergent_benchmarks_2026-12-23.md) and [machine-readable rebenchmark CSV](benchmarks/halign4_divergent_rebenchmark_2026-12-23.csv) record a four-thread, one-replicate re-run of **only the HAlign4 executable**, with previously stored Cactus MAFs and minimap2 PAFs used as immutable comparison references. The 2-primate (1 pair), 4-primate (6 pairs) and 5-mammal (10 pairs) datasets use direct, forward ACGT coordinate links. Full comparable minimap2 results are unavailable for the five mammals. Cactus/minimap2 were **not re-executed** during this rebenchmark.
+
+Cactus F1 (consolidated HAlign4 -> opt-in 5D4E): **85.3314% -> 94.9026%** (2 primates), **85.7776% -> 95.7483%** (4 primates) and **4.4675% -> 5.3468%** (5 mammals). The consolidated binary and no-flag experimental binary both matched archived FASTA outputs in all three cases. A corrected Multiway path was tested in an **unmerged experimental worktree**, not included in this release branch. An external multireference MSA materializer gave **12.1362%** five-mammal F1, but is not a native C++ feature.
+
+**Interpretation limits:** reference-based F1 measures inter-aligner agreement, not true Evolver homology; an elevated percentage of gap characters measures MSA sparsity, not error in indel penalties. Investigate missing pair links versus displaced coordinates, inversions and genome rearrangements before attributing causality. No new source-code behavior is claimed by this documentation-only record.

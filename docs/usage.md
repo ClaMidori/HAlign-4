@@ -372,3 +372,20 @@ Before accepting any benchmark output, validate the expected IDs and a rectangul
 - **Very long input runs out of memory under the original backend:** switch to `--ultralong-stream` rather than feeding multi-megabase FASTA to external abPOA.
 - **`--keep-length` loses query insertions:** expected possible consequence of the reference-length policy, not necessarily a broken FASTA.
 - **Unresolved divergent regions:** compare SP and coverage; only classify reference-based accuracy where biological homology truth exists.
+
+<!-- DIVERGENT-BENCHMARK-2026-12-23 -->
+## Experimental divergent rescue: reproducibility and limitations (2026-12)
+
+For source builds of `release/ultralong` containing the 5D4E diagnostic, the conservative divergence-rescue experiment is **opt-in**, requires `--ultralong-stream-rescue`, and is **not** the default original or native ultralong workflow:
+
+```bash
+env HALIGN4_5D4E_DIVERGENCE_RESCUE=1 ./build/halign4 \
+  --ultralong-stream --ultralong-stream-rescue \
+  -t 4 -i divergent_input.fasta -o divergent_5d4e.aligned.fasta
+```
+
+Use a **new output path** for each run. The environment variable applies only to that process. For the consolidated baseline, leave `HALIGN4_5D4E_DIVERGENCE_RESCUE` unset. This mode has encouraging primate results, but poor agreement with Cactus on five highly divergent mammals; it is not universally validated for homology reconstruction.
+
+**Multiway warning:** on this release code, activating `HALIGN4_MULTIWAY_LOCAL_RECRUIT=1` can lose previously accepted links even when no new proposal is accepted (observed 113,268 -> 20,126 on five-mammal data). A candidate-preservation fix exists **only** in the separate experimental worktree, and is **not merged here**. Do not treat the experimental Multiway configuration as a validated production workflow. Multi-reference MSA assembly reaching 12.14% F1 was performed **outside** the native executable and must not be advertised as a supported CLI option.
+
+See [divergent benchmark evidence](benchmarks/halign4_divergent_benchmarks_2026-12-23.md), including limitations of the Cactus/minimap2 comparison.
