@@ -1,0 +1,10 @@
+[M::mm_idx_gen::0.014*0.40] collected minimizers
+[M::mm_idx_gen::0.018*0.35] sorted minimizers
+[M::main::0.018*0.35] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.019*0.40] mid_occ = 50
+[M::mm_idx_stat] kmer size: 19; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.020*0.43] distinct minimizers: 107594 (99.51% are singletons); average occurrences: 1.006; average spacing: 5.523; total length: 597871
+[M::worker_pipeline::1.409*0.92] mapped 1 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: /home/midori_torres/tools/cactus-bin-v4.0.0/bin/minimap2 -x asm20 --secondary=no --cs=long -c -t 4 /home/midori_torres/halign4_divergent_scratch/h4divergent_eb84otn_/A.fasta /home/midori_torres/halign4_divergent_scratch/h4divergent_eb84otn_/B.fasta
+[M::main] Real time: 1.411 sec; CPU: 1.291 sec; Peak RSS: 0.552 GB

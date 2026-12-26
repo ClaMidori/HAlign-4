@@ -1,0 +1,14 @@
+HALIGN4_GLOBAL_OFFSETS_NATIVE	mode=ENABLED	rescue=1	override=NONE
+HALIGN4_GLOBAL_OFFSETS	read=B	unique_matches=661	mode=CANDIDATE_ONLY
+HALIGN4_5D4E	read=B	window=2	state=PROPOSED_ONLY	query_from=64435	query_to=129217	witnesses=7	min_identity_milli=734
+HALIGN4_5D4P	read=B	window=8	state=NO_REPEAT_PROPOSAL
+HALIGN4_5D4E	read=B	window=8	state=NO_SAFE_PROPOSAL
+HALIGN4_5D4P	read=B	window=10	state=NO_REPEAT_PROPOSAL
+HALIGN4_5D4E	read=B	window=10	state=NO_SAFE_PROPOSAL
+HALIGN4_V34_PAIR_RETENTION	a=A	b=B	old=484162	shared=478824
+HALIGN4_V35_GATE_SHADOW	status=EVALUATED	v34_accept=1	v35a_accept=1	v35b_accept=1	score_gain=1	dna_exact=1	retention90_pass=1	retention80_pass=1	material_pairs=1	baseline_fm_sp_sum=459261	candidate_fm_sp_sum=130508	baseline_linear_sp_sum=459261	candidate_linear_sp_sum=130508	baseline_columns=704782	candidate_columns=621870	actual_gate=V35_A
+HALIGN4_V35_GATE_DECISION	mode=A	accept=1	v34_accept=1	v35a_accept=1	v35b_accept=1	score_gain=1	retention90_pass=1	retention80_pass=1
+HALIGN4_V34_STAR_REALIGN	status=ACCEPTED_EXPERIMENTAL	candidate_columns=621870	baseline_columns=704782	baseline_fm_sp_sum=459261	candidate_fm_sp_sum=130508	baseline_linear_sp_sum=459261	candidate_linear_sp_sum=130508	old_links=484162	shared_old_links=478824	retention_pass=1	score_gain=1	algorithm=EXACT_UNIQUE_ANCHORS_AFFINE_STAR	no_optimality_claim=1
+HALIGN4_V36_RC0_STEP	step=1	reference=A	moved=B	lost_anchors=31	raw_span=4096	exact_gain_total=2009	positive_pairs=1	negative_pairs=0	mismatch_delta_total=86	intervals_scored=8	columns=619775
+HALIGN4_V36_RC0_STEP	step=2	reference=A	moved=B	lost_anchors=6	raw_span=6846	exact_gain_total=320	positive_pairs=1	negative_pairs=0	mismatch_delta_total=9	intervals_scored=6	columns=619446
+HALIGN4_V36_RC0	status=REPAIRED	steps=2	columns=619446	policy=S1_max_total_exact	oracle_used=0

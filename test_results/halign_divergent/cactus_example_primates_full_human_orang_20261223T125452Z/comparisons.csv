@@ -1,0 +1,7 @@
+stage,replicate,tool_a,tool_b,status,links_a,links_b,shared_links,precision,recall,f1,jaccard,error
+full,1,HAlign4,Cactus,UNAVAILABLE_INVALID_ALIGNMENT,,,,,,,,
+full,1,HAlign4,minimap2,MEASURED,569498,568483,554999,0.974540735876,0.976280733109,0.975409958514,0.952000233283,
+full,1,Cactus,minimap2,UNAVAILABLE_INVALID_ALIGNMENT,,,,,,,,
+full,2,HAlign4,Cactus,UNAVAILABLE_INVALID_ALIGNMENT,,,,,,,,
+full,2,HAlign4,minimap2,MEASURED,569498,568483,554999,0.974540735876,0.976280733109,0.975409958514,0.952000233283,
+full,2,Cactus,minimap2,UNAVAILABLE_INVALID_ALIGNMENT,,,,,,,,
